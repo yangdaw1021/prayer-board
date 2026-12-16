@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayer Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --text: #1f2421;
+      --muted: #6e6a63;
+      --accent: #2f5d50;
+      --accent-hover: #23493e;
+      --accent-soft: #eaf1ee;
+      --gold: #b88b4a;
+      --gold-soft: #fbf5ea;
+      --border: #e7e1d7;
+      --danger: #b54238;
+      --danger-soft: #fdf0ee;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 2px 10px rgba(31, 36, 33, 0.04);
+      --shadow-md: 0 12px 32px rgba(31, 36, 33, 0.08);
+      --shadow-lg: 0 24px 60px rgba(20, 26, 23, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(184, 139, 74, 0.11), transparent 38%),
+        radial-gradient(circle at 88% 4%, rgba(47, 93, 80, 0.10), transparent 42%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* LANDING HEADER */
+    .landing-header {
+      text-align: center;
+      margin: 18px 0 32px;
+    }
+    .landing-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      border: 1px solid rgba(47, 93, 80, 0.12);
+    }
+    .landing-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.85rem, 4vw, 2.35rem);
+      font-weight: 600;
+      color: var(--text);
+    }
+    .landing-header p {
+      margin: 0 auto;
+      max-width: 460px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* GATE TABS */
+    .gate-card {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    /* INPUTS */
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.95rem;
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea { resize: vertical; min-height: 110px; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47, 93, 80, 0.14);
+    }
+
+    /* BUTTONS */
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.08s ease, background 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+    }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(47, 93, 80, 0.22);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .btn-secondary:hover:not(:disabled) { background: #dce8e3; }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-soft); border-color: #d6cec2; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 11px;
+      font-size: 0.84rem;
+    }
+    .btn-ghost:hover:not(:disabled) { background: rgba(0, 0, 0, 0.045); color: var(--text); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+    .btn-recording { background: var(--danger); color: #fff; }
+    .btn-full { width: 100%; padding: 13px 18px; font-size: 0.96rem; }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* BOARD HUD (Clean Top Bar) */
+    .board-hud {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hud-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hud-board-name {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .hud-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .code-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: var(--surface-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .code-chip:hover { background: var(--accent-soft); border-color: rgba(47, 93, 80, 0.25); }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .pill:hover { border-color: #cfc6b9; color: var(--text); }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(47, 93, 80, 0.2);
+    }
+
+    /* POST CARDS */
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+    .post-card:hover { box-shadow: 0 8px 24px rgba(31, 36, 33, 0.06); }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .author-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .author-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(184, 139, 74, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .author-name.is-anon { color: var(--muted); font-weight: 500; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.praise {
+      background: var(--gold-soft);
+      color: #8f682d;
+    }
+    .timestamp { font-size: 0.8rem; color: var(--muted); }
+
+    .post-body {
+      white-space: pre-wrap;
+      margin: 4px 0 14px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .audio-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin: 10px 0 14px;
+    }
+    audio { width: 100%; height: 38px; display: block; }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid #f0ece4;
+    }
+
+    /* COMMENTS */
+    .comments-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .comment-item {
+      background: var(--surface-soft);
+      border: 1px solid #eee9df;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.93rem;
+    }
+    .comment-form {
+      margin-top: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 14px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 28, 25, 0.52);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      animation: fadeIn 0.16s ease-out;
+    }
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.2s ease-out;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      padding: 0;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+    .close-btn:hover { background: #ebe6dc; color: var(--text); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .crisis-box {
+      background: #fff7e8;
+      border: 1px solid #e7c27d;
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      color: #573d12;
+    }
+    .crisis-box strong { display: block; margin-bottom: 3px; }
+    .crisis-box a { color: #2f5d50; font-weight: 600; }
+
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 46px 24px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed #d5cdc0;
+      border-radius: var(--radius);
+    }
+    .empty-state h3 { margin: 0 0 6px; font-size: 1.25rem; }
+    .empty-state p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+
+    .error-msg { color: var(--danger); font-size: 0.88rem; margin-top: 8px; }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); font-weight: 500; }
+
+    @media (max-width: 560px) {
+      .container { padding: 18px 14px 56px; }
+      .board-hud, .post-card, .modal-dialog, .gate-card { padding: 18px; }
+      .hud-actions { width: 100%; }
+      .hud-actions .btn-primary { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- =================================================================== -->
+    <!-- LANDING / JOIN OR CREATE VIEW                                       -->
+    <!-- =================================================================== -->
+    <section id="gate-view">
+      <header class="landing-header">
+        <div class="landing-mark" aria-hidden="true">✦</div>
+        <h1>Shared Prayer Board</h1>
+        <p>A quiet space to lift one another up in prayer—no accounts, no sign-ups, just a shared code.</p>
+      </header>
+
+      <div class="card gate-card">
+        <div class="tab-bar" role="tablist">
+          <button type="button" id="tab-join" class="tab-btn active" role="tab">Join a Board</button>
+          <button type="button" id="tab-create" class="tab-btn" role="tab">Create a Board</button>
+        </div>
+
+        <!-- JOIN FORM -->
+        <form id="join-form">
+          <div class="field">
+            <label for="code-input">Board Code</label>
+            <input
+              id="code-input"
+              type="text"
+              placeholder="e.g., CEDAR-LIGHT-7K4M9Q"
+              autocomplete="off"
+              required
+              style="text-transform:uppercase; letter-spacing:0.03em;"
+            />
+          </div>
+          <button type="submit" class="btn-primary btn-full">Enter Prayer Board</button>
+        </form>
+
+        <!-- CREATE FORM -->
+        <form id="create-form" class="hidden">
+          <div class="field">
+            <label for="new-board-name-input">Board Name</label>
+            <input
+              id="new-board-name-input"
+              type="text"
+              maxlength="80"
+              placeholder="e.g., Grace Small Group, Sunday Night Prayer"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="custom-code-input">Board Code (customize or generate)</label>
+            <div class="row">
+              <input
+                id="custom-code-input"
+                type="text"
+                maxlength="40"
+                autocomplete="off"
+                required
+                style="flex:1; text-transform:uppercase; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:0.03em;"
+              />
+              <button type="button" id="randomize-code-btn" class="btn-outline">Generate</button>
+            </div>
+            <div class="field-hint">Use at least 6 letters/numbers. Adding numbers or multiple words keeps your board private.</div>
+          </div>
+
+          <button type="submit" id="create-board-btn" class="btn-primary btn-full">Create Private Board</button>
+        </form>
+
+        <div id="gate-error" class="error-msg hidden"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONE-TIME NEW BOARD CODES BANNER                                     -->
+    <!-- =================================================================== -->
+    <section id="new-board-banner" class="card gate-card hidden" style="border: 2px solid var(--accent);">
+      <h2 style="margin:0 0 6px; font-size:1.45rem;">Your Board Is Ready</h2>
+      <p id="new-board-title-preview" style="margin:0 0 14px; font-weight:600; color:var(--accent);"></p>
+      <p style="font-size:0.88rem; color:var(--muted); margin:0 0 18px;">
+        Save both codes now—we don't store them in readable form and cannot recover them later.
+      </p>
+
+      <div class="field">
+        <label>1. Share this Board Code with your group</label>
+        <div class="row">
+          <span id="new-board-code" class="code-box" style="flex:1;"></span>
+          <button type="button" class="btn-secondary" id="copy-board-code-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>2. Keep this Steward Code private (to hide abusive posts)</label>
+        <div class="row">
+          <span id="new-steward-code" class="code-box" style="flex:1;"></span>
+          <button type="button" class="btn-secondary" id="copy-steward-code-btn">Copy</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary btn-full" id="dismiss-new-banner-btn" style="margin-top:8px;">
+        I've Saved These — Open Board
+      </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ACTIVE BOARD HUD + PRAYER FEED                                      -->
+    <!-- =================================================================== -->
+    <section id="board-view" class="hidden">
+      <div class="board-hud">
+        <div class="hud-title-row">
+          <div>
+            <h1 id="active-board-name" class="hud-board-name">Shared Prayer Board</h1>
+            <div class="hud-meta">
+              <button type="button" id="copy-active-code-btn" class="code-chip" title="Click to copy board code">
+                <span id="active-board-code"></span>
+                <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.75;">Copy</span>
+              </button>
+              <button type="button" id="steward-toggle-btn" class="btn-ghost">Steward Mode</button>
+              <button type="button" id="leave-board-btn" class="btn-ghost">Leave</button>
+            </div>
+          </div>
+
+          <div class="hud-actions">
+            <button type="button" id="open-post-modal-btn" class="btn-primary">
+              + Post Prayer
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="filters" id="category-filters"></div>
+
+      <!-- EXISTING POSTS FEED -->
+      <div id="posts-feed"></div>
+    </section>
+
+    <footer>
+      <p>
+        Need urgent support? Call or text <strong>988</strong> (US/CA) or visit
+        <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+      </p>
+    </footer>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- POST PRAYER MODAL                                                   -->
+  <!-- =================================================================== -->
+  <div id="post-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="post-modal-title">Share a Prayer</h2>
+        <button type="button" id="close-post-modal-btn" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="post-form">
+        <div class="row" style="margin-bottom:14px;">
+          <div class="field" style="flex:1; min-width:170px; margin-bottom:0;">
+            <label for="post-category">Category</label>
+            <select id="post-category">
+              <option>Prayer Request</option>
+              <option>Healing</option>
+              <option>Family</option>
+              <option>Guidance</option>
+              <option>Grief</option>
+              <option>Praise &amp; Gratitude</option>
+            </select>
+          </div>
+          <div class="field" style="flex:1; min-width:170px; margin-bottom:0;">
+            <label for="post-author">Your Name (optional)</label>
+            <input id="post-author" type="text" maxlength="60" placeholder="Leave blank for Anonymous" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="post-body">Prayer Request</label>
+          <textarea
+            id="post-body"
+            maxlength="1500"
+            placeholder="Share what's on your heart (text, voice memo, or both)..."
+          ></textarea>
+        </div>
+
+        <div id="crisis-alert" class="crisis-box hidden">
+          <strong>You don't have to carry this alone.</strong>
+          Free, confidential support is available 24/7: Call or text <strong>988</strong> (US &amp; Canada),
+          text <strong>HOME to 741741</strong>, or visit
+          <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a> worldwide.
+        </div>
+
+        <div class="field">
+          <div class="row">
+            <button type="button" id="post-rec-btn" class="btn-secondary">🎙️ Record Voice Memo (max 60s)</button>
+            <span id="post-rec-status" class="timestamp"></span>
+            <button type="button" id="post-rec-clear" class="btn-ghost hidden">Remove Audio</button>
+          </div>
+          <audio id="post-rec-preview" controls class="hidden" style="margin-top:10px;"></audio>
+        </div>
+
+        <div id="post-error" class="error-msg"></div>
+
+        <div class="space-between" style="margin-top:18px;">
+          <button type="button" id="cancel-post-modal-btn" class="btn-ghost">Cancel</button>
+          <button type="submit" id="post-submit-btn" class="btn-primary">Post Prayer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION
+    // =========================================================================
+    const SUPABASE_URL = "https://fekmyworouuommyvnowo.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_4kMrn6ucKMYhe7ZkDD59gw_97YaAmVq";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // State
+    let currentBoardName = "Shared Prayer Board";
+    let currentBoardCode = "";
+    let currentBoardHash = "";
+    let currentStewardHash = "";
+    let realtimeChannel = null;
+    let activeCategory = "All";
+    let allPosts = [];
+
+    const CATEGORIES = ["All", "Prayer Request", "Healing", "Family", "Guidance", "Grief", "Praise & Gratitude"];
+    const WORDS = [
+      "CEDAR","OLIVE","GRACE","PEACE","LIGHT","HAVEN","RIVER","STONE","MERCY","HOPE",
+      "FAITH","DOVE","PSALM","SHEPHERD","VINE","HARBOR","DAWN","SPRING","MEADOW","ANCHOR",
+      "BEACON","BROOK","CLOUD","CROWN","FIELD","GARDEN","GLORY","HEART","LAMP","LILY",
+      "MOUNT","OASIS","PALM","PATH","RAIN","ROCK","SEED","SHADE","SHORE","SONG",
+      "STAR","STREAM","SUMMIT","SUN","TEMPLE","TIMBER","TRAIL","TREE","TRUTH","VALLEY",
+      "WATER","WELL","WHEAT","WILLOW","WIND","WING","ACORN","AMBER","ASPEN","BIRCH",
+      "BLOOM","CORAL","EMBER","FERN"
+    ];
+    const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    const CRISIS_REGEX = /\b(kill myself|suicide|end my life|want to die|hurt myself|self[- ]?harm|no reason to live)\b/i;
+
+    // =========================================================================
+    // CRYPTO & FORMATTING HELPERS
+    // =========================================================================
+    function randomInt(max) {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return arr[0] % max;
+    }
+
+    function generateBoardCode() {
+      const w1 = WORDS[randomInt(WORDS.length)];
+      const w2 = WORDS[randomInt(WORDS.length)];
+      let suffix = "";
+      for (let i = 0; i < 6; i++) suffix += ALPHABET[randomInt(ALPHABET.length)];
+      return `${w1}-${w2}-${suffix}`;
+    }
+
+    function generateStewardCode() {
+      let part1 = "", part2 = "";
+      for (let i = 0; i < 5; i++) part1 += ALPHABET[randomInt(ALPHABET.length)];
+      for (let i = 0; i < 5; i++) part2 += ALPHABET[randomInt(ALPHABET.length)];
+      return `STEWARD-${part1}-${part2}`;
+    }
+
+    function normalizeCode(raw) {
+      return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    }
+
+    function formatDisplayCode(raw) {
+      return raw.toUpperCase().trim().replace(/\s+/g, "-");
+    }
+
+    async function sha256(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function timeAgo(iso) {
+      const seconds = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      if (seconds < 60) return "Just now";
+      const mins = Math.floor(seconds / 60);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `${days}d ago`;
+    }
+
+    function getAudioUrl(audioPath) {
+      if (!audioPath || !audioPath.startsWith(currentBoardHash + "/")) return null;
+      const { data } = db.storage.from("voice-memos").getPublicUrl(audioPath);
+      return data?.publicUrl || null;
+    }
+
+    function getInitial(name) {
+      if (!name) return "✦";
+      return name.trim().charAt(0).toUpperCase() || "✦";
+    }
+
+    // =========================================================================
+    // REUSABLE VOICE RECORDER
+    // =========================================================================
+    function createVoiceRecorder({ buttonEl, statusEl, previewEl, clearEl }) {
+      let mediaRecorder = null;
+      let stream = null;
+      let chunks = [];
+      let blob = null;
+      let mimeType = "";
+      let timerId = null;
+      let elapsed = 0;
+      const MAX_SECONDS = 60;
+
+      function pickMimeType() {
+        const candidates = [
+          "audio/webm;codecs=opus",
+          "audio/webm",
+          "audio/mp4",
+          "audio/ogg;codecs=opus"
+        ];
+        return candidates.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+      }
+
+      function stopStream() {
+        if (stream) {
+          stream.getTracks().forEach((t) => t.stop());
+          stream = null;
+        }
+        clearInterval(timerId);
+      }
+
+      function reset() {
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+          mediaRecorder.onstop = null;
+          mediaRecorder.stop();
+        }
+        stopStream();
+        mediaRecorder = null;
+        blob = null;
+        chunks = [];
+        elapsed = 0;
+        buttonEl.textContent = "🎙️ Record Voice Memo (max 60s)";
+        buttonEl.classList.remove("btn-recording");
+        buttonEl.classList.add("btn-secondary");
+        statusEl.textContent = "";
+        previewEl.src = "";
+        previewEl.classList.add("hidden");
+        clearEl.classList.add("hidden");
+      }
+
+      async function toggle() {
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+          mediaRecorder.stop();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusEl.textContent = "Voice recording requires HTTPS and a modern browser.";
+          return;
+        }
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mimeType = pickMimeType();
+          const options = mimeType ? { mimeType, audioBitsPerSecond: 32000 } : {};
+          mediaRecorder = new MediaRecorder(stream, options);
+          chunks = [];
+          elapsed = 0;
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) chunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            stopStream();
+            const finalMime = (mediaRecorder.mimeType || mimeType || "audio/webm").split(";")[0];
+            blob = new Blob(chunks, { type: finalMime });
+            mimeType = finalMime;
+            previewEl.src = URL.createObjectURL(blob);
+            previewEl.classList.remove("hidden");
+            clearEl.classList.remove("hidden");
+            buttonEl.textContent = "🎙️ Re-record";
+            buttonEl.classList.remove("btn-recording");
+            buttonEl.classList.add("btn-secondary");
+            statusEl.textContent = `Recorded (${elapsed}s)`;
+          };
+
+          mediaRecorder.start();
+          buttonEl.textContent = "⏹ Stop Recording";
+          buttonEl.classList.remove("btn-secondary");
+          buttonEl.classList.add("btn-recording");
+          statusEl.textContent = `Recording... 0s / ${MAX_SECONDS}s`;
+
+          timerId = setInterval(() => {
+            elapsed += 1;
+            statusEl.textContent = `Recording... ${elapsed}s / ${MAX_SECONDS}s`;
+            if (elapsed >= MAX_SECONDS && mediaRecorder.state === "recording") {
+              mediaRecorder.stop();
+            }
+          }, 1000);
+        } catch (err) {
+          stopStream();
+          statusEl.textContent = "Microphone access was denied or unavailable.";
+        }
+      }
+
+      buttonEl.addEventListener("click", toggle);
+      clearEl.addEventListener("click", reset);
+
+      return {
+        getBlob: () => blob,
+        getMimeType: () => mimeType,
+        reset
+      };
+    }
+
+    async function uploadVoiceMemo(blob, mimeType) {
+      if (!blob) return null;
+      if (blob.size > 1024 * 1024) {
+        throw new Error("Voice memo exceeds 1 MB limit. Try a slightly shorter recording.");
+      }
+      const ext = mimeType.includes("mp4") ? "mp4" : mimeType.includes("ogg") ? "ogg" : "webm";
+      const filePath = `${currentBoardHash}/${crypto.randomUUID()}.${ext}`;
+      const { error } = await db.storage
+        .from("voice-memos")
+        .upload(filePath, blob, { contentType: mimeType, upsert: false });
+      if (error) throw new Error("Could not upload voice memo: " + error.message);
+      return filePath;
+    }
+
+    // =========================================================================
+    // MODAL CONTROLS
+    // =========================================================================
+    const postModal = document.getElementById("post-modal");
+    const postRecorder = createVoiceRecorder({
+      buttonEl: document.getElementById("post-rec-btn"),
+      statusEl: document.getElementById("post-rec-status"),
+      previewEl: document.getElementById("post-rec-preview"),
+      clearEl: document.getElementById("post-rec-clear")
+    });
+
+    function openPostModal() {
+      document.getElementById("post-error").textContent = "";
+      postModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      document.getElementById("post-body").focus();
+    }
+
+    function closePostModal() {
+      postModal.classList.add("hidden");
+      document.body.style.overflow = "";
+      postRecorder.reset();
+    }
+
+    document.getElementById("open-post-modal-btn").addEventListener("click", openPostModal);
+    document.getElementById("close-post-modal-btn").addEventListener("click", closePostModal);
+    document.getElementById("cancel-post-modal-btn").addEventListener("click", closePostModal);
+    postModal.addEventListener("click", (e) => {
+      if (e.target === postModal) closePostModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !postModal.classList.contains("hidden")) closePostModal();
+    });
+
+    // =========================================================================
+    // GATE TABS (JOIN VS CREATE)
+    // =========================================================================
+    const tabJoin = document.getElementById("tab-join");
+    const tabCreate = document.getElementById("tab-create");
+    const joinForm = document.getElementById("join-form");
+    const createForm = document.getElementById("create-form");
+    const customCodeInput = document.getElementById("custom-code-input");
+
+    function setGateTab(mode) {
+      document.getElementById("gate-error").classList.add("hidden");
+      if (mode === "join") {
+        tabJoin.classList.add("active");
+        tabCreate.classList.remove("active");
+        joinForm.classList.remove("hidden");
+        createForm.classList.add("hidden");
+      } else {
+        tabCreate.classList.add("active");
+        tabJoin.classList.remove("active");
+        createForm.classList.remove("hidden");
+        joinForm.classList.add("hidden");
+        if (!customCodeInput.value.trim()) {
+          customCodeInput.value = generateBoardCode();
+        }
+      }
+    }
+
+    tabJoin.addEventListener("click", () => setGateTab("join"));
+    tabCreate.addEventListener("click", () => setGateTab("create"));
+    document.getElementById("randomize-code-btn").addEventListener("click", () => {
+      customCodeInput.value = generateBoardCode();
+    });
+
+    // =========================================================================
+    // BOARD LIFECYCLE & REAL-TIME SYNC
+    // =========================================================================
+    async function enterBoard(rawCode, showNewBannerWithSteward = "") {
+      const clean = normalizeCode(rawCode);
+      if (clean.length < 6) {
+        showGateError("Board code must have at least 6 letters or numbers.");
+        return;
+      }
+
+      const hash = await sha256(clean);
+      const { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
+      if (error) {
+        showGateError("Connection error. Check your Supabase setup.");
+        return;
+      }
+      if (!data || !data.exists) {
+        showGateError("No board found with that code. Check the spelling or switch to Create a Board.");
+        return;
+      }
+
+      currentBoardName = data.name || "Shared Prayer Board";
+      currentBoardCode = formatDisplayCode(rawCode);
+      currentBoardHash = hash;
+      allPosts = data.posts || [];
+      activeCategory = "All";
+
+      document.title = `${currentBoardName} — Prayer Board`;
+      document.getElementById("gate-view").classList.add("hidden");
+      document.getElementById("active-board-name").textContent = currentBoardName;
+      document.getElementById("active-board-code").textContent = currentBoardCode;
+
+      if (showNewBannerWithSteward) {
+        document.getElementById("new-board-title-preview").textContent = currentBoardName;
+        document.getElementById("new-board-code").textContent = currentBoardCode;
+        document.getElementById("new-steward-code").textContent = showNewBannerWithSteward;
+        document.getElementById("new-board-banner").classList.remove("hidden");
+        document.getElementById("board-view").classList.add("hidden");
+      } else {
+        document.getElementById("new-board-banner").classList.add("hidden");
+        document.getElementById("board-view").classList.remove("hidden");
+      }
+
+      renderFilters();
+      renderFeed();
+      subscribeRealtime();
+    }
+
+    async function refreshBoard() {
+      if (!currentBoardHash) return;
+      const { data, error } = await db.rpc("get_board_data", { p_code_hash: currentBoardHash });
+      if (!error && data?.exists) {
+        allPosts = data.posts || [];
+        renderFeed();
+      }
+    }
+
+    function subscribeRealtime() {
+      if (realtimeChannel) db.removeChannel(realtimeChannel);
+      realtimeChannel = db
+        .channel("board:" + currentBoardHash)
+        .on("broadcast", { event: "refresh" }, () => refreshBoard())
+        .subscribe();
+    }
+
+    function notifyBoardChanged() {
+      if (realtimeChannel) {
+        realtimeChannel.send({ type: "broadcast", event: "refresh", payload: {} });
+      }
+      refreshBoard();
+    }
+
+    function leaveBoard() {
+      closePostModal();
+      if (realtimeChannel) db.removeChannel(realtimeChannel);
+      realtimeChannel = null;
+      currentBoardName = "Shared Prayer Board";
+      currentBoardCode = "";
+      currentBoardHash = "";
+      currentStewardHash = "";
+      allPosts = [];
+      document.title = "Prayer Board";
+      document.getElementById("steward-toggle-btn").textContent = "Steward Mode";
+      document.getElementById("board-view").classList.add("hidden");
+      document.getElementById("new-board-banner").classList.add("hidden");
+      document.getElementById("gate-view").classList.remove("hidden");
+      document.getElementById("code-input").value = "";
+      setGateTab("join");
+    }
+
+    function showGateError(msg) {
+      const el = document.getElementById("gate-error");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // RENDERING (Uses textContent everywhere to prevent XSS)
+    // =========================================================================
+    function renderFilters() {
+      const container = document.getElementById("category-filters");
+      container.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderFeed();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function getLocalSet(key) {
+      try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveLocalSet(key, set) {
+      try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch {}
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById("posts-feed");
+      feed.innerHTML = "";
+
+      const filtered = activeCategory === "All"
+        ? allPosts
+        : allPosts.filter((p) => p.category === activeCategory);
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        const h3 = document.createElement("h3");
+        h3.textContent = activeCategory === "All" ? "This board is quiet right now" : `No ${activeCategory} posts yet`;
+        const p = document.createElement("p");
+        p.textContent = "Be the first to share a prayer request or praise with the group.";
+        const cta = document.createElement("button");
+        cta.type = "button";
+        cta.className = "btn-primary";
+        cta.textContent = "+ Post Prayer";
+        cta.addEventListener("click", openPostModal);
+        empty.append(h3, p, cta);
+        feed.appendChild(empty);
+        return;
+      }
+
+      const prayedSet = getLocalSet("prayed_posts");
+      const flaggedSet = getLocalSet("flagged_items");
+
+      filtered.forEach((post) => {
+        const card = document.createElement("article");
+        card.className = "post-card";
+
+        // Post header: Author + Category + Time
+        const top = document.createElement("div");
+        top.className = "post-header";
+
+        const authorWrap = document.createElement("div");
+        authorWrap.className = "author-wrap";
+        const avatar = document.createElement("span");
+        avatar.className = "author-avatar";
+        avatar.textContent = getInitial(post.author_name);
+
+        const authorMeta = document.createElement("div");
+        const authorSpan = document.createElement("div");
+        authorSpan.className = "author-name" + (post.author_name ? "" : " is-anon");
+        authorSpan.textContent = post.author_name || "Anonymous";
+        const ts = document.createElement("div");
+        ts.className = "timestamp";
+        ts.textContent = timeAgo(post.created_at);
+        authorMeta.append(authorSpan, ts);
+        authorWrap.append(avatar, authorMeta);
+
+        const badge = document.createElement("span");
+        badge.className = "badge" + (post.category === "Praise & Gratitude" ? " praise" : "");
+        badge.textContent = post.category;
+
+        top.append(authorWrap, badge);
+        card.appendChild(top);
+
+        // Text body
+        if (post.body) {
+          const p = document.createElement("p");
+          p.className = "post-body";
+          p.textContent = post.body;
+          card.appendChild(p);
+        }
+
+        // Audio memo
+        const audioUrl = getAudioUrl(post.audio_path);
+        if (audioUrl) {
+          const wrap = document.createElement("div");
+          wrap.className = "audio-wrap";
+          const audio = document.createElement("audio");
+          audio.controls = true;
+          audio.preload = "none";
+          audio.src = audioUrl;
+          wrap.appendChild(audio);
+          card.appendChild(wrap);
+        }
+
+        // Action bar
+        const actions = document.createElement("div");
+        actions.className = "post-actions";
+
+        const leftBtns = document.createElement("div");
+        leftBtns.className = "row";
+
+        const prayBtn = document.createElement("button");
+        prayBtn.type = "button";
+        prayBtn.className = "btn-secondary";
+        const alreadyPrayed = prayedSet.has(post.id);
+        prayBtn.textContent = `🙏 ${alreadyPrayed ? "Prayed" : "I Prayed"} (${post.prayed_count})`;
+        prayBtn.disabled = alreadyPrayed;
+        prayBtn.addEventListener("click", async () => {
+          prayBtn.disabled = true;
+          prayedSet.add(post.id);
+          saveLocalSet("prayed_posts", prayedSet);
+          await db.rpc("increment_prayed", { p_code_hash: currentBoardHash, p_post_id: post.id });
+          notifyBoardChanged();
+        });
+
+        const replyToggle = document.createElement("button");
+        replyToggle.type = "button";
+        replyToggle.className = "btn-ghost";
+        const commentCount = (post.comments || []).length;
+        replyToggle.textContent = `💬 ${commentCount} ${commentCount === 1 ? "Reply" : "Replies"}`;
+
+        leftBtns.append(prayBtn, replyToggle);
+
+        const rightBtns = document.createElement("div");
+        rightBtns.className = "row";
+
+        const flagBtn = document.createElement("button");
+        flagBtn.type = "button";
+        flagBtn.className = "btn-ghost";
+        flagBtn.textContent = flaggedSet.has(post.id) ? "Flagged" : "Flag";
+        flagBtn.disabled = flaggedSet.has(post.id);
+        flagBtn.addEventListener("click", async () => {
+          if (!confirm("Flag this post as inappropriate? (3 flags auto-hide it.)")) return;
+          flaggedSet.add(post.id);
+          saveLocalSet("flagged_items", flaggedSet);
+          await db.rpc("flag_item", { p_code_hash: currentBoardHash, p_type: "post", p_item_id: post.id });
+          notifyBoardChanged();
+        });
+        rightBtns.appendChild(flagBtn);
+
+        if (currentStewardHash) {
+          const hideBtn = document.createElement("button");
+          hideBtn.type = "button";
+          hideBtn.className = "btn-danger";
+          hideBtn.textContent = "Hide";
+          hideBtn.addEventListener("click", async () => {
+            if (!confirm("Hide this post from the board?")) return;
+            await db.rpc("steward_hide_item", {
+              p_code_hash: currentBoardHash,
+              p_steward_hash: currentStewardHash,
+              p_type: "post",
+              p_item_id: post.id
+            });
+            notifyBoardChanged();
+          });
+          rightBtns.appendChild(hideBtn);
+        }
+
+        actions.append(leftBtns, rightBtns);
+        card.appendChild(actions);
+
+        // Comments section (only shown if there are comments or when user clicks Reply)
+        const commentsWrap = document.createElement("div");
+        commentsWrap.className = "comments-section" + (commentCount === 0 ? " hidden" : "");
+
+        (post.comments || []).forEach((c) => {
+          const cDiv = document.createElement("div");
+          cDiv.className = "comment-item";
+
+          const cTop = document.createElement("div");
+          cTop.className = "space-between";
+
+          const cLeft = document.createElement("div");
+          cLeft.className = "row";
+          cLeft.style.gap = "8px";
+          const cAuthor = document.createElement("span");
+          cAuthor.className = "author-name" + (c.author_name ? "" : " is-anon");
+          cAuthor.style.fontSize = "0.84rem";
+          cAuthor.textContent = c.author_name || "Anonymous";
+          const cTime = document.createElement("span");
+          cTime.className = "timestamp";
+          cTime.textContent = timeAgo(c.created_at);
+          cLeft.append(cAuthor, cTime);
+
+          const cControls = document.createElement("div");
+          cControls.className = "row";
+          cControls.style.gap = "4px";
+
+          const cFlag = document.createElement("button");
+          cFlag.type = "button";
+          cFlag.className = "btn-ghost";
+          cFlag.style.fontSize = "0.75rem";
+          cFlag.textContent = flaggedSet.has(c.id) ? "Flagged" : "Flag";
+          cFlag.disabled = flaggedSet.has(c.id);
+          cFlag.addEventListener("click", async () => {
+            if (!confirm("Flag this reply?")) return;
+            flaggedSet.add(c.id);
+            saveLocalSet("flagged_items", flaggedSet);
+            await db.rpc("flag_item", { p_code_hash: currentBoardHash, p_type: "comment", p_item_id: c.id });
+            notifyBoardChanged();
+          });
+          cControls.appendChild(cFlag);
+
+          if (currentStewardHash) {
+            const cHide = document.createElement("button");
+            cHide.type = "button";
+            cHide.className = "btn-danger";
+            cHide.style.fontSize = "0.75rem";
+            cHide.textContent = "Hide";
+            cHide.addEventListener("click", async () => {
+              await db.rpc("steward_hide_item", {
+                p_code_hash: currentBoardHash,
+                p_steward_hash: currentStewardHash,
+                p_type: "comment",
+                p_item_id: c.id
+              });
+              notifyBoardChanged();
+            });
+            cControls.appendChild(cHide);
+          }
+
+          cTop.append(cLeft, cControls);
+          cDiv.appendChild(cTop);
+
+          if (c.body) {
+            const cb = document.createElement("div");
+            cb.style.whiteSpace = "pre-wrap";
+            cb.style.marginTop = "6px";
+            cb.textContent = c.body;
+            cDiv.appendChild(cb);
+          }
+
+          const cAudioUrl = getAudioUrl(c.audio_path);
+          if (cAudioUrl) {
+            const ca = document.createElement("audio");
+            ca.controls = true;
+            ca.preload = "none";
+            ca.style.marginTop = "8px";
+            ca.src = cAudioUrl;
+            cDiv.appendChild(ca);
+          }
+          commentsWrap.appendChild(cDiv);
+        });
+
+        // Collapsible reply composer (optional name + text + voice memo)
+        const replyForm = document.createElement("form");
+        replyForm.className = "comment-form hidden";
+
+        const replyAuthor = document.createElement("input");
+        replyAuthor.type = "text";
+        replyAuthor.maxLength = 60;
+        replyAuthor.placeholder = "Your name (optional — leave blank for Anonymous)";
+        replyAuthor.style.marginBottom = "8px";
+        replyAuthor.style.padding = "9px 12px";
+        replyAuthor.style.fontSize = "0.88rem";
+
+        const replyInput = document.createElement("textarea");
+        replyInput.rows = 2;
+        replyInput.maxLength = 1000;
+        replyInput.style.minHeight = "68px";
+        replyInput.placeholder = "Write a supportive prayer or record a voice note...";
+
+        const recRow = document.createElement("div");
+        recRow.className = "row";
+        recRow.style.margin = "10px 0";
+        const recBtn = document.createElement("button");
+        recBtn.type = "button";
+        recBtn.className = "btn-secondary";
+        recBtn.style.fontSize = "0.84rem";
+        recBtn.textContent = "🎙️ Record Voice Memo (max 60s)";
+        const recStatus = document.createElement("span");
+        recStatus.className = "timestamp";
+        const recClear = document.createElement("button");
+        recClear.type = "button";
+        recClear.className = "btn-ghost hidden";
+        recClear.textContent = "Remove";
+        recRow.append(recBtn, recStatus, recClear);
+
+        const recPreview = document.createElement("audio");
+        recPreview.controls = true;
+        recPreview.className = "hidden";
+        recPreview.style.marginBottom = "10px";
+
+        const replyRecorder = createVoiceRecorder({
+          buttonEl: recBtn,
+          statusEl: recStatus,
+          previewEl: recPreview,
+          clearEl: recClear
+        });
+
+        const submitRow = document.createElement("div");
+        submitRow.className = "space-between";
+        const replyErr = document.createElement("span");
+        replyErr.className = "error-msg";
+        replyErr.style.margin = "0";
+        const sendBtn = document.createElement("button");
+        sendBtn.type = "submit";
+        sendBtn.className = "btn-primary";
+        sendBtn.textContent = "Send Prayer";
+        submitRow.append(replyErr, sendBtn);
+
+        replyForm.append(replyAuthor, replyInput, recRow, recPreview, submitRow);
+
+        replyToggle.addEventListener("click", () => {
+          commentsWrap.classList.remove("hidden");
+          const opening = replyForm.classList.contains("hidden");
+          replyForm.classList.toggle("hidden");
+          if (!opening && commentCount === 0) {
+            commentsWrap.classList.add("hidden");
+          } else if (opening) {
+            replyInput.focus();
+          }
+        });
+
+        replyForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          replyErr.textContent = "";
+          const text = replyInput.value.trim();
+          const authorName = replyAuthor.value.trim();
+          const audioBlob = replyRecorder.getBlob();
+          if (!text && !audioBlob) {
+            replyErr.textContent = "Add a message or record a voice memo first.";
+            return;
+          }
+          sendBtn.disabled = true;
+          sendBtn.textContent = "Sending...";
+          try {
+            const audioPath = await uploadVoiceMemo(audioBlob, replyRecorder.getMimeType());
+            const { error } = await db.rpc("create_comment", {
+              p_code_hash: currentBoardHash,
+              p_post_id: post.id,
+              p_body: text || null,
+              p_audio_path: audioPath,
+              p_author_name: authorName || null
+            });
+            if (error) throw error;
+            replyAuthor.value = "";
+            replyInput.value = "";
+            replyRecorder.reset();
+            notifyBoardChanged();
+          } catch (err) {
+            replyErr.textContent = err.message || "Could not send reply.";
+          } finally {
+            sendBtn.disabled = false;
+            sendBtn.textContent = "Send Prayer";
+          }
+        });
+
+        commentsWrap.appendChild(replyForm);
+        card.appendChild(commentsWrap);
+        feed.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("post-body").addEventListener("input", (e) => {
+      const showCrisis = CRISIS_REGEX.test(e.target.value);
+      document.getElementById("crisis-alert").classList.toggle("hidden", !showCrisis);
+    });
+
+    joinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("gate-error").classList.add("hidden");
+      await enterBoard(document.getElementById("code-input").value);
+    });
+
+    createForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("gate-error").classList.add("hidden");
+
+      const boardName = document.getElementById("new-board-name-input").value.trim();
+      const rawCode = customCodeInput.value.trim();
+      const normalized = normalizeCode(rawCode);
+
+      if (!boardName) {
+        showGateError("Please enter a name for your prayer board.");
+        return;
+      }
+      if (normalized.length < 6) {
+        showGateError("Please use at least 6 letters or numbers for your board code.");
+        return;
+      }
+
+      const btn = document.getElementById("create-board-btn");
+      btn.disabled = true;
+      btn.textContent = "Creating...";
+      try {
+        const displayCode = formatDisplayCode(rawCode);
+        const stewardCode = generateStewardCode();
+        const codeHash = await sha256(normalized);
+        const stewardHash = await sha256(normalizeCode(stewardCode));
+
+        const { error } = await db.rpc("create_board", {
+          p_code_hash: codeHash,
+          p_steward_hash: stewardHash,
+          p_name: boardName
+        });
+        if (error) throw error;
+
+        currentStewardHash = stewardHash;
+        document.getElementById("steward-toggle-btn").textContent = "Steward Mode (On)";
+        await enterBoard(displayCode, stewardCode);
+      } catch (err) {
+        showGateError(err.message || "Could not create board. Check your Supabase setup.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Private Board";
+      }
+    });
+
+    document.getElementById("post-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("post-error");
+      const submitBtn = document.getElementById("post-submit-btn");
+      errEl.textContent = "";
+
+      const body = document.getElementById("post-body").value.trim();
+      const authorName = document.getElementById("post-author").value.trim();
+      const category = document.getElementById("post-category").value;
+      const audioBlob = postRecorder.getBlob();
+
+      if (!body && !audioBlob) {
+        errEl.textContent = "Please write a prayer request or record a voice memo.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Posting...";
+      try {
+        const audioPath = await uploadVoiceMemo(audioBlob, postRecorder.getMimeType());
+        const { error } = await db.rpc("create_post", {
+          p_code_hash: currentBoardHash,
+          p_category: category,
+          p_body: body || null,
+          p_audio_path: audioPath,
+          p_author_name: authorName || null
+        });
+        if (error) throw error;
+
+        document.getElementById("post-body").value = "";
+        document.getElementById("post-author").value = "";
+        document.getElementById("crisis-alert").classList.add("hidden");
+        closePostModal();
+        notifyBoardChanged();
+      } catch (err) {
+        errEl.textContent = err.message || "Could not post request.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Post Prayer";
+      }
+    });
+
+    document.getElementById("steward-toggle-btn").addEventListener("click", async () => {
+      if (currentStewardHash) {
+        currentStewardHash = "";
+        document.getElementById("steward-toggle-btn").textContent = "Steward Mode";
+        renderFeed();
+        return;
+      }
+      const entered = prompt("Enter this board's Steward Code to unlock moderation controls:");
+      if (!entered) return;
+      currentStewardHash = await sha256(normalizeCode(entered));
+      document.getElementById("steward-toggle-btn").textContent = "Steward Mode (On)";
+      renderFeed();
+    });
+
+    document.getElementById("leave-board-btn").addEventListener("click", leaveBoard);
+    document.getElementById("dismiss-new-banner-btn").addEventListener("click", () => {
+      document.getElementById("new-board-banner").classList.add("hidden");
+      document.getElementById("board-view").classList.remove("hidden");
+    });
+
+    function wireCopy(btnId, sourceId, labelId = null) {
+      document.getElementById(btnId).addEventListener("click", async () => {
+        const text = document.getElementById(sourceId).textContent;
+        await navigator.clipboard.writeText(text);
+        const target = labelId ? document.getElementById(labelId) : document.getElementById(btnId);
+        const old = target.textContent;
+        target.textContent = "Copied!";
+        setTimeout(() => (target.textContent = old), 1500);
+      });
+    }
+    wireCopy("copy-board-code-btn", "new-board-code");
+    wireCopy("copy-steward-code-btn", "new-steward-code");
+    wireCopy("copy-active-code-btn", "active-board-code", "copy-active-label");
+  </script>
+</body>
+</html>
