@@ -700,7 +700,7 @@
 
         <div class="field">
           <div class="row">
-            <button type="button" id="post-rec-btn" class="btn-secondary">🎙️ Record Voice Memo (max 60s)</button>
+            <button type="button" id="post-rec-btn" class="btn-secondary">🎙️ Record Voice Memo (max 10 min)</button>
             <span id="post-rec-status" class="timestamp"></span>
             <button type="button" id="post-rec-clear" class="btn-ghost hidden">Remove Audio</button>
           </div>
@@ -780,6 +780,12 @@
       return raw.toUpperCase().trim().replace(/\s+/g, "-");
     }
 
+    function formatDuration(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = String(totalSeconds % 60).padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);
@@ -811,7 +817,7 @@
     }
 
     // =========================================================================
-    // REUSABLE VOICE RECORDER
+    // REUSABLE VOICE RECORDER (10-Minute Cap)
     // =========================================================================
     function createVoiceRecorder({ buttonEl, statusEl, previewEl, clearEl }) {
       let mediaRecorder = null;
@@ -821,7 +827,7 @@
       let mimeType = "";
       let timerId = null;
       let elapsed = 0;
-      const MAX_SECONDS = 60;
+      const MAX_SECONDS = 600; // 10 minutes
 
       function pickMimeType() {
         const candidates = [
@@ -851,7 +857,7 @@
         blob = null;
         chunks = [];
         elapsed = 0;
-        buttonEl.textContent = "🎙️ Record Voice Memo (max 60s)";
+        buttonEl.textContent = "🎙️ Record Voice Memo (max 10 min)";
         buttonEl.classList.remove("btn-recording");
         buttonEl.classList.add("btn-secondary");
         statusEl.textContent = "";
@@ -892,18 +898,18 @@
             buttonEl.textContent = "🎙️ Re-record";
             buttonEl.classList.remove("btn-recording");
             buttonEl.classList.add("btn-secondary");
-            statusEl.textContent = `Recorded (${elapsed}s)`;
+            statusEl.textContent = `Recorded (${formatDuration(elapsed)})`;
           };
 
           mediaRecorder.start();
           buttonEl.textContent = "⏹ Stop Recording";
           buttonEl.classList.remove("btn-secondary");
           buttonEl.classList.add("btn-recording");
-          statusEl.textContent = `Recording... 0s / ${MAX_SECONDS}s`;
+          statusEl.textContent = `Recording... 0:00 / ${formatDuration(MAX_SECONDS)}`;
 
           timerId = setInterval(() => {
             elapsed += 1;
-            statusEl.textContent = `Recording... ${elapsed}s / ${MAX_SECONDS}s`;
+            statusEl.textContent = `Recording... ${formatDuration(elapsed)} / ${formatDuration(MAX_SECONDS)}`;
             if (elapsed >= MAX_SECONDS && mediaRecorder.state === "recording") {
               mediaRecorder.stop();
             }
@@ -926,8 +932,8 @@
 
     async function uploadVoiceMemo(blob, mimeType) {
       if (!blob) return null;
-      if (blob.size > 1024 * 1024) {
-        throw new Error("Voice memo exceeds 1 MB limit. Try a slightly shorter recording.");
+      if (blob.size > 15 * 1024 * 1024) {
+        throw new Error("Voice memo exceeds 15 MB limit. Try a slightly shorter recording.");
       }
       const ext = mimeType.includes("mp4") ? "mp4" : mimeType.includes("ogg") ? "ogg" : "webm";
       const filePath = `${currentBoardHash}/${crypto.randomUUID()}.${ext}`;
@@ -1276,7 +1282,7 @@
         actions.append(leftBtns, rightBtns);
         card.appendChild(actions);
 
-        // Comments section (only shown if there are comments or when user clicks Reply)
+        // Comments section
         const commentsWrap = document.createElement("div");
         commentsWrap.className = "comments-section" + (commentCount === 0 ? " hidden" : "");
 
@@ -1384,7 +1390,7 @@
         recBtn.type = "button";
         recBtn.className = "btn-secondary";
         recBtn.style.fontSize = "0.84rem";
-        recBtn.textContent = "🎙️ Record Voice Memo (max 60s)";
+        recBtn.textContent = "🎙️ Record Voice Memo (max 10 min)";
         const recStatus = document.createElement("span");
         recStatus.className = "timestamp";
         const recClear = document.createElement("button");
