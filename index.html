@@ -30,7 +30,7 @@
       --orb-3: rgba(94, 154, 168, 0.28);
 
       --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.84);
       --glass-soft: rgba(255, 255, 255, 0.38);
       --glass-border: rgba(255, 255, 255, 0.68);
       --glass-border-subtle: rgba(31, 40, 35, 0.10);
@@ -48,6 +48,13 @@
       --gold-soft: rgba(184, 139, 74, 0.18);
       --danger: #b83f36;
       --danger-soft: rgba(184, 63, 54, 0.14);
+
+      /* Bible Highlight Tints (Light) */
+      --hl-gold: rgba(246, 206, 86, 0.38);
+      --hl-sage: rgba(96, 192, 138, 0.30);
+      --hl-sky: rgba(96, 174, 232, 0.30);
+      --hl-rose: rgba(232, 126, 148, 0.30);
+      --hl-lavender: rgba(164, 134, 236, 0.30);
 
       --input-bg: rgba(255, 255, 255, 0.68);
       --radius: 22px;
@@ -114,7 +121,7 @@
       --orb-3: rgba(56, 118, 146, 0.28);
 
       --glass-bg: rgba(22, 31, 28, 0.56);
-      --glass-strong: rgba(24, 34, 31, 0.84);
+      --glass-strong: rgba(20, 30, 27, 0.90);
       --glass-soft: rgba(255, 255, 255, 0.06);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-border-subtle: rgba(255, 255, 255, 0.10);
@@ -133,7 +140,14 @@
       --danger: #f0766c;
       --danger-soft: rgba(240, 118, 108, 0.16);
 
-      --input-bg: rgba(10, 16, 14, 0.52);
+      /* Bible Highlight Tints (Dark) */
+      --hl-gold: rgba(242, 196, 74, 0.26);
+      --hl-sage: rgba(82, 196, 138, 0.24);
+      --hl-sky: rgba(82, 174, 236, 0.26);
+      --hl-rose: rgba(236, 114, 142, 0.26);
+      --hl-lavender: rgba(164, 132, 242, 0.28);
+
+      --input-bg: rgba(10, 16, 14, 0.56);
       --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 16px 46px rgba(0, 0, 0, 0.42);
       --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.65);
@@ -145,7 +159,7 @@
       --orb-2: rgba(198, 96, 178, 0.26);
       --orb-3: rgba(68, 134, 214, 0.28);
       --glass-bg: rgba(24, 22, 44, 0.58);
-      --glass-strong: rgba(26, 24, 48, 0.86);
+      --glass-strong: rgba(22, 20, 42, 0.90);
       --accent: #9588ff;
       --accent-hover: #aba0ff;
       --accent-soft: rgba(149, 136, 255, 0.18);
@@ -158,7 +172,7 @@
       --orb-2: rgba(226, 156, 82, 0.26);
       --orb-3: rgba(164, 88, 142, 0.26);
       --glass-bg: rgba(40, 24, 27, 0.58);
-      --glass-strong: rgba(44, 26, 30, 0.86);
+      --glass-strong: rgba(36, 21, 24, 0.90);
       --accent: #ec8b8c;
       --accent-hover: #f4a4a5;
       --accent-soft: rgba(236, 139, 140, 0.18);
@@ -171,7 +185,7 @@
       --orb-2: rgba(54, 182, 168, 0.26);
       --orb-3: rgba(92, 108, 214, 0.28);
       --glass-bg: rgba(18, 32, 42, 0.58);
-      --glass-strong: rgba(20, 35, 46, 0.86);
+      --glass-strong: rgba(16, 28, 38, 0.90);
       --accent: #56bee6;
       --accent-hover: #74ccf0;
       --accent-soft: rgba(86, 190, 230, 0.18);
@@ -184,7 +198,7 @@
       --orb-2: rgba(188, 84, 58, 0.26);
       --orb-3: rgba(214, 174, 82, 0.24);
       --glass-bg: rgba(38, 29, 20, 0.58);
-      --glass-strong: rgba(42, 32, 22, 0.86);
+      --glass-strong: rgba(34, 25, 17, 0.90);
       --accent: #eba25c;
       --accent-hover: #f5b678;
       --accent-soft: rgba(235, 162, 92, 0.18);
@@ -214,7 +228,7 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       ANIMATED COLOR MESH + FLOATING SCRIPTURE BACKDROP
+       ANIMATED COLOR MESH + RANDOMIZED FLOATING SCRIPTURE BACKDROP
        ===================================================================== */
     .ambient-bg {
       position: fixed;
@@ -291,7 +305,7 @@
       color: var(--verse-color);
       max-width: 310px;
       line-height: 1.38;
-      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      font-size: clamp(0.95rem, 1.8vw, 1.24rem);
       transition: color 0.45s ease;
       animation: gentleFloat 18s ease-in-out infinite alternate;
     }
@@ -312,7 +326,7 @@
     }
 
     /* =====================================================================
-       LAYOUT & FLOATING THEME BUTTON
+       LAYOUT & TOP UTILITY BAR
        ===================================================================== */
     .container {
       max-width: 800px;
@@ -327,6 +341,7 @@
       justify-content: flex-end;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 14px;
     }
 
@@ -345,6 +360,10 @@
     .glass-pill-btn:hover {
       background: var(--glass-strong);
       transform: translateY(-1px);
+    }
+    .glass-pill-btn.bible-pill {
+      color: var(--accent);
+      border-color: var(--accent-glow);
     }
 
     /* THEME STUDIO POPOVER */
@@ -539,7 +558,7 @@
       color: var(--muted);
       margin-top: 5px;
     }
-    input[type="text"], textarea, select {
+    input[type="text"], input[type="search"], textarea, select {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid var(--glass-border-subtle);
@@ -730,7 +749,7 @@
     }
 
     /* =====================================================================
-       TRANSLUCENT INTERACTIVE POST CARDS
+       TRANSLUCENT INTERACTIVE POST CARDS + SCRIPTURE QUOTE CALLOUTS
        ===================================================================== */
     .post-card {
       background: var(--glass-bg);
@@ -799,13 +818,58 @@
     .timestamp { font-size: 0.8rem; color: var(--muted); }
 
     .post-body {
-      white-space: pre-wrap;
       margin: 4px 0 14px;
       font-size: 1.02rem;
       line-height: 1.65;
       color: var(--text);
       word-break: break-word;
     }
+    .post-text-block {
+      white-space: pre-wrap;
+      margin: 0 0 10px;
+    }
+    .post-text-block:last-child { margin-bottom: 0; }
+
+    .scripture-card {
+      margin: 8px 0 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--glass-border-subtle);
+      border-right: 1px solid var(--glass-border-subtle);
+      border-bottom: 1px solid var(--glass-border-subtle);
+    }
+    .scripture-card-quote {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .scripture-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .scripture-card-ref {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .scripture-open-btn {
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      color: var(--accent);
+      border: 1px solid var(--glass-border);
+    }
+    .scripture-open-btn:hover { background: var(--glass-strong); }
 
     .post-actions {
       display: flex;
@@ -818,7 +882,7 @@
     }
 
     /* =====================================================================
-       CUSTOM GLASS VOICE MEMO PLAYER (No Ugly Browser Three Dots!)
+       CUSTOM GLASS VOICE MEMO PLAYER
        ===================================================================== */
     .voice-player {
       display: flex;
@@ -962,7 +1026,9 @@
       border-radius: 16px;
     }
 
-    /* MODAL */
+    /* =====================================================================
+       POST MODAL
+       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1012,6 +1078,199 @@
     }
     .close-btn:hover { background: var(--accent-soft); color: var(--text); }
 
+    /* =====================================================================
+       INTERACTIVE GLASS BIBLE DRAWER
+       ===================================================================== */
+    .bible-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 16, 14, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: flex-end;
+      z-index: 180;
+      animation: fadeIn 0.16s ease-out;
+    }
+    .bible-drawer {
+      width: min(580px, 100vw);
+      height: 100%;
+      background: var(--glass-strong);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-left: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      animation: slideLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideLeft {
+      from { transform: translateX(36px); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .bible-header {
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--glass-border-subtle);
+      flex-shrink: 0;
+    }
+    .bible-controls-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.75fr 0.85fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .bible-controls-grid select {
+      padding: 9px 10px;
+      font-size: 0.86rem;
+    }
+    .bible-jump-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .bible-jump-row input {
+      padding: 8px 12px;
+      font-size: 0.86rem;
+    }
+
+    .bible-subtabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .bible-tab-group {
+      display: inline-flex;
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .bible-tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .bible-tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .bible-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 110px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bible-chapter-title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+    .bible-tip {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .bible-heading {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 18px 0 8px;
+    }
+
+    .bible-verse {
+      display: block;
+      padding: 6px 10px;
+      margin: 2px -10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      transition: background 0.15s, box-shadow 0.15s;
+      border: 1.5px solid transparent;
+    }
+    .bible-verse:hover {
+      background: var(--glass-soft);
+    }
+    .bible-verse-num {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      vertical-align: super;
+      margin-right: 6px;
+      opacity: 0.85;
+    }
+    .bible-verse.hl-gold { background: var(--hl-gold); }
+    .bible-verse.hl-sage { background: var(--hl-sage); }
+    .bible-verse.hl-sky { background: var(--hl-sky); }
+    .bible-verse.hl-rose { background: var(--hl-rose); }
+    .bible-verse.hl-lavender { background: var(--hl-lavender); }
+
+    .bible-verse.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .bible-verse.is-flash {
+      animation: verseFlash 1.8s ease-out;
+    }
+    @keyframes verseFlash {
+      0%, 30% { box-shadow: 0 0 0 3px var(--accent); background: var(--accent-soft); }
+      100% { box-shadow: none; }
+    }
+
+    /* FLOATING VERSE ACTION DOCK */
+    .bible-action-dock {
+      position: sticky;
+      bottom: 0;
+      background: var(--glass-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--glass-border);
+      padding: 13px 18px calc(13px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+    .hl-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .hl-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      padding: 0;
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .hl-dot:hover { transform: scale(1.14); }
+
+    .highlight-list-card {
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--accent);
+    }
+    .highlight-list-card.hl-gold { border-left-color: #eab308; }
+    .highlight-list-card.hl-sage { border-left-color: #38a169; }
+    .highlight-list-card.hl-sky { border-left-color: #3182ce; }
+    .highlight-list-card.hl-rose { border-left-color: #d53f8c; }
+    .highlight-list-card.hl-lavender { border-left-color: #805ad5; }
+
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
@@ -1019,7 +1278,7 @@
     .pray-sparkle {
       position: fixed;
       pointer-events: none;
-      z-index: 200;
+      z-index: 220;
       font-size: 1.15rem;
       animation: floatSparkle 0.9s ease-out forwards;
     }
@@ -1078,6 +1337,7 @@
       .board-hud, .post-card, .modal-dialog, .gate-card { padding: 18px; }
       .hud-actions { width: 100%; }
       .hud-actions .post-cta-btn { flex: 1; }
+      .bible-controls-grid { grid-template-columns: 1fr 0.65fr 0.75fr; }
     }
   </style>
 </head>
@@ -1089,7 +1349,7 @@
     <div class="ambient-orb orb-3"></div>
   </div>
 
-  <!-- FLOATING SCRIPTURE BACKDROP -->
+  <!-- RANDOMIZED FLOATING SCRIPTURE BACKDROP -->
   <div id="scripture-backdrop" class="scripture-backdrop" aria-hidden="true"></div>
 
   <!-- THEME STUDIO POPOVER -->
@@ -1123,16 +1383,20 @@
       </div>
     </div>
 
-    <div class="theme-section-label">Background</div>
+    <div class="theme-section-label">Background Verses</div>
     <div class="custom-color-row">
       <span>Scripture Backdrop</span>
-      <button type="button" id="toggle-verses-btn" class="btn-secondary" style="padding:5px 12px; font-size:0.8rem;">On</button>
+      <div class="row" style="gap:6px;">
+        <button type="button" id="shuffle-verses-btn" class="btn-ghost" style="padding:5px 9px; font-size:0.78rem;" title="Load a new set of background verses">🔀 Shuffle</button>
+        <button type="button" id="toggle-verses-btn" class="btn-secondary" style="padding:5px 12px; font-size:0.8rem;">On</button>
+      </div>
     </div>
   </div>
 
   <div class="container">
-    <!-- TOP BAR: QUICK MODE & THEME CONTROLS -->
+    <!-- TOP BAR: BIBLE + QUICK MODE + THEME CONTROLS -->
     <div class="top-utility">
+      <button type="button" id="open-bible-btn" class="glass-pill-btn bible-pill">📖 Bible</button>
       <button type="button" id="quick-mode-btn" class="glass-pill-btn" title="Switch Light/Dark Mode">🌙 Dark</button>
       <button type="button" id="open-theme-btn" class="glass-pill-btn">🎨 Theme</button>
     </div>
@@ -1302,11 +1566,14 @@
         </div>
 
         <div class="field">
-          <label for="post-body">Prayer Request</label>
+          <div class="space-between" style="margin-bottom:6px;">
+            <label for="post-body" style="margin:0;">Prayer Request</label>
+            <button type="button" id="post-add-verse-btn" class="btn-ghost" style="padding:4px 10px; font-size:0.8rem; color:var(--accent);">📖 Add Bible Verse</button>
+          </div>
           <textarea
             id="post-body"
             maxlength="1500"
-            placeholder="Share what's on your heart (text, voice memo, or both)..."
+            placeholder="Share what's on your heart (text, Bible verse, voice memo, or all three)..."
           ></textarea>
         </div>
 
@@ -1333,6 +1600,73 @@
           <button type="submit" id="post-submit-btn" class="btn-primary">Post Prayer</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- INTERACTIVE BIBLE DRAWER                                            -->
+  <!-- =================================================================== -->
+  <div id="bible-backdrop" class="bible-backdrop hidden" role="dialog" aria-modal="true" aria-label="Interactive Bible">
+    <div class="bible-drawer">
+      <div class="bible-header">
+        <div class="space-between">
+          <h2 class="serif" style="margin:0; font-size:1.35rem;">📖 Interactive Bible</h2>
+          <button type="button" id="close-bible-btn" class="close-btn" aria-label="Close Bible">✕</button>
+        </div>
+
+        <div class="bible-controls-grid">
+          <select id="bible-book-select" aria-label="Book"></select>
+          <select id="bible-chapter-select" aria-label="Chapter"></select>
+          <select id="bible-trans-select" aria-label="Translation">
+            <option value="BSB">BSB</option>
+            <option value="engwebp">WEB</option>
+            <option value="eng_kjv">KJV</option>
+          </select>
+        </div>
+
+        <form id="bible-jump-form" class="bible-jump-row">
+          <input id="bible-jump-input" type="search" placeholder="Jump to verse (e.g. Psalm 23, John 3:16, Rom 8:28)..." />
+          <button type="submit" class="btn-secondary" style="padding:8px 14px; font-size:0.84rem;">Go</button>
+        </form>
+
+        <div class="bible-subtabs">
+          <div class="bible-tab-group">
+            <button type="button" id="bible-tab-read" class="bible-tab-btn active">Read</button>
+            <button type="button" id="bible-tab-highlights" class="bible-tab-btn">My Highlights (<span id="hl-count">0</span>)</button>
+          </div>
+          <div class="row" style="gap:6px;" id="bible-pager-wrap">
+            <button type="button" id="bible-prev-btn" class="btn-outline" style="padding:5px 10px; font-size:0.8rem;">← Prev</button>
+            <button type="button" id="bible-next-btn" class="btn-outline" style="padding:5px 10px; font-size:0.8rem;">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bible-body" class="bible-body"></div>
+
+      <!-- FLOATING SELECTION / HIGHLIGHT / SHARE DOCK -->
+      <div id="bible-action-dock" class="bible-action-dock hidden">
+        <div class="space-between" style="margin-bottom:10px;">
+          <strong id="bible-sel-label" style="font-size:0.85rem; color:var(--accent);"></strong>
+          <button type="button" id="bible-clear-sel-btn" class="btn-ghost" style="padding:3px 8px; font-size:0.78rem;">Clear Selection</button>
+        </div>
+
+        <div class="space-between" style="gap:10px;">
+          <div class="hl-dots" aria-label="Highlight color">
+            <button type="button" class="hl-dot" data-hl-color="gold" title="Highlight Gold" style="background:#f4ca46;"></button>
+            <button type="button" class="hl-dot" data-hl-color="sage" title="Highlight Sage" style="background:#56c284;"></button>
+            <button type="button" class="hl-dot" data-hl-color="sky" title="Highlight Sky" style="background:#56aae8;"></button>
+            <button type="button" class="hl-dot" data-hl-color="rose" title="Highlight Rose" style="background:#e87494;"></button>
+            <button type="button" class="hl-dot" data-hl-color="lavender" title="Highlight Lavender" style="background:#a280ea;"></button>
+            <button type="button" class="hl-dot" data-hl-color="" title="Remove Highlight" style="background:var(--glass-soft); color:var(--muted); font-size:0.75rem;">✕</button>
+          </div>
+
+          <div class="row" style="gap:7px;">
+            <button type="button" id="bible-copy-btn" class="btn-outline" style="padding:7px 12px; font-size:0.82rem;">Copy</button>
+            <button type="button" id="bible-send-prayer-btn" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;">🙏 Send to Prayer</button>
+          </div>
+        </div>
+        <div id="bible-dock-notice" class="timestamp" style="margin-top:6px;"></div>
+      </div>
     </div>
   </div>
 
@@ -1368,31 +1702,76 @@
     const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     const CRISIS_REGEX = /\b(kill myself|suicide|end my life|want to die|hurt myself|self[- ]?harm|no reason to live)\b/i;
 
-    // Scripture-inspired background phrases & references (edit freely!)
-    const SCRIPTURE_LINES = [
-      { text: "Be still and know He is God", ref: "Psalm 46:10", top: "9%", left: "4%", rot: "-2deg" },
-      { text: "Bring every worry to God in prayer", ref: "Philippians 4:6", top: "18%", right: "5%", rot: "2deg" },
-      { text: "Keep praying without ceasing", ref: "1 Thessalonians 5:17", top: "40%", left: "3%", rot: "1.5deg" },
-      { text: "Rest for every weary heart", ref: "Matthew 11:28", top: "54%", right: "4%", rot: "-2deg" },
-      { text: "Carry one another's burdens in love", ref: "Galatians 6:2", top: "73%", left: "6%", rot: "-1.5deg" },
-      { text: "He stays close to the brokenhearted", ref: "Psalm 34:18", top: "82%", right: "6%", rot: "2deg" },
-      { text: "Where two or three gather together", ref: "Matthew 18:20", top: "31%", left: "58%", rot: "-1deg" },
-      { text: "Peace that goes beyond understanding", ref: "Philippians 4:7", top: "64%", left: "42%", rot: "1deg" }
+    // =========================================================================
+    // RANDOMIZED FLOATING SCRIPTURE POOL (Changes on Every Page Reload!)
+    // =========================================================================
+    const SCRIPTURE_POOL = [
+      { text: "Be still and know He is God", ref: "Psalm 46:10" },
+      { text: "Bring every worry to God in prayer", ref: "Philippians 4:6" },
+      { text: "Peace that goes beyond understanding", ref: "Philippians 4:7" },
+      { text: "Keep praying without ceasing", ref: "1 Thessalonians 5:17" },
+      { text: "Rest for every weary heart", ref: "Matthew 11:28" },
+      { text: "Carry one another's burdens in love", ref: "Galatians 6:2" },
+      { text: "He stays close to the brokenhearted", ref: "Psalm 34:18" },
+      { text: "Where two or three gather together", ref: "Matthew 18:20" },
+      { text: "The Lord is my shepherd; I lack nothing", ref: "Psalm 23:1" },
+      { text: "Cast all your anxieties on Him, for He cares", ref: "1 Peter 5:7" },
+      { text: "His mercies are new every morning", ref: "Lamentations 3:22–23" },
+      { text: "Trust in the Lord with all your heart", ref: "Proverbs 3:5" },
+      { text: "Do not fear, for I am with you", ref: "Isaiah 41:10" },
+      { text: "Those who hope in the Lord renew their strength", ref: "Isaiah 40:31" },
+      { text: "Be joyful in hope, patient in affliction, faithful in prayer", ref: "Romans 12:12" },
+      { text: "The Lord is my light and my salvation", ref: "Psalm 27:1" },
+      { text: "God is our refuge and strength, an ever-present help", ref: "Psalm 46:1" },
+      { text: "Give thanks to the Lord, for His love endures forever", ref: "Psalm 107:1" },
+      { text: "He heals the brokenhearted and binds up their wounds", ref: "Psalm 147:3" },
+      { text: "Your word is a lamp to my feet and a light to my path", ref: "Psalm 119:105" },
+      { text: "The prayer of a righteous person is powerful and effective", ref: "James 5:16" },
+      { text: "I lift up my eyes to the hills—where does my help come from?", ref: "Psalm 121:1–2" },
+      { text: "Weeping may stay for the night, but joy comes in the morning", ref: "Psalm 30:5" },
+      { text: "The Lord bless you and keep you and give you peace", ref: "Numbers 6:24–26" },
+      { text: "Ask and it will be given; seek and you will find", ref: "Matthew 7:7" },
+      { text: "My grace is sufficient for you; strength is made perfect in weakness", ref: "2 Corinthians 12:9" },
+      { text: "Peace I leave with you; let not your hearts be troubled", ref: "John 14:27" },
+      { text: "In all things God works for the good of those who love Him", ref: "Romans 8:28" },
+      { text: "Draw near to God, and He will draw near to you", ref: "James 4:8" },
+      { text: "May the God of hope fill you with all joy and peace", ref: "Romans 15:13" },
+      { text: "The steadfast love of the Lord never ceases", ref: "Lamentations 3:22" },
+      { text: "Let all that you do be done in love", ref: "1 Corinthians 16:14" }
     ];
 
-    // =========================================================================
-    // FLOATING SCRIPTURE BACKDROP + THEME STUDIO
-    // =========================================================================
+    const BACKDROP_SLOTS = [
+      { top: "8%", left: "4%", rot: "-2deg" },
+      { top: "16%", right: "4%", rot: "2deg" },
+      { top: "30%", left: "58%", rot: "-1deg" },
+      { top: "41%", left: "3%", rot: "1.5deg" },
+      { top: "53%", right: "4%", rot: "-2deg" },
+      { top: "64%", left: "42%", rot: "1deg" },
+      { top: "74%", left: "5%", rot: "-1.5deg" },
+      { top: "83%", right: "5%", rot: "2deg" }
+    ];
+
+    function shuffleCopy(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function renderScriptureBackdrop() {
       const wrap = document.getElementById("scripture-backdrop");
       wrap.innerHTML = "";
-      SCRIPTURE_LINES.forEach((item, idx) => {
+      const chosen = shuffleCopy(SCRIPTURE_POOL).slice(0, BACKDROP_SLOTS.length);
+      chosen.forEach((item, idx) => {
+        const slot = BACKDROP_SLOTS[idx];
         const el = document.createElement("div");
         el.className = "verse-float";
-        el.style.top = item.top;
-        if (item.left) el.style.left = item.left;
-        if (item.right) el.style.right = item.right;
-        el.style.setProperty("--rot", item.rot);
+        el.style.top = slot.top;
+        if (slot.left) el.style.left = slot.left;
+        if (slot.right) el.style.right = slot.right;
+        el.style.setProperty("--rot", slot.rot);
         el.style.animationDelay = `${idx * -2.3}s`;
 
         const quoteNode = document.createTextNode(item.text);
@@ -1403,6 +1782,9 @@
       });
     }
 
+    // =========================================================================
+    // THEME STUDIO
+    // =========================================================================
     function hexToRgba(hex, alpha) {
       const clean = hex.replace("#", "");
       if (clean.length !== 6) return "";
@@ -1413,11 +1795,8 @@
     }
 
     function loadThemeState() {
-      try {
-        return JSON.parse(localStorage.getItem("prayer_board_theme") || "{}");
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem("prayer_board_theme") || "{}"); }
+      catch { return {}; }
     }
 
     let themeState = Object.assign(
@@ -1506,9 +1885,621 @@
       themeState.showVerses = !themeState.showVerses;
       applyTheme();
     });
+    document.getElementById("shuffle-verses-btn").addEventListener("click", () => {
+      renderScriptureBackdrop();
+    });
 
     renderScriptureBackdrop();
     applyTheme();
+
+    // =========================================================================
+    // INTERACTIVE BIBLE (66 Books, Highlights, Quick Jump, Send to Prayer)
+    // =========================================================================
+    const BIBLE_BOOKS = [
+      { id: "GEN", name: "Genesis", ch: 50, aliases: ["gen", "ge", "gn"] },
+      { id: "EXO", name: "Exodus", ch: 40, aliases: ["exo", "ex", "exod"] },
+      { id: "LEV", name: "Leviticus", ch: 27, aliases: ["lev", "le", "lv"] },
+      { id: "NUM", name: "Numbers", ch: 36, aliases: ["num", "nu", "nm"] },
+      { id: "DEU", name: "Deuteronomy", ch: 34, aliases: ["deu", "deut", "dt"] },
+      { id: "JOS", name: "Joshua", ch: 24, aliases: ["jos", "josh"] },
+      { id: "JDG", name: "Judges", ch: 21, aliases: ["jdg", "judg"] },
+      { id: "RUT", name: "Ruth", ch: 4, aliases: ["rut", "ru"] },
+      { id: "1SA", name: "1 Samuel", ch: 31, aliases: ["1sa", "1sam", "1 sam"] },
+      { id: "2SA", name: "2 Samuel", ch: 24, aliases: ["2sa", "2sam", "2 sam"] },
+      { id: "1KI", name: "1 Kings", ch: 22, aliases: ["1ki", "1kgs", "1 kgs", "1 king"] },
+      { id: "2KI", name: "2 Kings", ch: 25, aliases: ["2ki", "2kgs", "2 kgs", "2 king"] },
+      { id: "1CH", name: "1 Chronicles", ch: 29, aliases: ["1ch", "1chr", "1 chr"] },
+      { id: "2CH", name: "2 Chronicles", ch: 36, aliases: ["2ch", "2chr", "2 chr"] },
+      { id: "EZR", name: "Ezra", ch: 10, aliases: ["ezr"] },
+      { id: "NEH", name: "Nehemiah", ch: 13, aliases: ["neh", "ne"] },
+      { id: "EST", name: "Esther", ch: 10, aliases: ["est", "esth"] },
+      { id: "JOB", name: "Job", ch: 42, aliases: ["job", "jb"] },
+      { id: "PSA", name: "Psalms", ch: 150, aliases: ["psa", "ps", "psalm", "psalms"] },
+      { id: "PRO", name: "Proverbs", ch: 31, aliases: ["pro", "prov", "pr"] },
+      { id: "ECC", name: "Ecclesiastes", ch: 12, aliases: ["ecc", "eccl"] },
+      { id: "SNG", name: "Song of Solomon", ch: 8, aliases: ["sng", "song", "sos", "song of songs"] },
+      { id: "ISA", name: "Isaiah", ch: 66, aliases: ["isa", "is"] },
+      { id: "JER", name: "Jeremiah", ch: 52, aliases: ["jer", "je"] },
+      { id: "LAM", name: "Lamentations", ch: 5, aliases: ["lam", "la"] },
+      { id: "EZK", name: "Ezekiel", ch: 48, aliases: ["ezk", "ezek", "eze"] },
+      { id: "DAN", name: "Daniel", ch: 12, aliases: ["dan", "da", "dn"] },
+      { id: "HOS", name: "Hosea", ch: 14, aliases: ["hos", "ho"] },
+      { id: "JOL", name: "Joel", ch: 3, aliases: ["jol", "joel"] },
+      { id: "AMO", name: "Amos", ch: 9, aliases: ["amo", "am"] },
+      { id: "OBA", name: "Obadiah", ch: 1, aliases: ["oba", "obad", "ob"] },
+      { id: "JON", name: "Jonah", ch: 4, aliases: ["jon", "jnh"] },
+      { id: "MIC", name: "Micah", ch: 7, aliases: ["mic", "mi"] },
+      { id: "NAM", name: "Nahum", ch: 3, aliases: ["nam", "nah", "na"] },
+      { id: "HAB", name: "Habakkuk", ch: 3, aliases: ["hab"] },
+      { id: "ZEP", name: "Zephaniah", ch: 3, aliases: ["zep", "zeph"] },
+      { id: "HAG", name: "Haggai", ch: 2, aliases: ["hag", "hg"] },
+      { id: "ZEC", name: "Zechariah", ch: 14, aliases: ["zec", "zech"] },
+      { id: "MAL", name: "Malachi", ch: 4, aliases: ["mal"] },
+      { id: "MAT", name: "Matthew", ch: 28, aliases: ["mat", "matt", "mt"] },
+      { id: "MRK", name: "Mark", ch: 16, aliases: ["mrk", "mk", "mar"] },
+      { id: "LUK", name: "Luke", ch: 24, aliases: ["luk", "lk"] },
+      { id: "JHN", name: "John", ch: 21, aliases: ["jhn", "jn", "joh"] },
+      { id: "ACT", name: "Acts", ch: 28, aliases: ["act", "ac"] },
+      { id: "ROM", name: "Romans", ch: 16, aliases: ["rom", "ro", "rm"] },
+      { id: "1CO", name: "1 Corinthians", ch: 16, aliases: ["1co", "1cor", "1 cor"] },
+      { id: "2CO", name: "2 Corinthians", ch: 13, aliases: ["2co", "2cor", "2 cor"] },
+      { id: "GAL", name: "Galatians", ch: 6, aliases: ["gal", "ga"] },
+      { id: "EPH", name: "Ephesians", ch: 6, aliases: ["eph"] },
+      { id: "PHP", name: "Philippians", ch: 4, aliases: ["php", "phil"] },
+      { id: "COL", name: "Colossians", ch: 4, aliases: ["col"] },
+      { id: "1TH", name: "1 Thessalonians", ch: 5, aliases: ["1th", "1thess", "1 thess"] },
+      { id: "2TH", name: "2 Thessalonians", ch: 3, aliases: ["2th", "2thess", "2 thess"] },
+      { id: "1TI", name: "1 Timothy", ch: 6, aliases: ["1ti", "1tim", "1 tim"] },
+      { id: "2TI", name: "2 Timothy", ch: 4, aliases: ["2ti", "2tim", "2 tim"] },
+      { id: "TIT", name: "Titus", ch: 3, aliases: ["tit"] },
+      { id: "PHM", name: "Philemon", ch: 1, aliases: ["phm", "phlm"] },
+      { id: "HEB", name: "Hebrews", ch: 13, aliases: ["heb"] },
+      { id: "JAS", name: "James", ch: 5, aliases: ["jas", "jam", "jm"] },
+      { id: "1PE", name: "1 Peter", ch: 5, aliases: ["1pe", "1pet", "1 pet"] },
+      { id: "2PE", name: "2 Peter", ch: 3, aliases: ["2pe", "2pet", "2 pet"] },
+      { id: "1JN", name: "1 John", ch: 5, aliases: ["1jn", "1john", "1 john"] },
+      { id: "2JN", name: "2 John", ch: 1, aliases: ["2jn", "2john", "2 john"] },
+      { id: "3JN", name: "3 John", ch: 1, aliases: ["3jn", "3john", "3 john"] },
+      { id: "JUD", name: "Jude", ch: 1, aliases: ["jud", "jude"] },
+      { id: "REV", name: "Revelation", ch: 22, aliases: ["rev", "re"] }
+    ];
+
+    const TRANS_LABELS = { BSB: "BSB", engwebp: "WEB", eng_kjv: "KJV" };
+    const bibleCache = new Map();
+
+    function loadBiblePos() {
+      try { return JSON.parse(localStorage.getItem("prayer_board_bible_pos") || "{}"); }
+      catch { return {}; }
+    }
+    function loadHighlights() {
+      try { return JSON.parse(localStorage.getItem("prayer_board_highlights") || "{}"); }
+      catch { return {}; }
+    }
+    function saveHighlights() {
+      try { localStorage.setItem("prayer_board_highlights", JSON.stringify(bibleHighlights)); } catch {}
+      document.getElementById("hl-count").textContent = String(Object.keys(bibleHighlights).length);
+    }
+
+    let biblePos = Object.assign({ bookId: "PSA", chapter: 23, trans: "BSB" }, loadBiblePos());
+    let bibleHighlights = loadHighlights();
+    let bibleTab = "read";
+    let bibleChapterItems = []; // [{type:'heading', text}, {type:'verse', number, text}]
+    let selectedVerses = new Set(); // Set of verse numbers
+    let bibleTargetInput = null; // null = default (open Post Prayer modal), or a textarea element
+
+    const bibleBackdrop = document.getElementById("bible-backdrop");
+    const bibleBookSelect = document.getElementById("bible-book-select");
+    const bibleChapterSelect = document.getElementById("bible-chapter-select");
+    const bibleTransSelect = document.getElementById("bible-trans-select");
+    const bibleBody = document.getElementById("bible-body");
+    const bibleActionDock = document.getElementById("bible-action-dock");
+    const bibleDockNotice = document.getElementById("bible-dock-notice");
+
+    function initBibleSelectors() {
+      bibleBookSelect.innerHTML = "";
+      BIBLE_BOOKS.forEach((b) => {
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        opt.textContent = b.name;
+        bibleBookSelect.appendChild(opt);
+      });
+      bibleBookSelect.value = biblePos.bookId;
+      bibleTransSelect.value = biblePos.trans;
+      populateChapterSelect();
+      document.getElementById("hl-count").textContent = String(Object.keys(bibleHighlights).length);
+    }
+
+    function getBookById(id) {
+      return BIBLE_BOOKS.find((b) => b.id === id) || BIBLE_BOOKS[18]; // fallback Psalms
+    }
+
+    function populateChapterSelect() {
+      const book = getBookById(biblePos.bookId);
+      bibleChapterSelect.innerHTML = "";
+      for (let i = 1; i <= book.ch; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = `Ch. ${i}`;
+        bibleChapterSelect.appendChild(opt);
+      }
+      if (biblePos.chapter > book.ch) biblePos.chapter = 1;
+      bibleChapterSelect.value = String(biblePos.chapter);
+    }
+
+    function extractHelloAoText(parts) {
+      if (!Array.isArray(parts)) return "";
+      let out = "";
+      for (const part of parts) {
+        if (typeof part === "string") {
+          out += (out && !out.endsWith(" ") ? " " : "") + part;
+        } else if (part && typeof part === "object") {
+          if (part.lineBreak) {
+            out += " ";
+          } else if (typeof part.text === "string") {
+            out += (out && !out.endsWith(" ") ? " " : "") + part.text;
+          }
+        }
+      }
+      return out.replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
+    }
+
+    async function fetchBibleChapter(trans, bookId, chapter) {
+      const cacheKey = `${trans}:${bookId}:${chapter}`;
+      if (bibleCache.has(cacheKey)) return bibleCache.get(cacheKey);
+
+      // Primary: Free Use Bible API (bible.helloao.org)
+      try {
+        const res = await fetch(`https://bible.helloao.org/api/${trans}/${bookId}/${chapter}.json`);
+        if (!res.ok) throw new Error("Primary API unavailable");
+        const data = await res.json();
+        const items = [];
+        for (const block of (data?.chapter?.content || [])) {
+          if (block.type === "heading") {
+            const text = extractHelloAoText(block.content);
+            if (text) items.push({ type: "heading", text });
+          } else if (block.type === "verse") {
+            const text = extractHelloAoText(block.content);
+            if (text) items.push({ type: "verse", number: Number(block.number), text });
+          }
+        }
+        if (items.length > 0) {
+          bibleCache.set(cacheKey, items);
+          return items;
+        }
+      } catch {}
+
+      // Fallback: bible-api.com
+      const fallbackTrans = trans === "eng_kjv" ? "kjv" : "web";
+      const fbRes = await fetch(`https://bible-api.com/data/${fallbackTrans}/${bookId}/${chapter}`);
+      if (!fbRes.ok) throw new Error("Could not load chapter right now. Check your internet connection.");
+      const fbData = await fbRes.json();
+      const items = (fbData.verses || []).map((v) => ({
+        type: "verse",
+        number: Number(v.verse),
+        text: String(v.text || "").replace(/\s+/g, " ").trim()
+      }));
+      bibleCache.set(cacheKey, items);
+      return items;
+    }
+
+    async function loadAndRenderChapter(scrollToVerse = null) {
+      bibleTab = "read";
+      updateBibleTabUI();
+      selectedVerses.clear();
+      updateBibleActionDock();
+
+      try { localStorage.setItem("prayer_board_bible_pos", JSON.stringify(biblePos)); } catch {}
+      bibleBookSelect.value = biblePos.bookId;
+      populateChapterSelect();
+      bibleTransSelect.value = biblePos.trans;
+
+      const book = getBookById(biblePos.bookId);
+      bibleBody.innerHTML = `<p class="timestamp" style="text-align:center; padding:40px 0;">Loading ${book.name} ${biblePos.chapter}...</p>`;
+
+      try {
+        bibleChapterItems = await fetchBibleChapter(biblePos.trans, biblePos.bookId, biblePos.chapter);
+        renderBibleChapter(scrollToVerse);
+      } catch (err) {
+        bibleBody.innerHTML = "";
+        const p = document.createElement("p");
+        p.className = "error-msg";
+        p.textContent = err.message || "Could not load this chapter.";
+        bibleBody.appendChild(p);
+      }
+    }
+
+    function renderBibleChapter(scrollToVerse = null) {
+      const book = getBookById(biblePos.bookId);
+      bibleBody.innerHTML = "";
+
+      const h = document.createElement("h3");
+      h.className = "bible-chapter-title";
+      h.textContent = `${book.name} ${biblePos.chapter}`;
+      const tip = document.createElement("p");
+      tip.className = "bible-tip";
+      tip.textContent = "Tap any verse(s) to highlight or send into a prayer.";
+      bibleBody.append(h, tip);
+
+      let targetEl = null;
+
+      bibleChapterItems.forEach((item) => {
+        if (item.type === "heading") {
+          const hd = document.createElement("div");
+          hd.className = "bible-heading";
+          hd.textContent = item.text;
+          bibleBody.appendChild(hd);
+          return;
+        }
+
+        const vEl = document.createElement("div");
+        vEl.className = "bible-verse";
+        vEl.dataset.verse = String(item.number);
+
+        const hlKey = `${biblePos.bookId}:${biblePos.chapter}:${item.number}`;
+        if (bibleHighlights[hlKey]?.color) {
+          vEl.classList.add(`hl-${bibleHighlights[hlKey].color}`);
+        }
+        if (selectedVerses.has(item.number)) {
+          vEl.classList.add("is-selected");
+        }
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "bible-verse-num";
+        numSpan.textContent = String(item.number);
+        vEl.append(numSpan, document.createTextNode(item.text));
+
+        vEl.addEventListener("click", () => {
+          if (selectedVerses.has(item.number)) {
+            selectedVerses.delete(item.number);
+            vEl.classList.remove("is-selected");
+          } else {
+            selectedVerses.add(item.number);
+            vEl.classList.add("is-selected");
+          }
+          updateBibleActionDock();
+        });
+
+        if (scrollToVerse && item.number === scrollToVerse) {
+          targetEl = vEl;
+          vEl.classList.add("is-flash");
+        }
+
+        bibleBody.appendChild(vEl);
+      });
+
+      if (targetEl) {
+        setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      } else {
+        bibleBody.scrollTop = 0;
+      }
+    }
+
+    function formatVerseNumberRanges(nums) {
+      if (nums.length === 0) return "";
+      const sorted = Array.from(nums).sort((a, b) => a - b);
+      const parts = [];
+      let start = sorted[0], prev = sorted[0];
+      for (let i = 1; i < sorted.length; i++) {
+        if (sorted[i] === prev + 1) {
+          prev = sorted[i];
+        } else {
+          parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+          start = prev = sorted[i];
+        }
+      }
+      parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+      return parts.join(", ");
+    }
+
+    function buildSelectedPassage() {
+      const book = getBookById(biblePos.bookId);
+      const sortedNums = Array.from(selectedVerses).sort((a, b) => a - b);
+      const verseMap = new Map(bibleChapterItems.filter((i) => i.type === "verse").map((i) => [i.number, i.text]));
+      const text = sortedNums.map((n) => verseMap.get(n) || "").filter(Boolean).join(" ");
+      const rangeStr = formatVerseNumberRanges(sortedNums);
+      const ref = `${book.name} ${biblePos.chapter}:${rangeStr}`;
+      const transLabel = TRANS_LABELS[biblePos.trans] || biblePos.trans;
+      return {
+        ref,
+        text,
+        transLabel,
+        formatted: `📖 “${text}” — ${ref} (${transLabel})`
+      };
+    }
+
+    function updateBibleActionDock() {
+      bibleDockNotice.textContent = "";
+      if (bibleTab !== "read" || selectedVerses.size === 0) {
+        bibleActionDock.classList.add("hidden");
+        return;
+      }
+      const book = getBookById(biblePos.bookId);
+      const rangeStr = formatVerseNumberRanges(selectedVerses);
+      document.getElementById("bible-sel-label").textContent = `${book.name} ${biblePos.chapter}:${rangeStr}`;
+
+      const sendBtn = document.getElementById("bible-send-prayer-btn");
+      sendBtn.textContent = bibleTargetInput ? "🙏 Insert Verse" : "🙏 Send to Prayer";
+      bibleActionDock.classList.remove("hidden");
+    }
+
+    function renderHighlightsTab() {
+      bibleTab = "highlights";
+      updateBibleTabUI();
+      selectedVerses.clear();
+      updateBibleActionDock();
+      bibleBody.innerHTML = "";
+
+      const entries = Object.entries(bibleHighlights).sort((a, b) => (b[1].savedAt || 0) - (a[1].savedAt || 0));
+      if (entries.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.style.padding = "34px 18px";
+        const h3 = document.createElement("h3");
+        h3.textContent = "No highlights yet";
+        const p = document.createElement("p");
+        p.style.marginBottom = "0";
+        p.textContent = "Tap any verse while reading and pick a color to save it privately on this device.";
+        empty.append(h3, p);
+        bibleBody.appendChild(empty);
+        return;
+      }
+
+      entries.forEach(([key, item]) => {
+        const card = document.createElement("div");
+        card.className = `highlight-list-card hl-${item.color || "gold"}`;
+
+        const quote = document.createElement("div");
+        quote.className = "scripture-card-quote";
+        quote.textContent = `“${item.text}”`;
+
+        const foot = document.createElement("div");
+        foot.className = "space-between";
+        foot.style.marginTop = "8px";
+
+        const ref = document.createElement("span");
+        ref.className = "scripture-card-ref";
+        ref.textContent = `${item.ref} (${TRANS_LABELS[item.trans] || item.trans || "BSB"})`;
+
+        const btns = document.createElement("div");
+        btns.className = "row";
+        btns.style.gap = "6px";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "btn-ghost";
+        openBtn.style.padding = "4px 8px";
+        openBtn.style.fontSize = "0.76rem";
+        openBtn.textContent = "Read";
+        openBtn.addEventListener("click", () => {
+          biblePos.bookId = item.bookId;
+          biblePos.chapter = item.chapter;
+          if (item.trans) biblePos.trans = item.trans;
+          loadAndRenderChapter(item.verse);
+        });
+
+        const prayBtn = document.createElement("button");
+        prayBtn.type = "button";
+        prayBtn.className = "btn-secondary";
+        prayBtn.style.padding = "4px 10px";
+        prayBtn.style.fontSize = "0.76rem";
+        prayBtn.textContent = "🙏 Pray";
+        prayBtn.addEventListener("click", () => {
+          const transLabel = TRANS_LABELS[item.trans] || item.trans || "BSB";
+          sendVerseStringToPrayer(`📖 “${item.text}” — ${item.ref} (${transLabel})`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-ghost";
+        delBtn.style.padding = "4px 7px";
+        delBtn.style.fontSize = "0.76rem";
+        delBtn.textContent = "✕";
+        delBtn.title = "Remove highlight";
+        delBtn.addEventListener("click", () => {
+          delete bibleHighlights[key];
+          saveHighlights();
+          renderHighlightsTab();
+        });
+
+        btns.append(openBtn, prayBtn, delBtn);
+        foot.append(ref, btns);
+        card.append(quote, foot);
+        bibleBody.appendChild(card);
+      });
+    }
+
+    function updateBibleTabUI() {
+      document.getElementById("bible-tab-read").classList.toggle("active", bibleTab === "read");
+      document.getElementById("bible-tab-highlights").classList.toggle("active", bibleTab === "highlights");
+      document.getElementById("bible-pager-wrap").classList.toggle("hidden", bibleTab !== "read");
+    }
+
+    function parseScriptureReference(raw) {
+      const cleaned = raw.trim().replace(/[–—]/g, "-");
+      const m = cleaned.match(/^([1-3]?\s*[a-zA-Z\s]+?)\s+(\d+)(?::(\d+))?/);
+      if (!m) return null;
+      const bookQuery = m[1].trim().toLowerCase().replace(/\./g, "");
+      const chapter = Math.max(1, parseInt(m[2], 10));
+      const verse = m[3] ? Math.max(1, parseInt(m[3], 10)) : null;
+
+      const book = BIBLE_BOOKS.find((b) =>
+        b.name.toLowerCase() === bookQuery ||
+        b.id.toLowerCase() === bookQuery ||
+        b.aliases.includes(bookQuery) ||
+        b.name.toLowerCase().startsWith(bookQuery)
+      );
+      if (!book) return null;
+      return { bookId: book.id, chapter: Math.min(chapter, book.ch), verse };
+    }
+
+    function openBibleDrawer({ targetInput = null, jumpRef = null } = {}) {
+      bibleTargetInput = targetInput;
+      bibleBackdrop.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      if (jumpRef) {
+        const parsed = parseScriptureReference(jumpRef);
+        if (parsed) {
+          biblePos.bookId = parsed.bookId;
+          biblePos.chapter = parsed.chapter;
+          loadAndRenderChapter(parsed.verse);
+          return;
+        }
+      }
+      loadAndRenderChapter();
+    }
+
+    function closeBibleDrawer() {
+      bibleBackdrop.classList.add("hidden");
+      bibleTargetInput = null;
+      if (postModal.classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    function insertTextIntoTextarea(textarea, verseLine) {
+      const existing = textarea.value.trim();
+      const combined = existing ? `${existing}\n\n${verseLine}\n` : `${verseLine}\n\n`;
+      const maxLen = textarea.maxLength > 0 ? textarea.maxLength : 1500;
+      textarea.value = combined.length > maxLen ? combined.slice(0, maxLen) : combined;
+      textarea.dispatchEvent(new Event("input"));
+      textarea.focus();
+      textarea.setSelectionRange(textarea.value.length, textarea.value.length);
+    }
+
+    function sendVerseStringToPrayer(verseLine) {
+      if (bibleTargetInput) {
+        const target = bibleTargetInput;
+        closeBibleDrawer();
+        insertTextIntoTextarea(target, verseLine);
+        return;
+      }
+      if (!currentBoardHash) {
+        bibleDockNotice.textContent = "Join or create a prayer board first to post this verse (or tap Copy!).";
+        return;
+      }
+      closeBibleDrawer();
+      openPostModal();
+      insertTextIntoTextarea(document.getElementById("post-body"), verseLine);
+    }
+
+    // Wire Bible UI events
+    initBibleSelectors();
+    document.getElementById("open-bible-btn").addEventListener("click", () => openBibleDrawer());
+    document.getElementById("post-add-verse-btn").addEventListener("click", () => {
+      openBibleDrawer({ targetInput: document.getElementById("post-body") });
+    });
+    document.getElementById("close-bible-btn").addEventListener("click", closeBibleDrawer);
+    bibleBackdrop.addEventListener("click", (e) => {
+      if (e.target === bibleBackdrop) closeBibleDrawer();
+    });
+
+    bibleBookSelect.addEventListener("change", () => {
+      biblePos.bookId = bibleBookSelect.value;
+      biblePos.chapter = 1;
+      loadAndRenderChapter();
+    });
+    bibleChapterSelect.addEventListener("change", () => {
+      biblePos.chapter = Number(bibleChapterSelect.value);
+      loadAndRenderChapter();
+    });
+    bibleTransSelect.addEventListener("change", () => {
+      biblePos.trans = bibleTransSelect.value;
+      loadAndRenderChapter();
+    });
+
+    document.getElementById("bible-prev-btn").addEventListener("click", () => {
+      const idx = BIBLE_BOOKS.findIndex((b) => b.id === biblePos.bookId);
+      if (biblePos.chapter > 1) {
+        biblePos.chapter -= 1;
+      } else if (idx > 0) {
+        biblePos.bookId = BIBLE_BOOKS[idx - 1].id;
+        biblePos.chapter = BIBLE_BOOKS[idx - 1].ch;
+      }
+      loadAndRenderChapter();
+    });
+
+    document.getElementById("bible-next-btn").addEventListener("click", () => {
+      const idx = BIBLE_BOOKS.findIndex((b) => b.id === biblePos.bookId);
+      const book = BIBLE_BOOKS[idx];
+      if (biblePos.chapter < book.ch) {
+        biblePos.chapter += 1;
+      } else if (idx < BIBLE_BOOKS.length - 1) {
+        biblePos.bookId = BIBLE_BOOKS[idx + 1].id;
+        biblePos.chapter = 1;
+      }
+      loadAndRenderChapter();
+    });
+
+    document.getElementById("bible-jump-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("bible-jump-input");
+      const parsed = parseScriptureReference(input.value);
+      if (!parsed) {
+        input.setCustomValidity("Try a format like Psalm 23 or John 3:16");
+        input.reportValidity();
+        setTimeout(() => input.setCustomValidity(""), 1500);
+        return;
+      }
+      biblePos.bookId = parsed.bookId;
+      biblePos.chapter = parsed.chapter;
+      loadAndRenderChapter(parsed.verse);
+      input.blur();
+    });
+
+    document.getElementById("bible-tab-read").addEventListener("click", () => loadAndRenderChapter());
+    document.getElementById("bible-tab-highlights").addEventListener("click", renderHighlightsTab);
+
+    document.getElementById("bible-clear-sel-btn").addEventListener("click", () => {
+      selectedVerses.clear();
+      document.querySelectorAll(".bible-verse.is-selected").forEach((el) => el.classList.remove("is-selected"));
+      updateBibleActionDock();
+    });
+
+    document.querySelectorAll("[data-hl-color]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const color = btn.dataset.hlColor;
+        const book = getBookById(biblePos.bookId);
+        const verseMap = new Map(bibleChapterItems.filter((i) => i.type === "verse").map((i) => [i.number, i.text]));
+
+        selectedVerses.forEach((vNum) => {
+          const key = `${biblePos.bookId}:${biblePos.chapter}:${vNum}`;
+          if (!color) {
+            delete bibleHighlights[key];
+          } else {
+            bibleHighlights[key] = {
+              color,
+              text: verseMap.get(vNum) || "",
+              ref: `${book.name} ${biblePos.chapter}:${vNum}`,
+              bookId: biblePos.bookId,
+              chapter: biblePos.chapter,
+              verse: vNum,
+              trans: biblePos.trans,
+              savedAt: Date.now()
+            };
+          }
+          const vEl = bibleBody.querySelector(`.bible-verse[data-verse="${vNum}"]`);
+          if (vEl) {
+            vEl.classList.remove("hl-gold", "hl-sage", "hl-sky", "hl-rose", "hl-lavender");
+            if (color) vEl.classList.add(`hl-${color}`);
+          }
+        });
+        saveHighlights();
+      });
+    });
+
+    document.getElementById("bible-copy-btn").addEventListener("click", async () => {
+      const passage = buildSelectedPassage();
+      await navigator.clipboard.writeText(passage.formatted);
+      const btn = document.getElementById("bible-copy-btn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1400);
+    });
+
+    document.getElementById("bible-send-prayer-btn").addEventListener("click", () => {
+      const passage = buildSelectedPassage();
+      sendVerseStringToPrayer(passage.formatted);
+    });
 
     // =========================================================================
     // CRYPTO & FORMATTING HELPERS
@@ -1595,8 +2586,62 @@
       });
     }
 
+    // Safely renders plain text + detects attached 📖 Scripture cards (100% XSS-safe)
+    function renderRichPrayerText(container, rawText) {
+      const lines = rawText.split("\n");
+      let textBuffer = [];
+
+      function flushBuffer() {
+        const joined = textBuffer.join("\n").trim();
+        textBuffer = [];
+        if (!joined) return;
+        const p = document.createElement("p");
+        p.className = "post-text-block";
+        p.textContent = joined;
+        container.appendChild(p);
+      }
+
+      const verseRegex = /^📖\s*“(.+)”\s*—\s*(.+?)(?:\s*\(([A-Za-z]+)\))?$/;
+
+      lines.forEach((line) => {
+        const m = line.trim().match(verseRegex);
+        if (m) {
+          flushBuffer();
+          const card = document.createElement("div");
+          card.className = "scripture-card";
+
+          const q = document.createElement("div");
+          q.className = "scripture-card-quote";
+          q.textContent = `“${m[1]}”`;
+
+          const foot = document.createElement("div");
+          foot.className = "scripture-card-footer";
+
+          const refEl = document.createElement("span");
+          refEl.className = "scripture-card-ref";
+          refEl.textContent = m[3] ? `${m[2]} (${m[3]})` : m[2];
+
+          const readBtn = document.createElement("button");
+          readBtn.type = "button";
+          readBtn.className = "scripture-open-btn";
+          readBtn.textContent = "Read Chapter ↗";
+          readBtn.addEventListener("click", () => {
+            openBibleDrawer({ jumpRef: m[2] });
+          });
+
+          foot.append(refEl, readBtn);
+          card.append(q, foot);
+          container.appendChild(card);
+        } else {
+          textBuffer.push(line);
+        }
+      });
+
+      flushBuffer();
+    }
+
     // =========================================================================
-    // CUSTOM VOICE MEMO PLAYER (Matching Glass UI, No Browser Three Dots)
+    // CUSTOM VOICE MEMO PLAYER
     // =========================================================================
     const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>';
     const PAUSE_SVG = '<svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/></svg>';
@@ -1676,9 +2721,7 @@
             currentlyPlayingAudio.pause();
           }
           currentlyPlayingAudio = audio;
-          try {
-            await audio.play();
-          } catch {}
+          try { await audio.play(); } catch {}
         } else {
           audio.pause();
         }
@@ -1709,9 +2752,7 @@
 
       range.addEventListener("input", () => {
         const dur = getDuration();
-        if (dur > 0) {
-          audio.currentTime = (Number(range.value) / 100) * dur;
-        }
+        if (dur > 0) audio.currentTime = (Number(range.value) / 100) * dur;
       });
 
       speedBtn.addEventListener("click", () => {
@@ -1871,7 +2912,9 @@
 
     function closePostModal() {
       postModal.classList.add("hidden");
-      document.body.style.overflow = "";
+      if (bibleBackdrop.classList.contains("hidden")) {
+        document.body.style.overflow = "";
+      }
       postRecorder.reset();
     }
 
@@ -1883,8 +2926,9 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!postModal.classList.contains("hidden")) closePostModal();
-        if (!themePanel.classList.contains("hidden")) themePanel.classList.add("hidden");
+        if (!bibleBackdrop.classList.contains("hidden")) closeBibleDrawer();
+        else if (!postModal.classList.contains("hidden")) closePostModal();
+        else if (!themePanel.classList.contains("hidden")) themePanel.classList.add("hidden");
       }
     });
 
@@ -2105,10 +3149,10 @@
         card.appendChild(top);
 
         if (post.body) {
-          const p = document.createElement("p");
-          p.className = "post-body";
-          p.textContent = post.body;
-          card.appendChild(p);
+          const bodyEl = document.createElement("div");
+          bodyEl.className = "post-body";
+          renderRichPrayerText(bodyEl, post.body);
+          card.appendChild(bodyEl);
         }
 
         const audioUrl = getAudioUrl(post.audio_path);
@@ -2248,9 +3292,8 @@
 
           if (c.body) {
             const cb = document.createElement("div");
-            cb.style.whiteSpace = "pre-wrap";
             cb.style.marginTop = "6px";
-            cb.textContent = c.body;
+            renderRichPrayerText(cb, c.body);
             cDiv.appendChild(cb);
           }
 
@@ -2261,7 +3304,7 @@
           commentsWrap.appendChild(cDiv);
         });
 
-        // Collapsible reply composer
+        // Collapsible reply composer (optional name + text + verse + voice memo)
         const replyForm = document.createElement("form");
         replyForm.className = "comment-form hidden";
 
@@ -2277,15 +3320,27 @@
         replyInput.rows = 2;
         replyInput.maxLength = 1000;
         replyInput.style.minHeight = "68px";
-        replyInput.placeholder = "Write a supportive prayer or record a voice note...";
+        replyInput.placeholder = "Write a supportive prayer, add a Bible verse, or record a voice note...";
 
         const recRow = document.createElement("div");
         recRow.className = "row";
         recRow.style.margin = "10px 0";
+
+        const replyVerseBtn = document.createElement("button");
+        replyVerseBtn.type = "button";
+        replyVerseBtn.className = "btn-outline";
+        replyVerseBtn.style.fontSize = "0.82rem";
+        replyVerseBtn.style.padding = "8px 12px";
+        replyVerseBtn.textContent = "📖 Add Verse";
+        replyVerseBtn.addEventListener("click", () => {
+          openBibleDrawer({ targetInput: replyInput });
+        });
+
         const recBtn = document.createElement("button");
         recBtn.type = "button";
         recBtn.className = "btn-secondary";
-        recBtn.style.fontSize = "0.84rem";
+        recBtn.style.fontSize = "0.82rem";
+        recBtn.style.padding = "8px 12px";
         recBtn.textContent = "🎙️ Record Voice Memo (max 10 min)";
         const recStatus = document.createElement("span");
         recStatus.className = "timestamp";
@@ -2293,7 +3348,7 @@
         recClear.type = "button";
         recClear.className = "btn-ghost hidden";
         recClear.textContent = "Remove";
-        recRow.append(recBtn, recStatus, recClear);
+        recRow.append(replyVerseBtn, recBtn, recStatus, recClear);
 
         const recPreviewSlot = document.createElement("div");
 
