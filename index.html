@@ -468,11 +468,11 @@
     }
 
     /* =====================================================================
-       GLASS CARDS & LANDING
+       GLASS CARDS, SAVED BOARDS & LANDING
        ===================================================================== */
     .landing-header {
       text-align: center;
-      margin: 10px 0 28px;
+      margin: 10px 0 26px;
     }
     .landing-mark {
       display: inline-flex;
@@ -517,10 +517,62 @@
 
     .gate-card {
       max-width: 540px;
-      margin: 0 auto;
-      padding: 26px;
+      margin: 0 auto 18px;
+      padding: 24px;
       box-shadow: var(--shadow-md);
     }
+
+    .saved-boards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .saved-board-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 15px;
+      padding: 11px 13px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .saved-board-item:hover {
+      background: var(--glass-strong);
+      border-color: var(--accent-glow);
+      transform: translateY(-1px);
+    }
+    .saved-board-open {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .saved-board-open:hover { background: transparent; }
+    .saved-board-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .saved-board-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
     .tab-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -705,6 +757,15 @@
     .code-chip:hover {
       background: var(--accent-soft);
       transform: translateY(-1px);
+    }
+    .save-chip {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .save-chip.is-saved {
+      background: var(--gold-soft);
+      color: var(--gold);
     }
     .hud-actions {
       display: flex;
@@ -1116,13 +1177,13 @@
     }
     .bible-controls-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.75fr 0.85fr;
+      grid-template-columns: 1.25fr 0.7fr 1.05fr;
       gap: 8px;
       margin-top: 12px;
     }
     .bible-controls-grid select {
       padding: 9px 10px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .bible-jump-row {
       display: flex;
@@ -1134,10 +1195,33 @@
       font-size: 0.86rem;
     }
 
+    .bible-ext-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .ext-ver-btn {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--glass-soft);
+      color: var(--accent);
+      border: 1px solid var(--glass-border-subtle);
+    }
+    .ext-ver-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-glow);
+    }
+
     .bible-subtabs {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 11px;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -1337,7 +1421,7 @@
       .board-hud, .post-card, .modal-dialog, .gate-card { padding: 18px; }
       .hud-actions { width: 100%; }
       .hud-actions .post-cta-btn { flex: 1; }
-      .bible-controls-grid { grid-template-columns: 1fr 0.65fr 0.75fr; }
+      .bible-controls-grid { grid-template-columns: 1.1fr 0.65fr 0.95fr; }
     }
   </style>
 </head>
@@ -1402,7 +1486,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- LANDING / JOIN OR CREATE VIEW                                       -->
+    <!-- LANDING / SAVED BOARDS / JOIN OR CREATE VIEW                        -->
     <!-- =================================================================== -->
     <section id="gate-view">
       <header class="landing-header">
@@ -1410,6 +1494,17 @@
         <h1>Shared Prayer Board</h1>
         <p>A peaceful place to lift one another up in prayer—no accounts, no sign-ups, just a shared code.</p>
       </header>
+
+      <!-- SAVED BOARDS (Private to this device) -->
+      <div id="saved-boards-card" class="card gate-card hidden">
+        <div class="space-between">
+          <div>
+            <strong class="serif" style="font-size:1.18rem;">★ Your Saved Boards</strong>
+            <div class="timestamp">Saved privately on this device</div>
+          </div>
+        </div>
+        <div id="saved-boards-list" class="saved-boards-list"></div>
+      </div>
 
       <div class="card gate-card">
         <div class="tab-bar" role="tablist">
@@ -1511,8 +1606,9 @@
                 <span id="active-board-code"></span>
                 <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.78;">Copy</span>
               </button>
+              <button type="button" id="save-board-toggle-btn" class="btn-ghost save-chip" title="Save or unsave this board on your device">★ Saved</button>
               <button type="button" id="steward-toggle-btn" class="btn-ghost">Steward Mode</button>
-              <button type="button" id="leave-board-btn" class="btn-ghost">Leave</button>
+              <button type="button" id="leave-board-btn" class="btn-ghost">Switch Board</button>
             </div>
           </div>
 
@@ -1617,10 +1713,11 @@
         <div class="bible-controls-grid">
           <select id="bible-book-select" aria-label="Book"></select>
           <select id="bible-chapter-select" aria-label="Chapter"></select>
-          <select id="bible-trans-select" aria-label="Translation">
-            <option value="BSB">BSB</option>
-            <option value="engwebp">WEB</option>
+          <select id="bible-trans-select" aria-label="In-app translation">
+            <option value="ESV">ESV</option>
             <option value="eng_kjv">KJV</option>
+            <option value="BSB">BSB (Modern)</option>
+            <option value="engwebp">WEB (Modern)</option>
           </select>
         </div>
 
@@ -1628,6 +1725,13 @@
           <input id="bible-jump-input" type="search" placeholder="Jump to verse (e.g. Psalm 23, John 3:16, Rom 8:28)..." />
           <button type="submit" class="btn-secondary" style="padding:8px 14px; font-size:0.84rem;">Go</button>
         </form>
+
+        <!-- Quick-open licensed versions on BibleGateway -->
+        <div class="bible-ext-bar">
+          <span>Also open in:</span>
+          <button type="button" class="ext-ver-btn" data-ext-ver="NIV">NIV ↗</button>
+          <button type="button" class="ext-ver-btn" data-ext-ver="NLT">NLT ↗</button>
+        </div>
 
         <div class="bible-subtabs">
           <div class="bible-tab-group">
@@ -1682,6 +1786,7 @@
     // State
     let currentBoardName = "Shared Prayer Board";
     let currentBoardCode = "";
+    let currentBoardNormalized = "";
     let currentBoardHash = "";
     let currentStewardHash = "";
     let realtimeChannel = null;
@@ -1703,41 +1808,146 @@
     const CRISIS_REGEX = /\b(kill myself|suicide|end my life|want to die|hurt myself|self[- ]?harm|no reason to live)\b/i;
 
     // =========================================================================
-    // RANDOMIZED FLOATING SCRIPTURE POOL (Changes on Every Page Reload!)
+    // SAVED BOARDS (Private Local Storage — No Accounts Needed)
+    // =========================================================================
+    const SAVED_BOARDS_KEY = "prayer_board_saved_boards";
+
+    function loadSavedBoards() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(SAVED_BOARDS_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function persistSavedBoards(list) {
+      try { localStorage.setItem(SAVED_BOARDS_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    function isBoardSaved(normalized) {
+      return loadSavedBoards().some((b) => b.normalized === normalized);
+    }
+
+    function upsertSavedBoard(code, name) {
+      const normalized = normalizeCode(code);
+      if (!normalized) return;
+      const list = loadSavedBoards().filter((b) => b.normalized !== normalized);
+      list.unshift({
+        code: formatDisplayCode(code),
+        normalized,
+        name: name || "Shared Prayer Board",
+        lastVisited: Date.now()
+      });
+      persistSavedBoards(list.slice(0, 20));
+      renderSavedBoards();
+      updateSaveBoardBtn();
+    }
+
+    function removeSavedBoard(normalized) {
+      const list = loadSavedBoards().filter((b) => b.normalized !== normalized);
+      persistSavedBoards(list);
+      renderSavedBoards();
+      updateSaveBoardBtn();
+    }
+
+    function updateSaveBoardBtn() {
+      const btn = document.getElementById("save-board-toggle-btn");
+      if (!btn || !currentBoardNormalized) return;
+      const saved = isBoardSaved(currentBoardNormalized);
+      btn.textContent = saved ? "★ Saved" : "☆ Save Board";
+      btn.classList.toggle("is-saved", saved);
+    }
+
+    function renderSavedBoards() {
+      const card = document.getElementById("saved-boards-card");
+      const listEl = document.getElementById("saved-boards-list");
+      const boards = loadSavedBoards();
+
+      if (boards.length === 0) {
+        card.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      card.classList.remove("hidden");
+      listEl.innerHTML = "";
+
+      boards.forEach((b) => {
+        const row = document.createElement("div");
+        row.className = "saved-board-item";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "saved-board-open";
+
+        const title = document.createElement("span");
+        title.className = "saved-board-title";
+        title.textContent = b.name || "Shared Prayer Board";
+
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "saved-board-code";
+        codeSpan.textContent = b.code;
+
+        openBtn.append(title, codeSpan);
+        openBtn.addEventListener("click", () => {
+          document.getElementById("gate-error").classList.add("hidden");
+          enterBoard(b.code);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-ghost";
+        delBtn.style.padding = "6px 9px";
+        delBtn.title = "Remove from saved boards";
+        delBtn.setAttribute("aria-label", `Remove ${b.name}`);
+        delBtn.textContent = "✕";
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeSavedBoard(b.normalized);
+        });
+
+        row.append(openBtn, delBtn);
+        listEl.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // RANDOMIZED FLOATING SCRIPTURE BACKDROP (Changes on Every Page Reload)
     // =========================================================================
     const SCRIPTURE_POOL = [
-      { text: "Be still and know He is God", ref: "Psalm 46:10" },
-      { text: "Bring every worry to God in prayer", ref: "Philippians 4:6" },
-      { text: "Peace that goes beyond understanding", ref: "Philippians 4:7" },
-      { text: "Keep praying without ceasing", ref: "1 Thessalonians 5:17" },
-      { text: "Rest for every weary heart", ref: "Matthew 11:28" },
-      { text: "Carry one another's burdens in love", ref: "Galatians 6:2" },
-      { text: "He stays close to the brokenhearted", ref: "Psalm 34:18" },
-      { text: "Where two or three gather together", ref: "Matthew 18:20" },
-      { text: "The Lord is my shepherd; I lack nothing", ref: "Psalm 23:1" },
-      { text: "Cast all your anxieties on Him, for He cares", ref: "1 Peter 5:7" },
-      { text: "His mercies are new every morning", ref: "Lamentations 3:22–23" },
-      { text: "Trust in the Lord with all your heart", ref: "Proverbs 3:5" },
-      { text: "Do not fear, for I am with you", ref: "Isaiah 41:10" },
-      { text: "Those who hope in the Lord renew their strength", ref: "Isaiah 40:31" },
-      { text: "Be joyful in hope, patient in affliction, faithful in prayer", ref: "Romans 12:12" },
-      { text: "The Lord is my light and my salvation", ref: "Psalm 27:1" },
-      { text: "God is our refuge and strength, an ever-present help", ref: "Psalm 46:1" },
-      { text: "Give thanks to the Lord, for His love endures forever", ref: "Psalm 107:1" },
-      { text: "He heals the brokenhearted and binds up their wounds", ref: "Psalm 147:3" },
-      { text: "Your word is a lamp to my feet and a light to my path", ref: "Psalm 119:105" },
-      { text: "The prayer of a righteous person is powerful and effective", ref: "James 5:16" },
-      { text: "I lift up my eyes to the hills—where does my help come from?", ref: "Psalm 121:1–2" },
-      { text: "Weeping may stay for the night, but joy comes in the morning", ref: "Psalm 30:5" },
-      { text: "The Lord bless you and keep you and give you peace", ref: "Numbers 6:24–26" },
-      { text: "Ask and it will be given; seek and you will find", ref: "Matthew 7:7" },
-      { text: "My grace is sufficient for you; strength is made perfect in weakness", ref: "2 Corinthians 12:9" },
-      { text: "Peace I leave with you; let not your hearts be troubled", ref: "John 14:27" },
-      { text: "In all things God works for the good of those who love Him", ref: "Romans 8:28" },
-      { text: "Draw near to God, and He will draw near to you", ref: "James 4:8" },
-      { text: "May the God of hope fill you with all joy and peace", ref: "Romans 15:13" },
-      { text: "The steadfast love of the Lord never ceases", ref: "Lamentations 3:22" },
-      { text: "Let all that you do be done in love", ref: "1 Corinthians 16:14" }
+      { text: "Pause in stillness and remember who God is", ref: "Psalm 46:10" },
+      { text: "Bring every worry before God with thankfulness", ref: "Philippians 4:6" },
+      { text: "Peace that reaches beyond our own understanding", ref: "Philippians 4:7" },
+      { text: "Stay close to God in constant prayer", ref: "1 Thessalonians 5:17" },
+      { text: "Come and find rest for every weary heart", ref: "Matthew 11:28" },
+      { text: "Help carry one another's heavy burdens", ref: "Galatians 6:2" },
+      { text: "God draws near to every broken heart", ref: "Psalm 34:18" },
+      { text: "Gathered together in His presence", ref: "Matthew 18:20" },
+      { text: "Led and cared for by a faithful Shepherd", ref: "Psalm 23:1" },
+      { text: "Hand over every anxious thought, because He cares", ref: "1 Peter 5:7" },
+      { text: "Fresh compassions waiting every morning", ref: "Lamentations 3:22–23" },
+      { text: "Lean on the Lord with your whole heart", ref: "Proverbs 3:5" },
+      { text: "Take courage—you are not walking alone", ref: "Isaiah 41:10" },
+      { text: "Renewed strength for those who hope in Him", ref: "Isaiah 40:31" },
+      { text: "Joyful in hope, steady in hardship, faithful in prayer", ref: "Romans 12:12" },
+      { text: "Guided by His light and held in His care", ref: "Psalm 27:1" },
+      { text: "A steady shelter and help in troubled times", ref: "Psalm 46:1" },
+      { text: "Give thanks for a love that never runs dry", ref: "Psalm 107:1" },
+      { text: "Gentle healing for wounded spirits", ref: "Psalm 147:3" },
+      { text: "Light for the very next step along the road", ref: "Psalm 119:105" },
+      { text: "Pray for one another and lift each other up", ref: "James 5:16" },
+      { text: "Looking upward to the One who brings help", ref: "Psalm 121:1–2" },
+      { text: "Sorrow for a night, and joy arriving with the dawn", ref: "Psalm 30:5" },
+      { text: "Blessed, kept, and surrounded with peace", ref: "Numbers 6:24–26" },
+      { text: "Keep asking, keep seeking, keep knocking", ref: "Matthew 7:7" },
+      { text: "Grace that is more than enough in every weakness", ref: "2 Corinthians 12:9" },
+      { text: "Quiet peace for troubled hearts", ref: "John 14:27" },
+      { text: "God is faithfully at work for good in every season", ref: "Romans 8:28" },
+      { text: "Step closer to God and find Him near", ref: "James 4:8" },
+      { text: "Filled with quiet joy and steady hope", ref: "Romans 15:13" },
+      { text: "Steadfast love that never fades away", ref: "Lamentations 3:22" },
+      { text: "Let love shape everything you do", ref: "1 Corinthians 16:14" }
     ];
 
     const BACKDROP_SLOTS = [
@@ -1893,7 +2103,7 @@
     applyTheme();
 
     // =========================================================================
-    // INTERACTIVE BIBLE (66 Books, Highlights, Quick Jump, Send to Prayer)
+    // INTERACTIVE BIBLE (ESV Default via /api/esv + KJV/BSB/WEB + NIV/NLT Links)
     // =========================================================================
     const BIBLE_BOOKS = [
       { id: "GEN", name: "Genesis", ch: 50, aliases: ["gen", "ge", "gn"] },
@@ -1964,11 +2174,11 @@
       { id: "REV", name: "Revelation", ch: 22, aliases: ["rev", "re"] }
     ];
 
-    const TRANS_LABELS = { BSB: "BSB", engwebp: "WEB", eng_kjv: "KJV" };
+    const TRANS_LABELS = { ESV: "ESV", eng_kjv: "KJV", BSB: "BSB", engwebp: "WEB" };
     const bibleCache = new Map();
 
     function loadBiblePos() {
-      try { return JSON.parse(localStorage.getItem("prayer_board_bible_pos") || "{}"); }
+      try { return JSON.parse(localStorage.getItem("prayer_board_bible_pos_v2") || "{}"); }
       catch { return {}; }
     }
     function loadHighlights() {
@@ -1980,12 +2190,14 @@
       document.getElementById("hl-count").textContent = String(Object.keys(bibleHighlights).length);
     }
 
-    let biblePos = Object.assign({ bookId: "PSA", chapter: 23, trans: "BSB" }, loadBiblePos());
+    let biblePos = Object.assign({ bookId: "PSA", chapter: 23, trans: "ESV" }, loadBiblePos());
+    if (!TRANS_LABELS[biblePos.trans]) biblePos.trans = "ESV";
+
     let bibleHighlights = loadHighlights();
     let bibleTab = "read";
-    let bibleChapterItems = []; // [{type:'heading', text}, {type:'verse', number, text}]
-    let selectedVerses = new Set(); // Set of verse numbers
-    let bibleTargetInput = null; // null = default (open Post Prayer modal), or a textarea element
+    let bibleChapterItems = [];
+    let selectedVerses = new Set();
+    let bibleTargetInput = null;
 
     const bibleBackdrop = document.getElementById("bible-backdrop");
     const bibleBookSelect = document.getElementById("bible-book-select");
@@ -2010,7 +2222,7 @@
     }
 
     function getBookById(id) {
-      return BIBLE_BOOKS.find((b) => b.id === id) || BIBLE_BOOKS[18]; // fallback Psalms
+      return BIBLE_BOOKS.find((b) => b.id === id) || BIBLE_BOOKS[18];
     }
 
     function populateChapterSelect() {
@@ -2044,10 +2256,23 @@
     }
 
     async function fetchBibleChapter(trans, bookId, chapter) {
+      // Route ESV through the private Cloudflare Pages Function (no client caching)
+      if (trans === "ESV") {
+        const book = getBookById(bookId);
+        const res = await fetch(`/api/esv?q=${encodeURIComponent(`${book.name} ${chapter}`)}`);
+        if (!res.ok) {
+          throw new Error("Could not load ESV chapter. Check your ESV_API_KEY secret and functions/api/esv.js in Cloudflare.");
+        }
+        const data = await res.json();
+        if (!data.items || data.items.length === 0) {
+          throw new Error("No ESV verses returned for this chapter.");
+        }
+        return data.items;
+      }
+
       const cacheKey = `${trans}:${bookId}:${chapter}`;
       if (bibleCache.has(cacheKey)) return bibleCache.get(cacheKey);
 
-      // Primary: Free Use Bible API (bible.helloao.org)
       try {
         const res = await fetch(`https://bible.helloao.org/api/${trans}/${bookId}/${chapter}.json`);
         if (!res.ok) throw new Error("Primary API unavailable");
@@ -2068,7 +2293,6 @@
         }
       } catch {}
 
-      // Fallback: bible-api.com
       const fallbackTrans = trans === "eng_kjv" ? "kjv" : "web";
       const fbRes = await fetch(`https://bible-api.com/data/${fallbackTrans}/${bookId}/${chapter}`);
       if (!fbRes.ok) throw new Error("Could not load chapter right now. Check your internet connection.");
@@ -2088,7 +2312,7 @@
       selectedVerses.clear();
       updateBibleActionDock();
 
-      try { localStorage.setItem("prayer_board_bible_pos", JSON.stringify(biblePos)); } catch {}
+      try { localStorage.setItem("prayer_board_bible_pos_v2", JSON.stringify(biblePos)); } catch {}
       bibleBookSelect.value = biblePos.bookId;
       populateChapterSelect();
       bibleTransSelect.value = biblePos.trans;
@@ -2167,6 +2391,23 @@
         bibleBody.appendChild(vEl);
       });
 
+      if (biblePos.trans === "ESV") {
+        const attr = document.createElement("p");
+        attr.className = "timestamp";
+        attr.style.marginTop = "20px";
+        attr.append(
+          document.createTextNode("ESV Scripture text via Crossway ESV API. Read full copyright and permissions at "),
+          Object.assign(document.createElement("a"), {
+            href: "https://www.esv.org",
+            target: "_blank",
+            rel: "noopener noreferrer",
+            textContent: "esv.org"
+          }),
+          document.createTextNode(".")
+        );
+        bibleBody.appendChild(attr);
+      }
+
       if (targetEl) {
         setTimeout(() => targetEl.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
       } else {
@@ -2183,11 +2424,11 @@
         if (sorted[i] === prev + 1) {
           prev = sorted[i];
         } else {
-          parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+          parts.push(start === prev ? `${start}` : `${start}-${prev}`);
           start = prev = sorted[i];
         }
       }
-      parts.push(start === prev ? `${start}` : `${start}–${prev}`);
+      parts.push(start === prev ? `${start}` : `${start}-${prev}`);
       return parts.join(", ");
     }
 
@@ -2205,6 +2446,14 @@
         transLabel,
         formatted: `📖 “${text}” — ${ref} (${transLabel})`
       };
+    }
+
+    function openExternalVersion(versionCode) {
+      const book = getBookById(biblePos.bookId);
+      const rangeStr = selectedVerses.size > 0 ? `:${formatVerseNumberRanges(selectedVerses)}` : "";
+      const query = `${book.name} ${biblePos.chapter}${rangeStr}`;
+      const url = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${encodeURIComponent(versionCode)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function updateBibleActionDock() {
@@ -2258,7 +2507,7 @@
 
         const ref = document.createElement("span");
         ref.className = "scripture-card-ref";
-        ref.textContent = `${item.ref} (${TRANS_LABELS[item.trans] || item.trans || "BSB"})`;
+        ref.textContent = `${item.ref} (${TRANS_LABELS[item.trans] || item.trans || "ESV"})`;
 
         const btns = document.createElement("div");
         btns.className = "row";
@@ -2273,7 +2522,7 @@
         openBtn.addEventListener("click", () => {
           biblePos.bookId = item.bookId;
           biblePos.chapter = item.chapter;
-          if (item.trans) biblePos.trans = item.trans;
+          if (item.trans && TRANS_LABELS[item.trans]) biblePos.trans = item.trans;
           loadAndRenderChapter(item.verse);
         });
 
@@ -2284,7 +2533,7 @@
         prayBtn.style.fontSize = "0.76rem";
         prayBtn.textContent = "🙏 Pray";
         prayBtn.addEventListener("click", () => {
-          const transLabel = TRANS_LABELS[item.trans] || item.trans || "BSB";
+          const transLabel = TRANS_LABELS[item.trans] || item.trans || "ESV";
           sendVerseStringToPrayer(`📖 “${item.text}” — ${item.ref} (${transLabel})`);
         });
 
@@ -2392,6 +2641,10 @@
     document.getElementById("close-bible-btn").addEventListener("click", closeBibleDrawer);
     bibleBackdrop.addEventListener("click", (e) => {
       if (e.target === bibleBackdrop) closeBibleDrawer();
+    });
+
+    document.querySelectorAll("[data-ext-ver]").forEach((btn) => {
+      btn.addEventListener("click", () => openExternalVersion(btn.dataset.extVer));
     });
 
     bibleBookSelect.addEventListener("change", () => {
@@ -2586,7 +2839,7 @@
       });
     }
 
-    // Safely renders plain text + detects attached 📖 Scripture cards (100% XSS-safe)
+    // Safely renders plain text + detects attached 📖 Scripture cards
     function renderRichPrayerText(container, rawText) {
       const lines = rawText.split("\n");
       let textBuffer = [];
@@ -2988,14 +3241,19 @@
 
       currentBoardName = data.name || "Shared Prayer Board";
       currentBoardCode = formatDisplayCode(rawCode);
+      currentBoardNormalized = clean;
       currentBoardHash = hash;
       allPosts = data.posts || [];
       activeCategory = "All";
+
+      // Automatically save this board locally on this device
+      upsertSavedBoard(currentBoardCode, currentBoardName);
 
       document.title = `${currentBoardName} — Prayer Board`;
       document.getElementById("gate-view").classList.add("hidden");
       document.getElementById("active-board-name").textContent = currentBoardName;
       document.getElementById("active-board-code").textContent = currentBoardCode;
+      updateSaveBoardBtn();
 
       if (showNewBannerWithSteward) {
         document.getElementById("new-board-title-preview").textContent = currentBoardName;
@@ -3044,6 +3302,7 @@
       realtimeChannel = null;
       currentBoardName = "Shared Prayer Board";
       currentBoardCode = "";
+      currentBoardNormalized = "";
       currentBoardHash = "";
       currentStewardHash = "";
       allPosts = [];
@@ -3053,6 +3312,7 @@
       document.getElementById("new-board-banner").classList.add("hidden");
       document.getElementById("gate-view").classList.remove("hidden");
       document.getElementById("code-input").value = "";
+      renderSavedBoards();
       setGateTab("join");
     }
 
@@ -3431,6 +3691,15 @@
       document.getElementById("crisis-alert").classList.toggle("hidden", !showCrisis);
     });
 
+    document.getElementById("save-board-toggle-btn").addEventListener("click", () => {
+      if (!currentBoardNormalized) return;
+      if (isBoardSaved(currentBoardNormalized)) {
+        removeSavedBoard(currentBoardNormalized);
+      } else {
+        upsertSavedBoard(currentBoardCode, currentBoardName);
+      }
+    });
+
     joinForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       document.getElementById("gate-error").classList.add("hidden");
@@ -3556,6 +3825,9 @@
     wireCopy("copy-board-code-btn", "new-board-code");
     wireCopy("copy-steward-code-btn", "new-steward-code");
     wireCopy("copy-active-code-btn", "active-board-code", "copy-active-label");
+
+    // Initialize saved boards list on landing page
+    renderSavedBoards();
   </script>
 </body>
 </html>
