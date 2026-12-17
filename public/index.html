@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Prayer Board" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#2f5d50" id="meta-theme-color" />
+  <meta name="theme-color" content="#e7ece7" id="meta-theme-color" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f5d50'/%3E%3Cstop offset='100%25' stop-color='%23b88b4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-size='86' fill='%23ffffff' font-family='Georgia,serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f5d50'/%3E%3Cstop offset='100%25' stop-color='%23b88b4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-size='86' fill='%23ffffff' font-family='Georgia,serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
 
@@ -21,7 +21,7 @@
 
   <style>
     /* =====================================================================
-       THEME VARIABLES (Light & Dark + 5 Color Palettes)
+       THEME VARIABLES (Light & Dark + 5 Curated Color Moods)
        ===================================================================== */
     :root {
       --bg-base: #e7ece7;
@@ -29,19 +29,19 @@
       --orb-2: rgba(206, 155, 80, 0.30);
       --orb-3: rgba(94, 154, 168, 0.28);
 
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-strong: rgba(255, 255, 255, 0.84);
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.86);
       --glass-soft: rgba(255, 255, 255, 0.38);
-      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.70);
       --glass-border-subtle: rgba(31, 40, 35, 0.10);
 
       --text: #18211d;
       --muted: #525d57;
-      --verse-color: rgba(26, 48, 39, 0.16);
+      --verse-color: rgba(26, 48, 39, 0.14);
 
       --accent: #2d6253;
       --accent-hover: #214a3e;
-      --accent-soft: rgba(45, 98, 83, 0.14);
+      --accent-soft: rgba(45, 98, 83, 0.13);
       --accent-glow: rgba(45, 98, 83, 0.28);
 
       --gold: #a87932;
@@ -49,14 +49,13 @@
       --danger: #b83f36;
       --danger-soft: rgba(184, 63, 54, 0.14);
 
-      /* Bible Highlight Tints (Light) */
       --hl-gold: rgba(246, 206, 86, 0.38);
       --hl-sage: rgba(96, 192, 138, 0.30);
       --hl-sky: rgba(96, 174, 232, 0.30);
       --hl-rose: rgba(232, 126, 148, 0.30);
       --hl-lavender: rgba(164, 134, 236, 0.30);
 
-      --input-bg: rgba(255, 255, 255, 0.68);
+      --input-bg: rgba(255, 255, 255, 0.72);
       --radius: 22px;
       --radius-sm: 13px;
       --shadow-sm: 0 6px 24px rgba(18, 28, 24, 0.07);
@@ -64,7 +63,6 @@
       --shadow-lg: 0 28px 68px rgba(10, 18, 15, 0.32);
     }
 
-    /* Palette Overrides (Light Mode) */
     [data-palette="twilight"] {
       --bg-base: #e7e6f2;
       --orb-1: rgba(98, 86, 196, 0.34);
@@ -74,7 +72,7 @@
       --accent-hover: #3f358a;
       --accent-soft: rgba(81, 70, 168, 0.14);
       --accent-glow: rgba(81, 70, 168, 0.28);
-      --verse-color: rgba(54, 45, 112, 0.16);
+      --verse-color: rgba(54, 45, 112, 0.14);
     }
 
     [data-palette="dawn"] {
@@ -86,7 +84,7 @@
       --accent-hover: #873a3b;
       --accent-soft: rgba(166, 75, 76, 0.14);
       --accent-glow: rgba(166, 75, 76, 0.28);
-      --verse-color: rgba(112, 46, 48, 0.15);
+      --verse-color: rgba(112, 46, 48, 0.14);
     }
 
     [data-palette="waters"] {
@@ -98,7 +96,7 @@
       --accent-hover: #184e69;
       --accent-soft: rgba(34, 102, 136, 0.14);
       --accent-glow: rgba(34, 102, 136, 0.28);
-      --verse-color: rgba(24, 68, 94, 0.15);
+      --verse-color: rgba(24, 68, 94, 0.14);
     }
 
     [data-palette="ember"] {
@@ -110,25 +108,24 @@
       --accent-hover: #7d4519;
       --accent-soft: rgba(158, 90, 36, 0.14);
       --accent-glow: rgba(158, 90, 36, 0.28);
-      --verse-color: rgba(102, 58, 22, 0.15);
+      --verse-color: rgba(102, 58, 22, 0.14);
     }
 
-    /* Dark Mode Base + Palettes */
     [data-mode="dark"] {
       --bg-base: #0e1513;
       --orb-1: rgba(45, 138, 108, 0.34);
       --orb-2: rgba(196, 138, 62, 0.24);
       --orb-3: rgba(56, 118, 146, 0.28);
 
-      --glass-bg: rgba(22, 31, 28, 0.56);
-      --glass-strong: rgba(20, 30, 27, 0.90);
+      --glass-bg: rgba(22, 31, 28, 0.60);
+      --glass-strong: rgba(19, 28, 25, 0.92);
       --glass-soft: rgba(255, 255, 255, 0.06);
       --glass-border: rgba(255, 255, 255, 0.14);
       --glass-border-subtle: rgba(255, 255, 255, 0.10);
 
       --text: #f1f4f2;
       --muted: #a6b4ad;
-      --verse-color: rgba(230, 244, 236, 0.11);
+      --verse-color: rgba(230, 244, 236, 0.10);
 
       --accent: #52b796;
       --accent-hover: #67c9a9;
@@ -140,7 +137,6 @@
       --danger: #f0766c;
       --danger-soft: rgba(240, 118, 108, 0.16);
 
-      /* Bible Highlight Tints (Dark) */
       --hl-gold: rgba(242, 196, 74, 0.26);
       --hl-sage: rgba(82, 196, 138, 0.24);
       --hl-sky: rgba(82, 174, 236, 0.26);
@@ -158,8 +154,8 @@
       --orb-1: rgba(110, 92, 224, 0.36);
       --orb-2: rgba(198, 96, 178, 0.26);
       --orb-3: rgba(68, 134, 214, 0.28);
-      --glass-bg: rgba(24, 22, 44, 0.58);
-      --glass-strong: rgba(22, 20, 42, 0.90);
+      --glass-bg: rgba(24, 22, 44, 0.60);
+      --glass-strong: rgba(22, 20, 42, 0.92);
       --accent: #9588ff;
       --accent-hover: #aba0ff;
       --accent-soft: rgba(149, 136, 255, 0.18);
@@ -171,8 +167,8 @@
       --orb-1: rgba(214, 98, 104, 0.34);
       --orb-2: rgba(226, 156, 82, 0.26);
       --orb-3: rgba(164, 88, 142, 0.26);
-      --glass-bg: rgba(40, 24, 27, 0.58);
-      --glass-strong: rgba(36, 21, 24, 0.90);
+      --glass-bg: rgba(40, 24, 27, 0.60);
+      --glass-strong: rgba(36, 21, 24, 0.92);
       --accent: #ec8b8c;
       --accent-hover: #f4a4a5;
       --accent-soft: rgba(236, 139, 140, 0.18);
@@ -184,8 +180,8 @@
       --orb-1: rgba(46, 144, 198, 0.36);
       --orb-2: rgba(54, 182, 168, 0.26);
       --orb-3: rgba(92, 108, 214, 0.28);
-      --glass-bg: rgba(18, 32, 42, 0.58);
-      --glass-strong: rgba(16, 28, 38, 0.90);
+      --glass-bg: rgba(18, 32, 42, 0.60);
+      --glass-strong: rgba(16, 28, 38, 0.92);
       --accent: #56bee6;
       --accent-hover: #74ccf0;
       --accent-soft: rgba(86, 190, 230, 0.18);
@@ -197,8 +193,8 @@
       --orb-1: rgba(214, 128, 52, 0.34);
       --orb-2: rgba(188, 84, 58, 0.26);
       --orb-3: rgba(214, 174, 82, 0.24);
-      --glass-bg: rgba(38, 29, 20, 0.58);
-      --glass-strong: rgba(34, 25, 17, 0.90);
+      --glass-bg: rgba(38, 29, 20, 0.60);
+      --glass-strong: rgba(34, 25, 17, 0.92);
       --accent: #eba25c;
       --accent-hover: #f5b678;
       --accent-soft: rgba(235, 162, 92, 0.18);
@@ -228,7 +224,7 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       ANIMATED COLOR MESH + RANDOMIZED FLOATING SCRIPTURE BACKDROP
+       AMBIENT MESH & FLOATING SCRIPTURE BACKDROP
        ===================================================================== */
     .ambient-bg {
       position: fixed;
@@ -245,32 +241,20 @@
       transition: background 0.6s ease;
     }
     .orb-1 {
-      width: 56vw;
-      height: 56vw;
-      max-width: 680px;
-      max-height: 680px;
-      top: -14%;
-      left: -10%;
+      width: 56vw; height: 56vw; max-width: 680px; max-height: 680px;
+      top: -14%; left: -10%;
       background: var(--orb-1);
       animation: drift1 22s ease-in-out infinite alternate;
     }
     .orb-2 {
-      width: 52vw;
-      height: 52vw;
-      max-width: 640px;
-      max-height: 640px;
-      top: 18%;
-      right: -14%;
+      width: 52vw; height: 52vw; max-width: 640px; max-height: 640px;
+      top: 18%; right: -14%;
       background: var(--orb-2);
       animation: drift2 26s ease-in-out infinite alternate;
     }
     .orb-3 {
-      width: 58vw;
-      height: 58vw;
-      max-width: 700px;
-      max-height: 700px;
-      bottom: -20%;
-      left: 18%;
+      width: 58vw; height: 58vw; max-width: 700px; max-height: 700px;
+      bottom: -20%; left: 18%;
       background: var(--orb-3);
       animation: drift3 24s ease-in-out infinite alternate;
     }
@@ -303,9 +287,9 @@
       font-family: "Fraunces", Georgia, serif;
       font-style: italic;
       color: var(--verse-color);
-      max-width: 310px;
+      max-width: 300px;
       line-height: 1.38;
-      font-size: clamp(0.95rem, 1.8vw, 1.24rem);
+      font-size: clamp(0.95rem, 1.6vw, 1.18rem);
       transition: color 0.45s ease;
       animation: gentleFloat 18s ease-in-out infinite alternate;
     }
@@ -326,24 +310,223 @@
     }
 
     /* =====================================================================
-       LAYOUT & TOP UTILITY BAR
+       APP SHELL & 2-COLUMN DESKTOP WORKSPACE
        ===================================================================== */
-    .container {
-      max-width: 800px;
+    .app-shell {
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 24px 18px 80px;
+      padding: 18px 20px 100px;
       position: relative;
       z-index: 1;
     }
 
-    .top-utility {
+    .top-bar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .top-bar-left, .top-bar-right {
+      display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
     }
+
+    .mobile-only { display: none; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 262px minmax(0, 740px);
+      gap: 24px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    /* LEFT SIDEBAR (Desktop Sticky / Mobile Slide-Over) */
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sidebar-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--glass-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.16rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .side-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 12px 4px 7px;
+    }
+    .side-section-label:first-child { margin-top: 2px; }
+
+    .nav-item {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .nav-item:hover {
+      background: var(--glass-soft);
+    }
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-glow);
+    }
+    .nav-item-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .nav-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--glass-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .nav-item.active .nav-count {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .saved-board-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+    }
+    .saved-board-row .nav-item {
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      padding: 8px 10px;
+    }
+    .saved-board-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .saved-remove-btn {
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      flex-shrink: 0;
+    }
+    .saved-remove-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .sidebar-join-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      border-radius: 12px;
+    }
+
+    .sidebar-help-note {
+      font-size: 0.77rem;
+      color: var(--muted);
+      padding: 2px 6px;
+      line-height: 1.5;
+    }
+    .sidebar-help-note a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 18, 15, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 95;
+    }
+
+    /* =====================================================================
+       BUTTONS & GLASS PILLS
+       ===================================================================== */
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 0.91rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s, opacity 0.15s;
+    }
+    button:active:not(:disabled) { transform: scale(0.96); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .glass-pill-btn {
       background: var(--glass-bg);
@@ -366,18 +549,94 @@
       border-color: var(--accent-glow);
     }
 
-    /* THEME STUDIO POPOVER */
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid transparent;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent-glow);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--glass-soft);
+      color: var(--text);
+      border: 1px solid var(--glass-border-subtle);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--glass-strong); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 11px;
+      font-size: 0.84rem;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--glass-soft); color: var(--text); }
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+    .btn-recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulseRec 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 63, 54, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(184, 63, 54, 0); }
+    }
+    .btn-full { width: 100%; padding: 12px 18px; font-size: 0.95rem; }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* FLOATING FEEDBACK CORNER BUTTON */
+    .suggest-fab {
+      position: fixed;
+      right: 20px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 80;
+      background: var(--glass-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+    }
+    .suggest-fab:hover {
+      border-color: var(--accent-glow);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       SIMPLIFIED THEME STUDIO POPOVER
+       ===================================================================== */
     .theme-panel {
       position: fixed;
       top: 66px;
-      right: 18px;
-      width: min(330px, calc(100vw - 36px));
+      right: 20px;
+      width: min(300px, calc(100vw - 36px));
       background: var(--glass-strong);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
       border: 1px solid var(--glass-border);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow-lg);
       z-index: 150;
       animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -387,7 +646,7 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .theme-section-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -410,7 +669,7 @@
       color: var(--muted);
       border-radius: 9px;
       padding: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .mode-opt.active {
       background: var(--accent);
@@ -431,7 +690,6 @@
       padding: 0;
       border: 2.5px solid rgba(255, 255, 255, 0.7);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-      position: relative;
     }
     .swatch-btn:hover { transform: scale(1.1); }
     .swatch-btn.active {
@@ -439,7 +697,7 @@
       transform: scale(1.06);
     }
 
-    .custom-color-row {
+    .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -450,263 +708,9 @@
       padding: 8px 12px;
       font-size: 0.85rem;
     }
-    input[type="color"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 34px;
-      height: 34px;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
-    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-    input[type="color"]::-webkit-color-swatch {
-      border-radius: 999px;
-      border: 2px solid var(--glass-border);
-    }
 
     /* =====================================================================
-       GLASS CARDS, SAVED BOARDS & LANDING
-       ===================================================================== */
-    .landing-header {
-      text-align: center;
-      margin: 10px 0 26px;
-    }
-    .landing-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-border);
-      color: var(--accent);
-      font-size: 1.55rem;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-    .landing-header h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2.1rem, 5vw, 2.85rem);
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .landing-header p {
-      margin: 0 auto;
-      max-width: 470px;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    .card {
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
-    }
-
-    .gate-card {
-      max-width: 540px;
-      margin: 0 auto 18px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .saved-boards-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 12px;
-    }
-    .saved-board-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--glass-soft);
-      border: 1px solid var(--glass-border-subtle);
-      border-radius: 15px;
-      padding: 11px 13px;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .saved-board-item:hover {
-      background: var(--glass-strong);
-      border-color: var(--accent-glow);
-      transform: translateY(-1px);
-    }
-    .saved-board-open {
-      flex: 1;
-      min-width: 0;
-      text-align: left;
-      background: transparent;
-      color: var(--text);
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
-    }
-    .saved-board-open:hover { background: transparent; }
-    .saved-board-title {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.04rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-    }
-    .saved-board-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-
-    .tab-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--glass-soft);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      border: 1px solid var(--glass-border-subtle);
-    }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: var(--glass-strong);
-      color: var(--text);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-    }
-
-    /* INPUTS */
-    .field { margin-bottom: 15px; }
-    .field label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-    .field-hint {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-    input[type="text"], input[type="search"], textarea, select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--glass-border-subtle);
-      border-radius: var(--radius-sm);
-      font: inherit;
-      font-size: 0.95rem;
-      background: var(--input-bg);
-      color: var(--text);
-      transition: border-color 0.15s, box-shadow 0.15s, background 0.2s;
-    }
-    textarea { resize: vertical; min-height: 110px; }
-    input:focus, textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-    select option {
-      background: var(--bg-base);
-      color: var(--text);
-    }
-
-    /* BUTTONS */
-    button {
-      font: inherit;
-      cursor: pointer;
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 0.91rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.12s ease, background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.18s, opacity 0.15s;
-    }
-    button:active:not(:disabled) { transform: scale(0.96); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      box-shadow: 0 6px 18px var(--accent-glow);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid transparent;
-    }
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--accent-glow);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: var(--glass-soft);
-      color: var(--text);
-      border: 1px solid var(--glass-border-subtle);
-    }
-    .btn-outline:hover:not(:disabled) { background: var(--glass-strong); }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 11px;
-      font-size: 0.84rem;
-    }
-    .btn-ghost:hover:not(:disabled) { background: var(--glass-soft); color: var(--text); }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      padding: 6px 11px;
-      font-size: 0.82rem;
-    }
-    .btn-recording {
-      background: var(--danger);
-      color: #fff;
-      animation: pulseRec 1.4s ease-in-out infinite;
-    }
-    @keyframes pulseRec {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 63, 54, 0.45); }
-      50% { box-shadow: 0 0 0 8px rgba(184, 63, 54, 0); }
-    }
-    .btn-full { width: 100%; padding: 13px 18px; font-size: 0.96rem; }
-
-    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-
-    /* =====================================================================
-       BOARD HUD (BIG TITLE + CLEAN TRANSPARENT GLASS)
+       BOARD HUD & MOBILE CATEGORY STRIP
        ===================================================================== */
     .board-hud {
       background: var(--glass-bg);
@@ -714,7 +718,7 @@
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--glass-border);
       border-radius: 26px;
-      padding: 26px 26px 22px;
+      padding: 24px 26px 20px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-md);
     }
@@ -727,7 +731,7 @@
     }
     .hud-board-name {
       margin: 0;
-      font-size: clamp(2.05rem, 5.2vw, 3.05rem);
+      font-size: clamp(1.9rem, 4.2vw, 2.7rem);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.025em;
@@ -737,22 +741,33 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 12px;
     }
     .code-chip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       background: var(--glass-soft);
       color: var(--accent);
       border: 1px solid var(--glass-border);
       border-radius: 999px;
-      padding: 6px 13px;
-      cursor: pointer;
+      padding: 5px 12px;
     }
     .code-chip:hover {
       background: var(--accent-soft);
@@ -760,57 +775,53 @@
     }
     .save-chip {
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      padding: 5px 11px;
+      font-size: 0.8rem;
     }
     .save-chip.is-saved {
       background: var(--gold-soft);
       color: var(--gold);
     }
-    .hud-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
     .post-cta-btn {
-      padding: 13px 22px;
-      font-size: 0.98rem;
+      padding: 12px 20px;
+      font-size: 0.95rem;
       border-radius: 999px;
     }
 
-    /* FILTERS */
-    .filters {
-      display: flex;
+    /* Mobile-only horizontal category filter pills */
+    .mobile-filters {
+      display: none;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
     }
+    .mobile-filters::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       background: var(--glass-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--glass-border);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--muted);
-    }
-    .pill:hover {
-      background: var(--glass-strong);
-      color: var(--text);
-      transform: translateY(-1px);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .pill.active {
       background: var(--accent);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 5px 14px var(--accent-glow);
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
     /* =====================================================================
-       TRANSLUCENT INTERACTIVE POST CARDS + SCRIPTURE QUOTE CALLOUTS
+       PRAYER POST CARDS & SCRIPTURE CALLOUTS
        ===================================================================== */
     .post-card {
       background: var(--glass-bg);
@@ -824,7 +835,7 @@
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
     }
     .post-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: var(--shadow-md);
       background: var(--glass-strong);
     }
@@ -865,7 +876,7 @@
 
     .badge {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
@@ -880,7 +891,7 @@
 
     .post-body {
       margin: 4px 0 14px;
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       line-height: 1.65;
       color: var(--text);
       word-break: break-word;
@@ -904,7 +915,7 @@
     .scripture-card-quote {
       font-family: "Fraunces", Georgia, serif;
       font-style: italic;
-      font-size: 1rem;
+      font-size: 0.99rem;
       line-height: 1.55;
       color: var(--text);
       margin-bottom: 8px;
@@ -943,7 +954,7 @@
     }
 
     /* =====================================================================
-       CUSTOM GLASS VOICE MEMO PLAYER
+       CUSTOM GLASS VOICE MEMO PLAYER (Private Boards)
        ===================================================================== */
     .voice-player {
       display: flex;
@@ -961,109 +972,37 @@
       background: var(--accent-soft);
     }
     .vp-play-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      padding: 0;
-      background: var(--accent);
-      color: #fff;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 999px; padding: 0;
+      background: var(--accent); color: #fff; flex-shrink: 0;
       box-shadow: 0 4px 12px var(--accent-glow);
     }
     .vp-play-btn:hover { background: var(--accent-hover); transform: scale(1.06); }
     .vp-play-btn svg { width: 15px; height: 15px; fill: currentColor; }
-
-    .vp-middle {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .vp-top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .vp-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .vp-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-    .vp-bars i {
-      display: block;
-      width: 2.5px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--accent);
-      transition: height 0.2s;
-    }
+    .vp-middle { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .vp-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .vp-label { font-size: 0.78rem; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+    .vp-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .vp-bars i { display: block; width: 2.5px; height: 4px; border-radius: 99px; background: var(--accent); transition: height 0.2s; }
     .voice-player.is-playing .vp-bars i:nth-child(1) { animation: eq 0.7s ease-in-out infinite; }
     .voice-player.is-playing .vp-bars i:nth-child(2) { animation: eq 0.7s ease-in-out 0.18s infinite; }
     .voice-player.is-playing .vp-bars i:nth-child(3) { animation: eq 0.7s ease-in-out 0.34s infinite; }
-    @keyframes eq {
-      0%, 100% { height: 4px; }
-      50% { height: 12px; }
-    }
-
-    .vp-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+    .vp-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--muted); }
     .vp-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--glass-border-subtle);
-      outline: none;
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+      border-radius: 999px; background: var(--glass-border-subtle); outline: none; cursor: pointer;
     }
     .vp-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 2px 6px var(--accent-glow);
-      cursor: pointer;
-      transition: transform 0.12s;
+      -webkit-appearance: none; appearance: none; width: 14px; height: 14px;
+      border-radius: 999px; background: var(--accent); box-shadow: 0 2px 6px var(--accent-glow); cursor: pointer;
     }
-    .vp-range::-webkit-slider-thumb:hover { transform: scale(1.2); }
     .vp-range::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border: none;
-      border-radius: 999px;
-      background: var(--accent);
-      cursor: pointer;
+      width: 14px; height: 14px; border: none; border-radius: 999px; background: var(--accent); cursor: pointer;
     }
-
     .vp-speed-btn {
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--glass-bg);
-      color: var(--text);
-      border: 1px solid var(--glass-border-subtle);
-      flex-shrink: 0;
+      padding: 5px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--glass-bg); color: var(--text); border: 1px solid var(--glass-border-subtle); flex-shrink: 0;
     }
-    .vp-speed-btn:hover { background: var(--glass-strong); }
 
     /* COMMENTS */
     .comments-section {
@@ -1088,8 +1027,59 @@
     }
 
     /* =====================================================================
-       POST MODAL
+       INPUTS & MODALS
        ===================================================================== */
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .field-hint { font-size: 0.79rem; color: var(--muted); margin-top: 5px; }
+    input[type="text"], input[type="search"], textarea, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.94rem;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    textarea { resize: vertical; min-height: 104px; }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    select option { background: var(--bg-base); color: var(--text); }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--glass-soft);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border: 1px solid var(--glass-border-subtle);
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: var(--glass-strong);
+      color: var(--text);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1110,7 +1100,7 @@
       border: 1px solid var(--glass-border);
       border-radius: 26px;
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       max-height: 92vh;
       overflow-y: auto;
       padding: 26px;
@@ -1121,21 +1111,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
+    .modal-header h2 { margin: 0; font-size: 1.45rem; font-weight: 700; }
     .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      padding: 0;
-      background: var(--glass-soft);
-      color: var(--muted);
-      font-size: 1.1rem;
+      width: 34px; height: 34px; border-radius: 999px; padding: 0;
+      background: var(--glass-soft); color: var(--muted); font-size: 1.05rem;
     }
     .close-btn:hover { background: var(--accent-soft); color: var(--text); }
 
@@ -1154,7 +1135,7 @@
       animation: fadeIn 0.16s ease-out;
     }
     .bible-drawer {
-      width: min(580px, 100vw);
+      width: min(560px, 100vw);
       height: 100%;
       background: var(--glass-strong);
       backdrop-filter: blur(30px);
@@ -1169,201 +1150,66 @@
       from { transform: translateX(36px); opacity: 0.7; }
       to { transform: translateX(0); opacity: 1; }
     }
-
-    .bible-header {
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid var(--glass-border-subtle);
-      flex-shrink: 0;
-    }
-    .bible-controls-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.7fr 1.05fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .bible-controls-grid select {
-      padding: 9px 10px;
-      font-size: 0.85rem;
-    }
-    .bible-jump-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .bible-jump-row input {
-      padding: 8px 12px;
-      font-size: 0.86rem;
-    }
-
-    .bible-ext-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
+    .bible-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--glass-border-subtle); flex-shrink: 0; }
+    .bible-controls-grid { display: grid; grid-template-columns: 1.25fr 0.7fr 1.05fr; gap: 8px; margin-top: 12px; }
+    .bible-controls-grid select { padding: 9px 10px; font-size: 0.85rem; }
+    .bible-jump-row { display: flex; gap: 8px; margin-top: 8px; }
+    .bible-jump-row input { padding: 8px 12px; font-size: 0.86rem; }
+    .bible-ext-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 0.77rem; color: var(--muted); }
     .ext-ver-btn {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: var(--glass-soft);
-      color: var(--accent);
-      border: 1px solid var(--glass-border-subtle);
+      padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      background: var(--glass-soft); color: var(--accent); border: 1px solid var(--glass-border-subtle);
     }
-    .ext-ver-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent-glow);
-    }
-
-    .bible-subtabs {
-      display: flex;
-      gap: 8px;
-      margin-top: 11px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-    }
-    .bible-tab-group {
-      display: inline-flex;
-      background: var(--glass-soft);
-      border: 1px solid var(--glass-border-subtle);
-      border-radius: 11px;
-      padding: 3px;
-      gap: 3px;
-    }
-    .bible-tab-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-    }
-    .bible-tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .bible-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 22px 110px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .bible-chapter-title {
-      margin: 0 0 6px;
-      font-size: 1.55rem;
-      font-weight: 700;
-    }
-    .bible-tip {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin: 0 0 16px;
-    }
-    .bible-heading {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 18px 0 8px;
-    }
-
+    .ext-ver-btn:hover { background: var(--accent-soft); border-color: var(--accent-glow); }
+    .bible-subtabs { display: flex; gap: 8px; margin-top: 11px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .bible-tab-group { display: inline-flex; background: var(--glass-soft); border: 1px solid var(--glass-border-subtle); border-radius: 11px; padding: 3px; gap: 3px; }
+    .bible-tab-btn { background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; }
+    .bible-tab-btn.active { background: var(--accent); color: #fff; }
+    .bible-body { flex: 1; overflow-y: auto; padding: 18px 22px 110px; -webkit-overflow-scrolling: touch; }
+    .bible-chapter-title { margin: 0 0 6px; font-size: 1.55rem; font-weight: 700; }
+    .bible-tip { font-size: 0.8rem; color: var(--muted); margin: 0 0 16px; }
+    .bible-heading { font-family: "Fraunces", Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--accent); margin: 18px 0 8px; }
     .bible-verse {
-      display: block;
-      padding: 6px 10px;
-      margin: 2px -10px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 1.04rem;
-      line-height: 1.65;
-      transition: background 0.15s, box-shadow 0.15s;
-      border: 1.5px solid transparent;
+      display: block; padding: 6px 10px; margin: 2px -10px; border-radius: 10px; cursor: pointer;
+      font-family: "Fraunces", Georgia, serif; font-size: 1.04rem; line-height: 1.65;
+      transition: background 0.15s, box-shadow 0.15s; border: 1.5px solid transparent;
     }
-    .bible-verse:hover {
-      background: var(--glass-soft);
-    }
-    .bible-verse-num {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      vertical-align: super;
-      margin-right: 6px;
-      opacity: 0.85;
-    }
+    .bible-verse:hover { background: var(--glass-soft); }
+    .bible-verse-num { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--accent); vertical-align: super; margin-right: 6px; opacity: 0.85; }
     .bible-verse.hl-gold { background: var(--hl-gold); }
     .bible-verse.hl-sage { background: var(--hl-sage); }
     .bible-verse.hl-sky { background: var(--hl-sky); }
     .bible-verse.hl-rose { background: var(--hl-rose); }
     .bible-verse.hl-lavender { background: var(--hl-lavender); }
-
-    .bible-verse.is-selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px var(--accent-soft);
-    }
-    .bible-verse.is-flash {
-      animation: verseFlash 1.8s ease-out;
-    }
+    .bible-verse.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .bible-verse.is-flash { animation: verseFlash 1.8s ease-out; }
     @keyframes verseFlash {
       0%, 30% { box-shadow: 0 0 0 3px var(--accent); background: var(--accent-soft); }
       100% { box-shadow: none; }
     }
-
-    /* FLOATING VERSE ACTION DOCK */
     .bible-action-dock {
-      position: sticky;
-      bottom: 0;
-      background: var(--glass-strong);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      position: sticky; bottom: 0; background: var(--glass-strong);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border-top: 1px solid var(--glass-border);
       padding: 13px 18px calc(13px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12); flex-shrink: 0;
     }
-    .hl-dots {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .hl-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      padding: 0;
-      border: 2px solid var(--glass-border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-    }
+    .hl-dots { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hl-dot { width: 26px; height: 26px; border-radius: 999px; padding: 0; border: 2px solid var(--glass-border); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
     .hl-dot:hover { transform: scale(1.14); }
-
-    .highlight-list-card {
-      background: var(--glass-soft);
-      border: 1px solid var(--glass-border-subtle);
-      border-radius: 14px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
-      border-left: 4px solid var(--accent);
-    }
+    .highlight-list-card { background: var(--glass-soft); border: 1px solid var(--glass-border-subtle); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; border-left: 4px solid var(--accent); }
     .highlight-list-card.hl-gold { border-left-color: #eab308; }
     .highlight-list-card.hl-sage { border-left-color: #38a169; }
     .highlight-list-card.hl-sky { border-left-color: #3182ce; }
     .highlight-list-card.hl-rose { border-left-color: #d53f8c; }
     .highlight-list-card.hl-lavender { border-left-color: #805ad5; }
 
+    /* MISC FEEDBACK / ALERTS */
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    /* FLOATING PRAYER SPARKLE */
     .pray-sparkle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 220;
-      font-size: 1.15rem;
+      position: fixed; pointer-events: none; z-index: 220; font-size: 1.15rem;
       animation: floatSparkle 0.9s ease-out forwards;
     }
     @keyframes floatSparkle {
@@ -1372,12 +1218,12 @@
     }
 
     .crisis-box {
-      background: rgba(255, 240, 206, 0.88);
+      background: rgba(255, 240, 206, 0.9);
       border: 1px solid #e0b868;
       border-radius: 14px;
       padding: 13px 15px;
       margin: 12px 0;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: #4f350a;
     }
     .crisis-box strong { display: block; margin-bottom: 3px; }
@@ -1385,7 +1231,7 @@
 
     .code-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       background: var(--accent-soft);
       color: var(--accent);
@@ -1396,50 +1242,89 @@
 
     .empty-state {
       text-align: center;
-      padding: 48px 24px;
+      padding: 46px 24px;
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px dashed var(--glass-border);
       border-radius: var(--radius);
     }
-    .empty-state h3 { margin: 0 0 6px; font-size: 1.35rem; }
-    .empty-state p { margin: 0 0 18px; color: var(--muted); font-size: 0.94rem; }
+    .empty-state h3 { margin: 0 0 6px; font-size: 1.3rem; }
+    .empty-state p { margin: 0 0 18px; color: var(--muted); font-size: 0.93rem; }
 
-    .error-msg { color: var(--danger); font-size: 0.88rem; margin-top: 8px; }
-
-    footer {
-      text-align: center;
-      margin-top: 42px;
-      font-size: 0.82rem;
-      color: var(--muted);
+    .error-msg { color: var(--danger); font-size: 0.87rem; margin-top: 8px; }
+    .success-msg {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-glow);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.89rem;
+      font-weight: 600;
+      margin-top: 10px;
     }
-    footer a { color: var(--accent); font-weight: 600; }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINT (Mobile / Tablet collapses sidebar to drawer)
+       ===================================================================== */
+    @media (max-width: 920px) {
+      .mobile-only { display: inline-flex; }
+      .workspace-grid { grid-template-columns: 1fr; gap: 0; }
+      .mobile-filters { display: flex; }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 86vw);
+        padding: calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+        background: var(--glass-strong);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        border-right: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-lg);
+        z-index: 100;
+        overflow-y: auto;
+        transform: translateX(-108%);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        padding: 4px 2px;
+      }
+      .desktop-categories-card { display: none; }
+    }
 
     @media (max-width: 560px) {
-      .container { padding: 14px 14px 64px; }
-      .board-hud, .post-card, .modal-dialog, .gate-card { padding: 18px; }
+      .app-shell { padding: 14px 14px 92px; }
+      .board-hud, .post-card, .modal-dialog { padding: 18px; }
       .hud-actions { width: 100%; }
-      .hud-actions .post-cta-btn { flex: 1; }
-      .bible-controls-grid { grid-template-columns: 1.1fr 0.65fr 0.95fr; }
+      .hud-actions .post-cta-btn { width: 100%; }
+      .suggest-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 9px 14px; }
     }
   </style>
 </head>
 <body>
-  <!-- ANIMATED AMBIENT BACKGROUND -->
+  <!-- AMBIENT MESH BACKGROUND -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <div class="ambient-orb orb-3"></div>
   </div>
 
-  <!-- RANDOMIZED FLOATING SCRIPTURE BACKDROP -->
+  <!-- FLOATING SCRIPTURE BACKDROP -->
   <div id="scripture-backdrop" class="scripture-backdrop" aria-hidden="true"></div>
 
-  <!-- THEME STUDIO POPOVER -->
-  <div id="theme-panel" class="theme-panel hidden" role="dialog" aria-label="Customize appearance">
-    <div class="space-between" style="margin-bottom:10px;">
-      <strong class="serif" style="font-size:1.1rem;">Theme Studio</strong>
+  <!-- SIMPLIFIED THEME STUDIO POPOVER -->
+  <div id="theme-panel" class="theme-panel hidden" role="dialog" aria-label="Theme Studio">
+    <div class="space-between" style="margin-bottom:8px;">
+      <strong class="serif" style="font-size:1.08rem;">Theme Studio</strong>
       <button type="button" id="close-theme-btn" class="close-btn" style="width:28px; height:28px; font-size:0.9rem;">✕</button>
     </div>
 
@@ -1458,179 +1343,111 @@
       <button type="button" class="swatch-btn" data-palette-pick="ember" title="Warm Ember" style="background:linear-gradient(135deg,#9e5a24,#d6a852);"></button>
     </div>
 
-    <div class="theme-section-label">Custom Accent</div>
-    <div class="custom-color-row">
-      <span>Pick your own color</span>
-      <div class="row" style="gap:6px;">
-        <button type="button" id="reset-accent-btn" class="btn-ghost" style="padding:4px 8px; font-size:0.76rem;">Reset</button>
-        <input type="color" id="custom-accent-picker" value="#2d6253" aria-label="Pick custom accent color" />
-      </div>
-    </div>
-
     <div class="theme-section-label">Background Verses</div>
-    <div class="custom-color-row">
+    <div class="toggle-row">
       <span>Scripture Backdrop</span>
-      <div class="row" style="gap:6px;">
-        <button type="button" id="shuffle-verses-btn" class="btn-ghost" style="padding:5px 9px; font-size:0.78rem;" title="Load a new set of background verses">🔀 Shuffle</button>
-        <button type="button" id="toggle-verses-btn" class="btn-secondary" style="padding:5px 12px; font-size:0.8rem;">On</button>
-      </div>
+      <button type="button" id="toggle-verses-btn" class="btn-secondary" style="padding:5px 12px; font-size:0.8rem;">On</button>
     </div>
   </div>
 
-  <div class="container">
-    <!-- TOP BAR: BIBLE + QUICK MODE + THEME CONTROLS -->
-    <div class="top-utility">
-      <button type="button" id="open-bible-btn" class="glass-pill-btn bible-pill">📖 Bible</button>
-      <button type="button" id="quick-mode-btn" class="glass-pill-btn" title="Switch Light/Dark Mode">🌙 Dark</button>
-      <button type="button" id="open-theme-btn" class="glass-pill-btn">🎨 Theme</button>
-    </div>
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
 
-    <!-- =================================================================== -->
-    <!-- LANDING / SAVED BOARDS / JOIN OR CREATE VIEW                        -->
-    <!-- =================================================================== -->
-    <section id="gate-view">
-      <header class="landing-header">
-        <div class="landing-mark" aria-hidden="true">✦</div>
-        <h1>Shared Prayer Board</h1>
-        <p>A peaceful place to lift one another up in prayer—no accounts, no sign-ups, just a shared code.</p>
-      </header>
-
-      <!-- SAVED BOARDS (Private to this device) -->
-      <div id="saved-boards-card" class="card gate-card hidden">
-        <div class="space-between">
-          <div>
-            <strong class="serif" style="font-size:1.18rem;">★ Your Saved Boards</strong>
-            <div class="timestamp">Saved privately on this device</div>
-          </div>
-        </div>
-        <div id="saved-boards-list" class="saved-boards-list"></div>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button type="button" id="mobile-menu-btn" class="glass-pill-btn mobile-only" aria-label="Open Boards Menu">☰ Boards</button>
       </div>
+      <div class="top-bar-right">
+        <button type="button" id="open-bible-btn" class="glass-pill-btn bible-pill">📖 Bible</button>
+        <button type="button" id="quick-mode-btn" class="glass-pill-btn" title="Toggle Light or Dark mode">🌙 Dark</button>
+        <button type="button" id="open-theme-btn" class="glass-pill-btn">🎨 Theme</button>
+      </div>
+    </header>
 
-      <div class="card gate-card">
-        <div class="tab-bar" role="tablist">
-          <button type="button" id="tab-join" class="tab-btn active" role="tab">Join a Board</button>
-          <button type="button" id="tab-create" class="tab-btn" role="tab">Create a Board</button>
-        </div>
-
-        <form id="join-form">
-          <div class="field">
-            <label for="code-input">Board Code</label>
-            <input
-              id="code-input"
-              type="text"
-              placeholder="e.g., CEDAR-LIGHT-7K4M9Q"
-              autocomplete="off"
-              required
-              style="text-transform:uppercase; letter-spacing:0.03em;"
-            />
-          </div>
-          <button type="submit" class="btn-primary btn-full">Enter Prayer Board</button>
-        </form>
-
-        <form id="create-form" class="hidden">
-          <div class="field">
-            <label for="new-board-name-input">Board Name</label>
-            <input
-              id="new-board-name-input"
-              type="text"
-              maxlength="80"
-              placeholder="e.g., Grace Small Group, Sunday Night Prayer"
-              required
-            />
-          </div>
-
-          <div class="field">
-            <label for="custom-code-input">Board Code (customize or generate)</label>
-            <div class="row">
-              <input
-                id="custom-code-input"
-                type="text"
-                maxlength="40"
-                autocomplete="off"
-                required
-                style="flex:1; text-transform:uppercase; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:0.03em;"
-              />
-              <button type="button" id="randomize-code-btn" class="btn-outline">Generate</button>
+    <!-- 2-COLUMN WORKSPACE (Sidebar + Center Feed) -->
+    <div class="workspace-grid">
+      <!-- LEFT SIDEBAR -->
+      <aside id="sidebar" class="sidebar" aria-label="Boards and Filters">
+        <div class="sidebar-card">
+          <div class="sidebar-brand">
+            <div class="brand-lockup">
+              <span class="brand-mark" aria-hidden="true">✦</span>
+              <span class="brand-title">Prayer Board</span>
             </div>
-            <div class="field-hint">Use at least 6 letters/numbers. Adding numbers or multiple words keeps your board private.</div>
+            <button type="button" id="close-sidebar-btn" class="close-btn mobile-only" aria-label="Close Menu">✕</button>
           </div>
 
-          <button type="submit" id="create-board-btn" class="btn-primary btn-full">Create Private Board</button>
-        </form>
+          <div class="side-section-label">Boards</div>
+          <button type="button" id="nav-general-btn" class="nav-item active">
+            <span class="nav-item-label">✦ General Board</span>
+            <span class="nav-count" style="font-weight:600;">Open</span>
+          </button>
 
-        <div id="gate-error" class="error-msg hidden"></div>
-      </div>
-    </section>
+          <div id="saved-boards-section" class="hidden">
+            <div class="side-section-label">Saved Private Boards</div>
+            <div id="saved-boards-list"></div>
+          </div>
 
-    <!-- =================================================================== -->
-    <!-- ONE-TIME NEW BOARD CODES BANNER                                     -->
-    <!-- =================================================================== -->
-    <section id="new-board-banner" class="card gate-card hidden" style="border: 2px solid var(--accent);">
-      <h2 style="margin:0 0 6px; font-size:1.55rem;">Your Board Is Ready</h2>
-      <p id="new-board-title-preview" style="margin:0 0 14px; font-weight:700; color:var(--accent);"></p>
-      <p style="font-size:0.88rem; color:var(--muted); margin:0 0 18px;">
-        Save both codes now—we don't store them in readable form and cannot recover them later.
-      </p>
-
-      <div class="field">
-        <label>1. Share this Board Code with your group</label>
-        <div class="row">
-          <span id="new-board-code" class="code-box" style="flex:1;"></span>
-          <button type="button" class="btn-secondary" id="copy-board-code-btn">Copy</button>
+          <button type="button" id="open-board-modal-btn" class="btn-outline sidebar-join-btn">
+            + Join / Create Private Board
+          </button>
         </div>
-      </div>
 
-      <div class="field">
-        <label>2. Keep this Steward Code private (to hide abusive posts)</label>
-        <div class="row">
-          <span id="new-steward-code" class="code-box" style="flex:1;"></span>
-          <button type="button" class="btn-secondary" id="copy-steward-code-btn">Copy</button>
+        <div class="sidebar-card desktop-categories-card">
+          <div class="side-section-label">Categories</div>
+          <div id="sidebar-categories"></div>
         </div>
-      </div>
 
-      <button type="button" class="btn-primary btn-full" id="dismiss-new-banner-btn" style="margin-top:8px;">
-        I've Saved These — Open Board
-      </button>
-    </section>
+        <div class="sidebar-help-note">
+          Need urgent support? Call or text <strong>988</strong> (US/CA) or visit
+          <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
+        </div>
+      </aside>
 
-    <!-- =================================================================== -->
-    <!-- ACTIVE BOARD HUD + PRAYER FEED                                      -->
-    <!-- =================================================================== -->
-    <section id="board-view" class="hidden">
-      <div class="board-hud">
-        <div class="hud-title-row">
-          <div style="flex:1; min-width:220px;">
-            <h1 id="active-board-name" class="hud-board-name">Shared Prayer Board</h1>
-            <div class="hud-meta">
-              <button type="button" id="copy-active-code-btn" class="code-chip" title="Click to copy board code">
-                <span id="active-board-code"></span>
-                <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.78;">Copy</span>
+      <!-- MAIN CENTER FEED -->
+      <main class="main-column">
+        <section class="board-hud">
+          <div class="hud-title-row">
+            <div style="flex:1; min-width:210px;">
+              <h1 id="active-board-name" class="hud-board-name">General Board</h1>
+              <div class="hud-meta">
+                <span id="public-board-badge" class="status-chip">🌐 Public Community</span>
+                <span id="private-live-badge" class="status-chip hidden">🔒 Private • Live</span>
+
+                <button type="button" id="copy-active-code-btn" class="code-chip hidden" title="Copy private board code">
+                  <span id="active-board-code"></span>
+                  <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.78;">Copy</span>
+                </button>
+                <button type="button" id="save-board-toggle-btn" class="btn-ghost save-chip hidden" title="Save or remove board on this device">★ Saved</button>
+
+                <button type="button" id="refresh-board-btn" class="btn-ghost" title="Check for new prayers">↻ Refresh</button>
+                <button type="button" id="steward-toggle-btn" class="btn-ghost">Steward Mode</button>
+              </div>
+            </div>
+
+            <div class="hud-actions">
+              <button type="button" id="open-post-modal-btn" class="btn-primary post-cta-btn">
+                + Post Prayer
               </button>
-              <button type="button" id="save-board-toggle-btn" class="btn-ghost save-chip" title="Save or unsave this board on your device">★ Saved</button>
-              <button type="button" id="steward-toggle-btn" class="btn-ghost">Steward Mode</button>
-              <button type="button" id="leave-board-btn" class="btn-ghost">Switch Board</button>
             </div>
           </div>
+        </section>
 
-          <div class="hud-actions">
-            <button type="button" id="open-post-modal-btn" class="btn-primary post-cta-btn">
-              + Post Prayer
-            </button>
-          </div>
-        </div>
-      </div>
+        <!-- Mobile Horizontal Category Filter Bar -->
+        <div id="mobile-category-filters" class="mobile-filters"></div>
 
-      <div class="filters" id="category-filters"></div>
-      <div id="posts-feed"></div>
-    </section>
-
-    <footer>
-      <p>
-        Need urgent support? Call or text <strong>988</strong> (US/CA) or visit
-        <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a>.
-      </p>
-    </footer>
+        <!-- Prayer Feed -->
+        <div id="posts-feed"></div>
+      </main>
+    </div>
   </div>
+
+  <!-- FLOATING DEVELOPER SUGGESTION BUTTON -->
+  <button type="button" id="open-suggest-btn" class="suggest-fab" title="Send feedback to the developer">
+    💡 Suggest
+  </button>
 
   <!-- =================================================================== -->
   <!-- POST PRAYER MODAL                                                   -->
@@ -1669,7 +1486,7 @@
           <textarea
             id="post-body"
             maxlength="1500"
-            placeholder="Share what's on your heart (text, Bible verse, voice memo, or all three)..."
+            placeholder="Share what's on your heart..."
           ></textarea>
         </div>
 
@@ -1680,20 +1497,172 @@
           <a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">findahelpline.com</a> worldwide.
         </div>
 
-        <div class="field">
+        <!-- Voice Recorder (Private Boards Only, 3-Min Cap) -->
+        <div id="post-voice-wrap" class="field hidden">
           <div class="row">
-            <button type="button" id="post-rec-btn" class="btn-secondary">🎙️ Record Voice Memo (max 10 min)</button>
+            <button type="button" id="post-rec-btn" class="btn-secondary">🎙️ Record Voice Memo (max 3 min)</button>
             <span id="post-rec-status" class="timestamp"></span>
             <button type="button" id="post-rec-clear" class="btn-ghost hidden">Remove Audio</button>
           </div>
           <div id="post-rec-preview-slot"></div>
         </div>
 
+        <div id="post-voice-private-hint" class="timestamp" style="margin-bottom:10px;">
+          Voice memos are available inside private community boards.
+        </div>
+
         <div id="post-error" class="error-msg"></div>
 
-        <div class="space-between" style="margin-top:18px;">
+        <div class="space-between" style="margin-top:16px;">
           <button type="button" id="cancel-post-modal-btn" class="btn-ghost">Cancel</button>
           <button type="submit" id="post-submit-btn" class="btn-primary">Post Prayer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- JOIN OR CREATE PRIVATE BOARD MODAL                                  -->
+  <!-- =================================================================== -->
+  <div id="board-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="board-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="board-modal-title">Private Community Boards</h2>
+        <button type="button" id="close-board-modal-btn" class="close-btn" aria-label="Close">✕</button>
+      </div>
+
+      <p class="timestamp" style="margin:-6px 0 16px;">
+        Create a private space for your church, small group, or family—complete with live sync and 3-minute voice memos.
+      </p>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" id="tab-join" class="tab-btn active" role="tab">Join with Code</button>
+        <button type="button" id="tab-create" class="tab-btn" role="tab">Create a Board</button>
+      </div>
+
+      <form id="join-form">
+        <div class="field">
+          <label for="code-input">Private Board Code</label>
+          <input
+            id="code-input"
+            type="text"
+            placeholder="e.g., CEDAR-LIGHT-7K4M9Q"
+            autocomplete="off"
+            required
+            style="text-transform:uppercase; letter-spacing:0.03em;"
+          />
+        </div>
+        <button type="submit" class="btn-primary btn-full">Enter Private Board</button>
+      </form>
+
+      <form id="create-form" class="hidden">
+        <div class="field">
+          <label for="new-board-name-input">Board Name</label>
+          <input
+            id="new-board-name-input"
+            type="text"
+            maxlength="80"
+            placeholder="e.g., Grace Small Group, Family Prayer"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="custom-code-input">Board Code (customize or generate)</label>
+          <div class="row">
+            <input
+              id="custom-code-input"
+              type="text"
+              maxlength="40"
+              autocomplete="off"
+              required
+              style="flex:1; text-transform:uppercase; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:0.03em;"
+            />
+            <button type="button" id="randomize-code-btn" class="btn-outline">Generate</button>
+          </div>
+          <div class="field-hint">Use at least 6 letters/numbers. Adding numbers or multiple words keeps your board private.</div>
+        </div>
+
+        <button type="submit" id="create-board-btn" class="btn-primary btn-full">Create Private Board</button>
+      </form>
+
+      <div id="gate-error" class="error-msg hidden"></div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- ONE-TIME NEW PRIVATE BOARD CODES MODAL                              -->
+  <!-- =================================================================== -->
+  <div id="new-board-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="new-board-modal-title">
+    <div class="modal-dialog" style="border: 2px solid var(--accent);">
+      <h2 id="new-board-modal-title" style="margin:0 0 6px; font-size:1.5rem;">Your Private Board Is Ready</h2>
+      <p id="new-board-title-preview" style="margin:0 0 12px; font-weight:700; color:var(--accent);"></p>
+      <p class="timestamp" style="margin:0 0 18px;">
+        Save both codes now—we don't store them in readable form and cannot recover them later.
+      </p>
+
+      <div class="field">
+        <label>1. Share this Board Code with your group</label>
+        <div class="row">
+          <span id="new-board-code" class="code-box" style="flex:1;"></span>
+          <button type="button" class="btn-secondary" id="copy-board-code-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>2. Keep this Steward Code private (to moderate posts)</label>
+        <div class="row">
+          <span id="new-steward-code" class="code-box" style="flex:1;"></span>
+          <button type="button" class="btn-secondary" id="copy-steward-code-btn">Copy</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary btn-full" id="dismiss-new-banner-btn" style="margin-top:8px;">
+        I've Saved These — Open Board
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- DEVELOPER SUGGESTION / FEEDBACK MODAL                               -->
+  <!-- =================================================================== -->
+  <div id="suggest-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="suggest-modal-title">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <h2 id="suggest-modal-title">💡 Send a Suggestion</h2>
+        <button type="button" id="close-suggest-modal-btn" class="close-btn" aria-label="Close">✕</button>
+      </div>
+      <p class="timestamp" style="margin:-6px 0 16px;">
+        Have an idea to make Prayer Board simpler or better, or spotted a bug? Your note goes privately to the developer.
+      </p>
+
+      <form id="suggest-form">
+        <div class="field">
+          <label for="suggest-message">Your Idea or Feedback</label>
+          <textarea
+            id="suggest-message"
+            maxlength="2000"
+            required
+            placeholder="Tell us what would make this space even more helpful..."
+          ></textarea>
+        </div>
+
+        <div class="field">
+          <label for="suggest-contact">Email or Name (optional)</label>
+          <input
+            id="suggest-contact"
+            type="text"
+            maxlength="150"
+            placeholder="Leave blank to stay anonymous"
+          />
+        </div>
+
+        <div id="suggest-error" class="error-msg hidden"></div>
+        <div id="suggest-success" class="success-msg hidden">Thank you! Your suggestion was sent.</div>
+
+        <div class="space-between" style="margin-top:16px;">
+          <button type="button" id="cancel-suggest-btn" class="btn-ghost">Close</button>
+          <button type="submit" id="suggest-submit-btn" class="btn-primary">Send Feedback</button>
         </div>
       </form>
     </div>
@@ -1726,7 +1695,6 @@
           <button type="submit" class="btn-secondary" style="padding:8px 14px; font-size:0.84rem;">Go</button>
         </form>
 
-        <!-- Quick-open licensed versions on BibleGateway -->
         <div class="bible-ext-bar">
           <span>Also open in:</span>
           <button type="button" class="ext-ver-btn" data-ext-ver="NIV">NIV ↗</button>
@@ -1747,7 +1715,6 @@
 
       <div id="bible-body" class="bible-body"></div>
 
-      <!-- FLOATING SELECTION / HIGHLIGHT / SHARE DOCK -->
       <div id="bible-action-dock" class="bible-action-dock hidden">
         <div class="space-between" style="margin-bottom:10px;">
           <strong id="bible-sel-label" style="font-size:0.85rem; color:var(--accent);"></strong>
@@ -1776,20 +1743,22 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION
+    // CONFIGURATION & STATE
     // =========================================================================
     const SUPABASE_URL = "https://fekmyworouuommyvnowo.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_4kMrn6ucKMYhe7ZkDD59gw_97YaAmVq";
+    const GENERAL_BOARD_CODE = "GENERAL";
+    const MAX_VOICE_SECONDS = 180; // 3 minutes (Private Boards Only)
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // State
-    let currentBoardName = "Shared Prayer Board";
-    let currentBoardCode = "";
-    let currentBoardNormalized = "";
+    let currentBoardName = "General Board";
+    let currentBoardCode = GENERAL_BOARD_CODE;
+    let currentBoardNormalized = GENERAL_BOARD_CODE;
     let currentBoardHash = "";
     let currentStewardHash = "";
     let realtimeChannel = null;
+    let generalPollTimer = null;
     let activeCategory = "All";
     let allPosts = [];
     let currentlyPlayingAudio = null;
@@ -1807,15 +1776,40 @@
     const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     const CRISIS_REGEX = /\b(kill myself|suicide|end my life|want to die|hurt myself|self[- ]?harm|no reason to live)\b/i;
 
+    function isGeneralBoard() {
+      return currentBoardNormalized === GENERAL_BOARD_CODE;
+    }
+
     // =========================================================================
-    // SAVED BOARDS (Private Local Storage — No Accounts Needed)
+    // MOBILE SIDEBAR DRAWER CONTROLS
+    // =========================================================================
+    const sidebarEl = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+
+    function openMobileSidebar() {
+      sidebarEl.classList.add("open");
+      sidebarBackdrop.classList.remove("hidden");
+    }
+    function closeMobileSidebar() {
+      sidebarEl.classList.remove("open");
+      sidebarBackdrop.classList.add("hidden");
+    }
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", openMobileSidebar);
+    document.getElementById("close-sidebar-btn").addEventListener("click", closeMobileSidebar);
+    sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+    // =========================================================================
+    // SAVED PRIVATE BOARDS (Local Storage)
     // =========================================================================
     const SAVED_BOARDS_KEY = "prayer_board_saved_boards";
 
     function loadSavedBoards() {
       try {
         const parsed = JSON.parse(localStorage.getItem(SAVED_BOARDS_KEY) || "[]");
-        return Array.isArray(parsed) ? parsed : [];
+        return Array.isArray(parsed)
+          ? parsed.filter((b) => b.normalized && b.normalized !== GENERAL_BOARD_CODE)
+          : [];
       } catch {
         return [];
       }
@@ -1831,74 +1825,77 @@
 
     function upsertSavedBoard(code, name) {
       const normalized = normalizeCode(code);
-      if (!normalized) return;
+      if (!normalized || normalized === GENERAL_BOARD_CODE) return;
       const list = loadSavedBoards().filter((b) => b.normalized !== normalized);
       list.unshift({
         code: formatDisplayCode(code),
         normalized,
-        name: name || "Shared Prayer Board",
+        name: name || "Private Prayer Board",
         lastVisited: Date.now()
       });
       persistSavedBoards(list.slice(0, 20));
-      renderSavedBoards();
+      renderSidebarBoards();
       updateSaveBoardBtn();
     }
 
     function removeSavedBoard(normalized) {
       const list = loadSavedBoards().filter((b) => b.normalized !== normalized);
       persistSavedBoards(list);
-      renderSavedBoards();
+      renderSidebarBoards();
       updateSaveBoardBtn();
     }
 
     function updateSaveBoardBtn() {
       const btn = document.getElementById("save-board-toggle-btn");
-      if (!btn || !currentBoardNormalized) return;
+      if (!btn || isGeneralBoard()) return;
       const saved = isBoardSaved(currentBoardNormalized);
-      btn.textContent = saved ? "★ Saved" : "☆ Save Board";
+      btn.textContent = saved ? "★ Saved" : "☆ Save";
       btn.classList.toggle("is-saved", saved);
     }
 
-    function renderSavedBoards() {
-      const card = document.getElementById("saved-boards-card");
+    function renderSidebarBoards() {
+      const navGen = document.getElementById("nav-general-btn");
+      navGen.classList.toggle("active", isGeneralBoard());
+
+      const section = document.getElementById("saved-boards-section");
       const listEl = document.getElementById("saved-boards-list");
       const boards = loadSavedBoards();
 
       if (boards.length === 0) {
-        card.classList.add("hidden");
+        section.classList.add("hidden");
         listEl.innerHTML = "";
         return;
       }
 
-      card.classList.remove("hidden");
+      section.classList.remove("hidden");
       listEl.innerHTML = "";
 
       boards.forEach((b) => {
         const row = document.createElement("div");
-        row.className = "saved-board-item";
+        row.className = "saved-board-row";
 
-        const openBtn = document.createElement("button");
-        openBtn.type = "button";
-        openBtn.className = "saved-board-open";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item" + (currentBoardNormalized === b.normalized ? " active" : "");
 
-        const title = document.createElement("span");
-        title.className = "saved-board-title";
-        title.textContent = b.name || "Shared Prayer Board";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "nav-item-label";
+        nameSpan.style.maxWidth = "100%";
+        nameSpan.textContent = b.name || "Private Board";
 
         const codeSpan = document.createElement("span");
-        codeSpan.className = "saved-board-code";
+        codeSpan.className = "saved-board-sub";
         codeSpan.textContent = b.code;
 
-        openBtn.append(title, codeSpan);
-        openBtn.addEventListener("click", () => {
-          document.getElementById("gate-error").classList.add("hidden");
+        btn.append(nameSpan, codeSpan);
+        btn.addEventListener("click", () => {
+          closeMobileSidebar();
           enterBoard(b.code);
         });
 
         const delBtn = document.createElement("button");
         delBtn.type = "button";
-        delBtn.className = "btn-ghost";
-        delBtn.style.padding = "6px 9px";
+        delBtn.className = "saved-remove-btn";
         delBtn.title = "Remove from saved boards";
         delBtn.setAttribute("aria-label", `Remove ${b.name}`);
         delBtn.textContent = "✕";
@@ -1907,13 +1904,18 @@
           removeSavedBoard(b.normalized);
         });
 
-        row.append(openBtn, delBtn);
+        row.append(btn, delBtn);
         listEl.appendChild(row);
       });
     }
 
+    document.getElementById("nav-general-btn").addEventListener("click", () => {
+      closeMobileSidebar();
+      enterGeneralBoard();
+    });
+
     // =========================================================================
-    // RANDOMIZED FLOATING SCRIPTURE BACKDROP (Changes on Every Page Reload)
+    // RANDOMIZED FLOATING SCRIPTURE BACKDROP
     // =========================================================================
     const SCRIPTURE_POOL = [
       { text: "Pause in stillness and remember who God is", ref: "Psalm 46:10" },
@@ -1931,50 +1933,32 @@
       { text: "Take courage—you are not walking alone", ref: "Isaiah 41:10" },
       { text: "Renewed strength for those who hope in Him", ref: "Isaiah 40:31" },
       { text: "Joyful in hope, steady in hardship, faithful in prayer", ref: "Romans 12:12" },
-      { text: "Guided by His light and held in His care", ref: "Psalm 27:1" },
       { text: "A steady shelter and help in troubled times", ref: "Psalm 46:1" },
-      { text: "Give thanks for a love that never runs dry", ref: "Psalm 107:1" },
       { text: "Gentle healing for wounded spirits", ref: "Psalm 147:3" },
-      { text: "Light for the very next step along the road", ref: "Psalm 119:105" },
       { text: "Pray for one another and lift each other up", ref: "James 5:16" },
-      { text: "Looking upward to the One who brings help", ref: "Psalm 121:1–2" },
       { text: "Sorrow for a night, and joy arriving with the dawn", ref: "Psalm 30:5" },
-      { text: "Blessed, kept, and surrounded with peace", ref: "Numbers 6:24–26" },
-      { text: "Keep asking, keep seeking, keep knocking", ref: "Matthew 7:7" },
-      { text: "Grace that is more than enough in every weakness", ref: "2 Corinthians 12:9" },
       { text: "Quiet peace for troubled hearts", ref: "John 14:27" },
-      { text: "God is faithfully at work for good in every season", ref: "Romans 8:28" },
-      { text: "Step closer to God and find Him near", ref: "James 4:8" },
-      { text: "Filled with quiet joy and steady hope", ref: "Romans 15:13" },
-      { text: "Steadfast love that never fades away", ref: "Lamentations 3:22" },
-      { text: "Let love shape everything you do", ref: "1 Corinthians 16:14" }
+      { text: "Filled with quiet joy and steady hope", ref: "Romans 15:13" }
     ];
 
     const BACKDROP_SLOTS = [
-      { top: "8%", left: "4%", rot: "-2deg" },
-      { top: "16%", right: "4%", rot: "2deg" },
-      { top: "30%", left: "58%", rot: "-1deg" },
-      { top: "41%", left: "3%", rot: "1.5deg" },
-      { top: "53%", right: "4%", rot: "-2deg" },
-      { top: "64%", left: "42%", rot: "1deg" },
-      { top: "74%", left: "5%", rot: "-1.5deg" },
-      { top: "83%", right: "5%", rot: "2deg" }
+      { top: "9%", left: "3%", rot: "-2deg" },
+      { top: "14%", right: "3%", rot: "2deg" },
+      { top: "40%", right: "3%", rot: "-1.5deg" },
+      { top: "58%", left: "3%", rot: "1.5deg" },
+      { top: "74%", right: "4%", rot: "2deg" },
+      { top: "82%", left: "5%", rot: "-1.5deg" }
     ];
-
-    function shuffleCopy(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
 
     function renderScriptureBackdrop() {
       const wrap = document.getElementById("scripture-backdrop");
       wrap.innerHTML = "";
-      const chosen = shuffleCopy(SCRIPTURE_POOL).slice(0, BACKDROP_SLOTS.length);
-      chosen.forEach((item, idx) => {
+      const copy = SCRIPTURE_POOL.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      copy.slice(0, BACKDROP_SLOTS.length).forEach((item, idx) => {
         const slot = BACKDROP_SLOTS[idx];
         const el = document.createElement("div");
         el.className = "verse-float";
@@ -1984,53 +1968,33 @@
         el.style.setProperty("--rot", slot.rot);
         el.style.animationDelay = `${idx * -2.3}s`;
 
-        const quoteNode = document.createTextNode(item.text);
         const refEl = document.createElement("span");
         refEl.textContent = item.ref;
-        el.append(quoteNode, refEl);
+        el.append(document.createTextNode(item.text), refEl);
         wrap.appendChild(el);
       });
     }
 
     // =========================================================================
-    // THEME STUDIO
+    // SIMPLIFIED THEME STUDIO (Light/Dark + 5 Moods + Verses On/Off)
     // =========================================================================
-    function hexToRgba(hex, alpha) {
-      const clean = hex.replace("#", "");
-      if (clean.length !== 6) return "";
-      const r = parseInt(clean.slice(0, 2), 16);
-      const g = parseInt(clean.slice(2, 4), 16);
-      const b = parseInt(clean.slice(4, 6), 16);
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
-
     function loadThemeState() {
       try { return JSON.parse(localStorage.getItem("prayer_board_theme") || "{}"); }
       catch { return {}; }
     }
 
-    let themeState = Object.assign(
-      { mode: "light", palette: "sage", customAccent: "", showVerses: true },
-      loadThemeState()
-    );
+    const VALID_PALETTES = ["sage", "twilight", "dawn", "waters", "ember"];
+    const savedTheme = loadThemeState();
+    let themeState = {
+      mode: savedTheme.mode === "dark" ? "dark" : "light",
+      palette: VALID_PALETTES.includes(savedTheme.palette) ? savedTheme.palette : "sage",
+      showVerses: savedTheme.showVerses !== false
+    };
 
     function applyTheme() {
       const root = document.documentElement;
       root.setAttribute("data-mode", themeState.mode);
       root.setAttribute("data-palette", themeState.palette);
-
-      if (themeState.customAccent) {
-        root.style.setProperty("--accent", themeState.customAccent);
-        root.style.setProperty("--accent-hover", themeState.customAccent);
-        root.style.setProperty("--accent-soft", hexToRgba(themeState.customAccent, 0.16));
-        root.style.setProperty("--accent-glow", hexToRgba(themeState.customAccent, 0.34));
-        document.getElementById("custom-accent-picker").value = themeState.customAccent;
-      } else {
-        root.style.removeProperty("--accent");
-        root.style.removeProperty("--accent-hover");
-        root.style.removeProperty("--accent-soft");
-        root.style.removeProperty("--accent-glow");
-      }
 
       document.getElementById("scripture-backdrop").classList.toggle("off", !themeState.showVerses);
       document.getElementById("toggle-verses-btn").textContent = themeState.showVerses ? "On" : "Off";
@@ -2042,7 +2006,7 @@
         btn.classList.toggle("active", btn.dataset.modePick === themeState.mode);
       });
       document.querySelectorAll("[data-palette-pick]").forEach((btn) => {
-        btn.classList.toggle("active", !themeState.customAccent && btn.dataset.palettePick === themeState.palette);
+        btn.classList.toggle("active", btn.dataset.palettePick === themeState.palette);
       });
 
       const metaTheme = document.getElementById("meta-theme-color");
@@ -2058,9 +2022,7 @@
       e.stopPropagation();
       themePanel.classList.toggle("hidden");
     });
-    document.getElementById("close-theme-btn").addEventListener("click", () => {
-      themePanel.classList.add("hidden");
-    });
+    document.getElementById("close-theme-btn").addEventListener("click", () => themePanel.classList.add("hidden"));
     document.addEventListener("click", (e) => {
       if (!themePanel.classList.contains("hidden") && !themePanel.contains(e.target) && e.target.id !== "open-theme-btn") {
         themePanel.classList.add("hidden");
@@ -2071,32 +2033,14 @@
       applyTheme();
     });
     document.querySelectorAll("[data-mode-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        themeState.mode = btn.dataset.modePick;
-        applyTheme();
-      });
+      btn.addEventListener("click", () => { themeState.mode = btn.dataset.modePick; applyTheme(); });
     });
     document.querySelectorAll("[data-palette-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        themeState.palette = btn.dataset.palettePick;
-        themeState.customAccent = "";
-        applyTheme();
-      });
-    });
-    document.getElementById("custom-accent-picker").addEventListener("input", (e) => {
-      themeState.customAccent = e.target.value;
-      applyTheme();
-    });
-    document.getElementById("reset-accent-btn").addEventListener("click", () => {
-      themeState.customAccent = "";
-      applyTheme();
+      btn.addEventListener("click", () => { themeState.palette = btn.dataset.palettePick; applyTheme(); });
     });
     document.getElementById("toggle-verses-btn").addEventListener("click", () => {
       themeState.showVerses = !themeState.showVerses;
       applyTheme();
-    });
-    document.getElementById("shuffle-verses-btn").addEventListener("click", () => {
-      renderScriptureBackdrop();
     });
 
     renderScriptureBackdrop();
@@ -2245,23 +2189,19 @@
         if (typeof part === "string") {
           out += (out && !out.endsWith(" ") ? " " : "") + part;
         } else if (part && typeof part === "object") {
-          if (part.lineBreak) {
-            out += " ";
-          } else if (typeof part.text === "string") {
-            out += (out && !out.endsWith(" ") ? " " : "") + part.text;
-          }
+          if (part.lineBreak) out += " ";
+          else if (typeof part.text === "string") out += (out && !out.endsWith(" ") ? " " : "") + part.text;
         }
       }
       return out.replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim();
     }
 
     async function fetchBibleChapter(trans, bookId, chapter) {
-      // Route ESV through the private Cloudflare Pages Function (no client caching)
       if (trans === "ESV") {
         const book = getBookById(bookId);
         const res = await fetch(`/api/esv?q=${encodeURIComponent(`${book.name} ${chapter}`)}`);
         if (!res.ok) {
-          throw new Error("Could not load ESV chapter. Check your ESV_API_KEY secret and functions/api/esv.js in Cloudflare.");
+          throw new Error("Could not load ESV chapter. Check your ESV_API_KEY secret in Cloudflare Workers.");
         }
         const data = await res.json();
         if (!data.items || data.items.length === 0) {
@@ -2360,12 +2300,8 @@
         vEl.dataset.verse = String(item.number);
 
         const hlKey = `${biblePos.bookId}:${biblePos.chapter}:${item.number}`;
-        if (bibleHighlights[hlKey]?.color) {
-          vEl.classList.add(`hl-${bibleHighlights[hlKey].color}`);
-        }
-        if (selectedVerses.has(item.number)) {
-          vEl.classList.add("is-selected");
-        }
+        if (bibleHighlights[hlKey]?.color) vEl.classList.add(`hl-${bibleHighlights[hlKey].color}`);
+        if (selectedVerses.has(item.number)) vEl.classList.add("is-selected");
 
         const numSpan = document.createElement("span");
         numSpan.className = "bible-verse-num";
@@ -2421,9 +2357,8 @@
       const parts = [];
       let start = sorted[0], prev = sorted[0];
       for (let i = 1; i < sorted.length; i++) {
-        if (sorted[i] === prev + 1) {
-          prev = sorted[i];
-        } else {
+        if (sorted[i] === prev + 1) prev = sorted[i];
+        else {
           parts.push(start === prev ? `${start}` : `${start}-${prev}`);
           start = prev = sorted[i];
         }
@@ -2440,20 +2375,14 @@
       const rangeStr = formatVerseNumberRanges(sortedNums);
       const ref = `${book.name} ${biblePos.chapter}:${rangeStr}`;
       const transLabel = TRANS_LABELS[biblePos.trans] || biblePos.trans;
-      return {
-        ref,
-        text,
-        transLabel,
-        formatted: `📖 “${text}” — ${ref} (${transLabel})`
-      };
+      return { ref, text, transLabel, formatted: `📖 “${text}” — ${ref} (${transLabel})` };
     }
 
     function openExternalVersion(versionCode) {
       const book = getBookById(biblePos.bookId);
       const rangeStr = selectedVerses.size > 0 ? `:${formatVerseNumberRanges(selectedVerses)}` : "";
       const query = `${book.name} ${biblePos.chapter}${rangeStr}`;
-      const url = `https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${encodeURIComponent(versionCode)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(`https://www.biblegateway.com/passage/?search=${encodeURIComponent(query)}&version=${encodeURIComponent(versionCode)}`, "_blank", "noopener,noreferrer");
     }
 
     function updateBibleActionDock() {
@@ -2465,9 +2394,7 @@
       const book = getBookById(biblePos.bookId);
       const rangeStr = formatVerseNumberRanges(selectedVerses);
       document.getElementById("bible-sel-label").textContent = `${book.name} ${biblePos.chapter}:${rangeStr}`;
-
-      const sendBtn = document.getElementById("bible-send-prayer-btn");
-      sendBtn.textContent = bibleTargetInput ? "🙏 Insert Verse" : "🙏 Send to Prayer";
+      document.getElementById("bible-send-prayer-btn").textContent = bibleTargetInput ? "🙏 Insert Verse" : "🙏 Send to Prayer";
       bibleActionDock.classList.remove("hidden");
     }
 
@@ -2601,9 +2528,7 @@
     function closeBibleDrawer() {
       bibleBackdrop.classList.add("hidden");
       bibleTargetInput = null;
-      if (postModal.classList.contains("hidden")) {
-        document.body.style.overflow = "";
-      }
+      syncBodyScrollLock();
     }
 
     function insertTextIntoTextarea(textarea, verseLine) {
@@ -2624,7 +2549,7 @@
         return;
       }
       if (!currentBoardHash) {
-        bibleDockNotice.textContent = "Join or create a prayer board first to post this verse (or tap Copy!).";
+        bibleDockNotice.textContent = "Open a prayer board first to post this verse (or tap Copy!).";
         return;
       }
       closeBibleDrawer();
@@ -2632,58 +2557,31 @@
       insertTextIntoTextarea(document.getElementById("post-body"), verseLine);
     }
 
-    // Wire Bible UI events
     initBibleSelectors();
     document.getElementById("open-bible-btn").addEventListener("click", () => openBibleDrawer());
     document.getElementById("post-add-verse-btn").addEventListener("click", () => {
       openBibleDrawer({ targetInput: document.getElementById("post-body") });
     });
     document.getElementById("close-bible-btn").addEventListener("click", closeBibleDrawer);
-    bibleBackdrop.addEventListener("click", (e) => {
-      if (e.target === bibleBackdrop) closeBibleDrawer();
-    });
-
+    bibleBackdrop.addEventListener("click", (e) => { if (e.target === bibleBackdrop) closeBibleDrawer(); });
     document.querySelectorAll("[data-ext-ver]").forEach((btn) => {
       btn.addEventListener("click", () => openExternalVersion(btn.dataset.extVer));
     });
-
-    bibleBookSelect.addEventListener("change", () => {
-      biblePos.bookId = bibleBookSelect.value;
-      biblePos.chapter = 1;
-      loadAndRenderChapter();
-    });
-    bibleChapterSelect.addEventListener("change", () => {
-      biblePos.chapter = Number(bibleChapterSelect.value);
-      loadAndRenderChapter();
-    });
-    bibleTransSelect.addEventListener("change", () => {
-      biblePos.trans = bibleTransSelect.value;
-      loadAndRenderChapter();
-    });
-
+    bibleBookSelect.addEventListener("change", () => { biblePos.bookId = bibleBookSelect.value; biblePos.chapter = 1; loadAndRenderChapter(); });
+    bibleChapterSelect.addEventListener("change", () => { biblePos.chapter = Number(bibleChapterSelect.value); loadAndRenderChapter(); });
+    bibleTransSelect.addEventListener("change", () => { biblePos.trans = bibleTransSelect.value; loadAndRenderChapter(); });
     document.getElementById("bible-prev-btn").addEventListener("click", () => {
       const idx = BIBLE_BOOKS.findIndex((b) => b.id === biblePos.bookId);
-      if (biblePos.chapter > 1) {
-        biblePos.chapter -= 1;
-      } else if (idx > 0) {
-        biblePos.bookId = BIBLE_BOOKS[idx - 1].id;
-        biblePos.chapter = BIBLE_BOOKS[idx - 1].ch;
-      }
+      if (biblePos.chapter > 1) biblePos.chapter -= 1;
+      else if (idx > 0) { biblePos.bookId = BIBLE_BOOKS[idx - 1].id; biblePos.chapter = BIBLE_BOOKS[idx - 1].ch; }
       loadAndRenderChapter();
     });
-
     document.getElementById("bible-next-btn").addEventListener("click", () => {
       const idx = BIBLE_BOOKS.findIndex((b) => b.id === biblePos.bookId);
-      const book = BIBLE_BOOKS[idx];
-      if (biblePos.chapter < book.ch) {
-        biblePos.chapter += 1;
-      } else if (idx < BIBLE_BOOKS.length - 1) {
-        biblePos.bookId = BIBLE_BOOKS[idx + 1].id;
-        biblePos.chapter = 1;
-      }
+      if (biblePos.chapter < BIBLE_BOOKS[idx].ch) biblePos.chapter += 1;
+      else if (idx < BIBLE_BOOKS.length - 1) { biblePos.bookId = BIBLE_BOOKS[idx + 1].id; biblePos.chapter = 1; }
       loadAndRenderChapter();
     });
-
     document.getElementById("bible-jump-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("bible-jump-input");
@@ -2699,16 +2597,13 @@
       loadAndRenderChapter(parsed.verse);
       input.blur();
     });
-
     document.getElementById("bible-tab-read").addEventListener("click", () => loadAndRenderChapter());
     document.getElementById("bible-tab-highlights").addEventListener("click", renderHighlightsTab);
-
     document.getElementById("bible-clear-sel-btn").addEventListener("click", () => {
       selectedVerses.clear();
       document.querySelectorAll(".bible-verse.is-selected").forEach((el) => el.classList.remove("is-selected"));
       updateBibleActionDock();
     });
-
     document.querySelectorAll("[data-hl-color]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const color = btn.dataset.hlColor;
@@ -2717,9 +2612,8 @@
 
         selectedVerses.forEach((vNum) => {
           const key = `${biblePos.bookId}:${biblePos.chapter}:${vNum}`;
-          if (!color) {
-            delete bibleHighlights[key];
-          } else {
+          if (!color) delete bibleHighlights[key];
+          else {
             bibleHighlights[key] = {
               color,
               text: verseMap.get(vNum) || "",
@@ -2740,18 +2634,14 @@
         saveHighlights();
       });
     });
-
     document.getElementById("bible-copy-btn").addEventListener("click", async () => {
-      const passage = buildSelectedPassage();
-      await navigator.clipboard.writeText(passage.formatted);
+      await navigator.clipboard.writeText(buildSelectedPassage().formatted);
       const btn = document.getElementById("bible-copy-btn");
       btn.textContent = "Copied!";
       setTimeout(() => (btn.textContent = "Copy"), 1400);
     });
-
     document.getElementById("bible-send-prayer-btn").addEventListener("click", () => {
-      const passage = buildSelectedPassage();
-      sendVerseStringToPrayer(passage.formatted);
+      sendVerseStringToPrayer(buildSelectedPassage().formatted);
     });
 
     // =========================================================================
@@ -2762,7 +2652,6 @@
       crypto.getRandomValues(arr);
       return arr[0] % max;
     }
-
     function generateBoardCode() {
       const w1 = WORDS[randomInt(WORDS.length)];
       const w2 = WORDS[randomInt(WORDS.length)];
@@ -2770,38 +2659,28 @@
       for (let i = 0; i < 6; i++) suffix += ALPHABET[randomInt(ALPHABET.length)];
       return `${w1}-${w2}-${suffix}`;
     }
-
     function generateStewardCode() {
       let part1 = "", part2 = "";
       for (let i = 0; i < 5; i++) part1 += ALPHABET[randomInt(ALPHABET.length)];
       for (let i = 0; i < 5; i++) part2 += ALPHABET[randomInt(ALPHABET.length)];
       return `STEWARD-${part1}-${part2}`;
     }
-
     function normalizeCode(raw) {
       return raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
     }
-
     function formatDisplayCode(raw) {
       return raw.toUpperCase().trim().replace(/\s+/g, "-");
     }
-
     function formatDuration(totalSeconds) {
       if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return "0:00";
       const rounded = Math.floor(totalSeconds);
-      const mins = Math.floor(rounded / 60);
-      const secs = String(rounded % 60).padStart(2, "0");
-      return `${mins}:${secs}`;
+      return `${Math.floor(rounded / 60)}:${String(rounded % 60).padStart(2, "0")}`;
     }
-
     async function sha256(text) {
       const data = new TextEncoder().encode(text);
       const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      return Array.from(new Uint8Array(hashBuffer))
-        .map((b) => b.toString(16).padStart(2, "0"))
-        .join("");
+      return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
     }
-
     function timeAgo(iso) {
       const seconds = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
       if (seconds < 60) return "Just now";
@@ -2809,25 +2688,19 @@
       if (mins < 60) return `${mins}m ago`;
       const hrs = Math.floor(mins / 60);
       if (hrs < 24) return `${hrs}h ago`;
-      const days = Math.floor(hrs / 24);
-      return `${days}d ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
     }
-
     function getAudioUrl(audioPath) {
       if (!audioPath || !audioPath.startsWith(currentBoardHash + "/")) return null;
       const { data } = db.storage.from("voice-memos").getPublicUrl(audioPath);
       return data?.publicUrl || null;
     }
-
     function getInitial(name) {
-      if (!name) return "✦";
-      return name.trim().charAt(0).toUpperCase() || "✦";
+      return name ? (name.trim().charAt(0).toUpperCase() || "✦") : "✦";
     }
-
     function spawnPraySparkles(btnEl) {
       const rect = btnEl.getBoundingClientRect();
-      const symbols = ["🙏", "✦", "✨"];
-      symbols.forEach((sym, i) => {
+      ["🙏", "✦", "✨"].forEach((sym, i) => {
         const s = document.createElement("span");
         s.className = "pray-sparkle";
         s.textContent = sym;
@@ -2839,11 +2712,9 @@
       });
     }
 
-    // Safely renders plain text + detects attached 📖 Scripture cards
     function renderRichPrayerText(container, rawText) {
       const lines = rawText.split("\n");
       let textBuffer = [];
-
       function flushBuffer() {
         const joined = textBuffer.join("\n").trim();
         textBuffer = [];
@@ -2853,35 +2724,26 @@
         p.textContent = joined;
         container.appendChild(p);
       }
-
       const verseRegex = /^📖\s*“(.+)”\s*—\s*(.+?)(?:\s*\(([A-Za-z]+)\))?$/;
-
       lines.forEach((line) => {
         const m = line.trim().match(verseRegex);
         if (m) {
           flushBuffer();
           const card = document.createElement("div");
           card.className = "scripture-card";
-
           const q = document.createElement("div");
           q.className = "scripture-card-quote";
           q.textContent = `“${m[1]}”`;
-
           const foot = document.createElement("div");
           foot.className = "scripture-card-footer";
-
           const refEl = document.createElement("span");
           refEl.className = "scripture-card-ref";
           refEl.textContent = m[3] ? `${m[2]} (${m[3]})` : m[2];
-
           const readBtn = document.createElement("button");
           readBtn.type = "button";
           readBtn.className = "scripture-open-btn";
           readBtn.textContent = "Read Chapter ↗";
-          readBtn.addEventListener("click", () => {
-            openBibleDrawer({ jumpRef: m[2] });
-          });
-
+          readBtn.addEventListener("click", () => openBibleDrawer({ jumpRef: m[2] }));
           foot.append(refEl, readBtn);
           card.append(q, foot);
           container.appendChild(card);
@@ -2889,12 +2751,11 @@
           textBuffer.push(line);
         }
       });
-
       flushBuffer();
     }
 
     // =========================================================================
-    // CUSTOM VOICE MEMO PLAYER
+    // CUSTOM VOICE PLAYER & 3-MINUTE RECORDER (Private Boards Only)
     // =========================================================================
     const PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>';
     const PAUSE_SVG = '<svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.5" height="15" rx="1.5"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.5"/></svg>';
@@ -2902,7 +2763,6 @@
     function createCustomAudioPlayer(src, knownDurationSeconds = null) {
       const wrap = document.createElement("div");
       wrap.className = "voice-player";
-
       const audio = document.createElement("audio");
       audio.preload = "none";
       audio.src = src;
@@ -2915,29 +2775,21 @@
 
       const middle = document.createElement("div");
       middle.className = "vp-middle";
-
       const topRow = document.createElement("div");
       topRow.className = "vp-top-row";
-
       const label = document.createElement("span");
       label.className = "vp-label";
       label.innerHTML = '<span class="vp-bars"><i></i><i></i><i></i></span> Voice Memo';
-
       const timeEl = document.createElement("span");
       timeEl.className = "vp-time";
       timeEl.textContent = knownDurationSeconds ? `0:00 / ${formatDuration(knownDurationSeconds)}` : "0:00";
-
       topRow.append(label, timeEl);
 
       const range = document.createElement("input");
       range.type = "range";
       range.className = "vp-range";
-      range.min = "0";
-      range.max = "100";
-      range.step = "0.2";
-      range.value = "0";
+      range.min = "0"; range.max = "100"; range.step = "0.2"; range.value = "0";
       range.setAttribute("aria-label", "Seek voice memo");
-
       middle.append(topRow, range);
 
       const speeds = [1, 1.5, 2];
@@ -2952,16 +2804,13 @@
 
       function getDuration() {
         if (Number.isFinite(audio.duration) && audio.duration > 0) return audio.duration;
-        if (knownDurationSeconds && knownDurationSeconds > 0) return knownDurationSeconds;
-        return 0;
+        return knownDurationSeconds > 0 ? knownDurationSeconds : 0;
       }
-
       function updateUI() {
         const dur = getDuration();
         const cur = audio.currentTime || 0;
         if (dur > 0) {
-          const pct = Math.min(100, (cur / dur) * 100);
-          range.value = String(pct);
+          range.value = String(Math.min(100, (cur / dur) * 100));
           timeEl.textContent = `${formatDuration(cur)} / ${formatDuration(dur)}`;
         } else {
           timeEl.textContent = formatDuration(cur);
@@ -2970,44 +2819,23 @@
 
       playBtn.addEventListener("click", async () => {
         if (audio.paused) {
-          if (currentlyPlayingAudio && currentlyPlayingAudio !== audio) {
-            currentlyPlayingAudio.pause();
-          }
+          if (currentlyPlayingAudio && currentlyPlayingAudio !== audio) currentlyPlayingAudio.pause();
           currentlyPlayingAudio = audio;
           try { await audio.play(); } catch {}
         } else {
           audio.pause();
         }
       });
-
-      audio.addEventListener("play", () => {
-        wrap.classList.add("is-playing");
-        playBtn.innerHTML = PAUSE_SVG;
-        playBtn.setAttribute("aria-label", "Pause voice memo");
-      });
-
-      audio.addEventListener("pause", () => {
-        wrap.classList.remove("is-playing");
-        playBtn.innerHTML = PLAY_SVG;
-        playBtn.setAttribute("aria-label", "Play voice memo");
-      });
-
-      audio.addEventListener("ended", () => {
-        wrap.classList.remove("is-playing");
-        playBtn.innerHTML = PLAY_SVG;
-        range.value = "0";
-        updateUI();
-      });
-
+      audio.addEventListener("play", () => { wrap.classList.add("is-playing"); playBtn.innerHTML = PAUSE_SVG; });
+      audio.addEventListener("pause", () => { wrap.classList.remove("is-playing"); playBtn.innerHTML = PLAY_SVG; });
+      audio.addEventListener("ended", () => { wrap.classList.remove("is-playing"); playBtn.innerHTML = PLAY_SVG; range.value = "0"; updateUI(); });
       audio.addEventListener("loadedmetadata", updateUI);
       audio.addEventListener("durationchange", updateUI);
       audio.addEventListener("timeupdate", updateUI);
-
       range.addEventListener("input", () => {
         const dur = getDuration();
         if (dur > 0) audio.currentTime = (Number(range.value) / 100) * dur;
       });
-
       speedBtn.addEventListener("click", () => {
         speedIdx = (speedIdx + 1) % speeds.length;
         audio.playbackRate = speeds[speedIdx];
@@ -3017,48 +2845,25 @@
       return wrap;
     }
 
-    // =========================================================================
-    // REUSABLE VOICE RECORDER (10-Minute Cap + Custom Preview Player)
-    // =========================================================================
-    function createVoiceRecorder({ buttonEl, statusEl, previewSlotEl, clearEl }) {
-      let mediaRecorder = null;
-      let stream = null;
-      let chunks = [];
-      let blob = null;
-      let mimeType = "";
-      let timerId = null;
-      let elapsed = 0;
-      const MAX_SECONDS = 600; // 10 minutes
+    function createVoiceRecorder({ buttonEl, statusEl, previewSlotEl, clearEl, idleLabel = "🎙️ Record Voice Memo (max 3 min)" }) {
+      let mediaRecorder = null, stream = null, chunks = [], blob = null, mimeType = "", timerId = null, elapsed = 0;
 
       function pickMimeType() {
-        const candidates = [
-          "audio/webm;codecs=opus",
-          "audio/webm",
-          "audio/mp4",
-          "audio/ogg;codecs=opus"
-        ];
+        const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
         return candidates.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
       }
-
       function stopStream() {
-        if (stream) {
-          stream.getTracks().forEach((t) => t.stop());
-          stream = null;
-        }
+        if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
         clearInterval(timerId);
       }
-
       function reset() {
         if (mediaRecorder && mediaRecorder.state === "recording") {
           mediaRecorder.onstop = null;
           mediaRecorder.stop();
         }
         stopStream();
-        mediaRecorder = null;
-        blob = null;
-        chunks = [];
-        elapsed = 0;
-        buttonEl.textContent = "🎙️ Record Voice Memo (max 10 min)";
+        mediaRecorder = null; blob = null; chunks = []; elapsed = 0;
+        buttonEl.textContent = idleLabel;
         buttonEl.classList.remove("btn-recording");
         buttonEl.classList.add("btn-secondary");
         statusEl.textContent = "";
@@ -3067,10 +2872,7 @@
       }
 
       async function toggle() {
-        if (mediaRecorder && mediaRecorder.state === "recording") {
-          mediaRecorder.stop();
-          return;
-        }
+        if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); return; }
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           statusEl.textContent = "Voice recording requires HTTPS and a modern browser.";
           return;
@@ -3078,44 +2880,33 @@
         try {
           stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           mimeType = pickMimeType();
-          const options = mimeType ? { mimeType, audioBitsPerSecond: 32000 } : {};
-          mediaRecorder = new MediaRecorder(stream, options);
-          chunks = [];
-          elapsed = 0;
-
-          mediaRecorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) chunks.push(e.data);
-          };
-
+          mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType, audioBitsPerSecond: 32000 } : {});
+          chunks = []; elapsed = 0;
+          mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
           mediaRecorder.onstop = () => {
             stopStream();
             const finalMime = (mediaRecorder.mimeType || mimeType || "audio/webm").split(";")[0];
             blob = new Blob(chunks, { type: finalMime });
             mimeType = finalMime;
-            const url = URL.createObjectURL(blob);
             previewSlotEl.innerHTML = "";
-            previewSlotEl.appendChild(createCustomAudioPlayer(url, Math.max(1, elapsed)));
+            previewSlotEl.appendChild(createCustomAudioPlayer(URL.createObjectURL(blob), Math.max(1, elapsed)));
             clearEl.classList.remove("hidden");
             buttonEl.textContent = "🎙️ Re-record";
             buttonEl.classList.remove("btn-recording");
             buttonEl.classList.add("btn-secondary");
             statusEl.textContent = `Recorded (${formatDuration(elapsed)})`;
           };
-
           mediaRecorder.start();
-          buttonEl.textContent = "⏹ Stop Recording";
+          buttonEl.textContent = "⏹ Stop";
           buttonEl.classList.remove("btn-secondary");
           buttonEl.classList.add("btn-recording");
-          statusEl.textContent = `Recording... 0:00 / ${formatDuration(MAX_SECONDS)}`;
-
+          statusEl.textContent = `Recording... 0:00 / ${formatDuration(MAX_VOICE_SECONDS)}`;
           timerId = setInterval(() => {
             elapsed += 1;
-            statusEl.textContent = `Recording... ${formatDuration(elapsed)} / ${formatDuration(MAX_SECONDS)}`;
-            if (elapsed >= MAX_SECONDS && mediaRecorder.state === "recording") {
-              mediaRecorder.stop();
-            }
+            statusEl.textContent = `Recording... ${formatDuration(elapsed)} / ${formatDuration(MAX_VOICE_SECONDS)}`;
+            if (elapsed >= MAX_VOICE_SECONDS && mediaRecorder.state === "recording") mediaRecorder.stop();
           }, 1000);
-        } catch (err) {
+        } catch {
           stopStream();
           statusEl.textContent = "Microphone access was denied or unavailable.";
         }
@@ -3123,71 +2914,63 @@
 
       buttonEl.addEventListener("click", toggle);
       clearEl.addEventListener("click", reset);
-
-      return {
-        getBlob: () => blob,
-        getMimeType: () => mimeType,
-        reset
-      };
+      return { getBlob: () => blob, getMimeType: () => mimeType, reset };
     }
 
     async function uploadVoiceMemo(blob, mimeType) {
       if (!blob) return null;
-      if (blob.size > 15 * 1024 * 1024) {
-        throw new Error("Voice memo exceeds 15 MB limit. Try a slightly shorter recording.");
-      }
+      if (isGeneralBoard()) throw new Error("Voice memos are only available on private boards.");
+      if (blob.size > 5 * 1024 * 1024) throw new Error("Voice memo exceeds 5 MB limit.");
       const ext = mimeType.includes("mp4") ? "mp4" : mimeType.includes("ogg") ? "ogg" : "webm";
       const filePath = `${currentBoardHash}/${crypto.randomUUID()}.${ext}`;
-      const { error } = await db.storage
-        .from("voice-memos")
-        .upload(filePath, blob, { contentType: mimeType, upsert: false });
+      const { error } = await db.storage.from("voice-memos").upload(filePath, blob, { contentType: mimeType, upsert: false });
       if (error) throw new Error("Could not upload voice memo: " + error.message);
       return filePath;
     }
 
     // =========================================================================
-    // MODAL CONTROLS
+    // MODALS (Post Prayer, Join/Create Board, New Board Codes, Suggestions)
     // =========================================================================
     const postModal = document.getElementById("post-modal");
+    const boardModal = document.getElementById("board-modal");
+    const newBoardModal = document.getElementById("new-board-modal");
+    const suggestModal = document.getElementById("suggest-modal");
+
+    function syncBodyScrollLock() {
+      const anyOpen = [postModal, boardModal, newBoardModal, suggestModal, bibleBackdrop]
+        .some((el) => !el.classList.contains("hidden"));
+      document.body.style.overflow = anyOpen ? "hidden" : "";
+    }
+
     const postRecorder = createVoiceRecorder({
       buttonEl: document.getElementById("post-rec-btn"),
       statusEl: document.getElementById("post-rec-status"),
       previewSlotEl: document.getElementById("post-rec-preview-slot"),
-      clearEl: document.getElementById("post-rec-clear")
+      clearEl: document.getElementById("post-rec-clear"),
+      idleLabel: "🎙️ Record Voice Memo (max 3 min)"
     });
 
     function openPostModal() {
       document.getElementById("post-error").textContent = "";
+      const privateBoard = !isGeneralBoard();
+      document.getElementById("post-voice-wrap").classList.toggle("hidden", !privateBoard);
+      document.getElementById("post-voice-private-hint").classList.toggle("hidden", privateBoard);
       postModal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
+      syncBodyScrollLock();
       document.getElementById("post-body").focus();
     }
-
     function closePostModal() {
       postModal.classList.add("hidden");
-      if (bibleBackdrop.classList.contains("hidden")) {
-        document.body.style.overflow = "";
-      }
       postRecorder.reset();
+      syncBodyScrollLock();
     }
 
     document.getElementById("open-post-modal-btn").addEventListener("click", openPostModal);
     document.getElementById("close-post-modal-btn").addEventListener("click", closePostModal);
     document.getElementById("cancel-post-modal-btn").addEventListener("click", closePostModal);
-    postModal.addEventListener("click", (e) => {
-      if (e.target === postModal) closePostModal();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (!bibleBackdrop.classList.contains("hidden")) closeBibleDrawer();
-        else if (!postModal.classList.contains("hidden")) closePostModal();
-        else if (!themePanel.classList.contains("hidden")) themePanel.classList.add("hidden");
-      }
-    });
+    postModal.addEventListener("click", (e) => { if (e.target === postModal) closePostModal(); });
 
-    // =========================================================================
-    // GATE TABS (JOIN VS CREATE)
-    // =========================================================================
+    // Join / Create Private Board Modal
     const tabJoin = document.getElementById("tab-join");
     const tabCreate = document.getElementById("tab-create");
     const joinForm = document.getElementById("join-form");
@@ -3197,91 +2980,128 @@
     function setGateTab(mode) {
       document.getElementById("gate-error").classList.add("hidden");
       if (mode === "join") {
-        tabJoin.classList.add("active");
-        tabCreate.classList.remove("active");
-        joinForm.classList.remove("hidden");
-        createForm.classList.add("hidden");
+        tabJoin.classList.add("active"); tabCreate.classList.remove("active");
+        joinForm.classList.remove("hidden"); createForm.classList.add("hidden");
       } else {
-        tabCreate.classList.add("active");
-        tabJoin.classList.remove("active");
-        createForm.classList.remove("hidden");
-        joinForm.classList.add("hidden");
-        if (!customCodeInput.value.trim()) {
-          customCodeInput.value = generateBoardCode();
-        }
+        tabCreate.classList.add("active"); tabJoin.classList.remove("active");
+        createForm.classList.remove("hidden"); joinForm.classList.add("hidden");
+        if (!customCodeInput.value.trim()) customCodeInput.value = generateBoardCode();
       }
     }
+    function openBoardModal(tab = "join") {
+      closeMobileSidebar();
+      setGateTab(tab);
+      boardModal.classList.remove("hidden");
+      syncBodyScrollLock();
+    }
+    function closeBoardModal() {
+      boardModal.classList.add("hidden");
+      syncBodyScrollLock();
+    }
 
+    document.getElementById("open-board-modal-btn").addEventListener("click", () => openBoardModal("join"));
+    document.getElementById("close-board-modal-btn").addEventListener("click", closeBoardModal);
+    boardModal.addEventListener("click", (e) => { if (e.target === boardModal) closeBoardModal(); });
     tabJoin.addEventListener("click", () => setGateTab("join"));
     tabCreate.addEventListener("click", () => setGateTab("create"));
     document.getElementById("randomize-code-btn").addEventListener("click", () => {
       customCodeInput.value = generateBoardCode();
     });
 
-    // =========================================================================
-    // BOARD LIFECYCLE & REAL-TIME SYNC
-    // =========================================================================
-    async function enterBoard(rawCode, showNewBannerWithSteward = "") {
-      const clean = normalizeCode(rawCode);
-      if (clean.length < 6) {
-        showGateError("Board code must have at least 6 letters or numbers.");
-        return;
-      }
+    document.getElementById("dismiss-new-banner-btn").addEventListener("click", () => {
+      newBoardModal.classList.add("hidden");
+      syncBodyScrollLock();
+    });
 
-      const hash = await sha256(clean);
-      const { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
-      if (error) {
-        showGateError("Connection error. Check your Supabase setup.");
-        return;
-      }
-      if (!data || !data.exists) {
-        showGateError("No board found with that code. Check the spelling or switch to Create a Board.");
-        return;
-      }
-
-      currentBoardName = data.name || "Shared Prayer Board";
-      currentBoardCode = formatDisplayCode(rawCode);
-      currentBoardNormalized = clean;
-      currentBoardHash = hash;
-      allPosts = data.posts || [];
-      activeCategory = "All";
-
-      // Automatically save this board locally on this device
-      upsertSavedBoard(currentBoardCode, currentBoardName);
-
-      document.title = `${currentBoardName} — Prayer Board`;
-      document.getElementById("gate-view").classList.add("hidden");
-      document.getElementById("active-board-name").textContent = currentBoardName;
-      document.getElementById("active-board-code").textContent = currentBoardCode;
-      updateSaveBoardBtn();
-
-      if (showNewBannerWithSteward) {
-        document.getElementById("new-board-title-preview").textContent = currentBoardName;
-        document.getElementById("new-board-code").textContent = currentBoardCode;
-        document.getElementById("new-steward-code").textContent = showNewBannerWithSteward;
-        document.getElementById("new-board-banner").classList.remove("hidden");
-        document.getElementById("board-view").classList.add("hidden");
-      } else {
-        document.getElementById("new-board-banner").classList.add("hidden");
-        document.getElementById("board-view").classList.remove("hidden");
-      }
-
-      renderFilters();
-      renderFeed();
-      subscribeRealtime();
+    // Suggestions Modal
+    function openSuggestModal() {
+      document.getElementById("suggest-error").classList.add("hidden");
+      document.getElementById("suggest-success").classList.add("hidden");
+      suggestModal.classList.remove("hidden");
+      syncBodyScrollLock();
+      document.getElementById("suggest-message").focus();
+    }
+    function closeSuggestModal() {
+      suggestModal.classList.add("hidden");
+      syncBodyScrollLock();
     }
 
-    async function refreshBoard() {
-      if (!currentBoardHash) return;
-      const { data, error } = await db.rpc("get_board_data", { p_code_hash: currentBoardHash });
-      if (!error && data?.exists) {
-        allPosts = data.posts || [];
-        renderFeed();
+    document.getElementById("open-suggest-btn").addEventListener("click", openSuggestModal);
+    document.getElementById("close-suggest-modal-btn").addEventListener("click", closeSuggestModal);
+    document.getElementById("cancel-suggest-btn").addEventListener("click", closeSuggestModal);
+    suggestModal.addEventListener("click", (e) => { if (e.target === suggestModal) closeSuggestModal(); });
+
+    document.getElementById("suggest-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msgEl = document.getElementById("suggest-message");
+      const contactEl = document.getElementById("suggest-contact");
+      const errEl = document.getElementById("suggest-error");
+      const okEl = document.getElementById("suggest-success");
+      const btn = document.getElementById("suggest-submit-btn");
+
+      errEl.classList.add("hidden");
+      okEl.classList.add("hidden");
+
+      const message = msgEl.value.trim();
+      if (!message) {
+        errEl.textContent = "Please write a suggestion first.";
+        errEl.classList.remove("hidden");
+        return;
       }
+
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+      try {
+        const { error } = await db.rpc("submit_suggestion", {
+          p_message: message,
+          p_contact: contactEl.value.trim() || null,
+          p_board_context: isGeneralBoard() ? "General Board" : "Private Board"
+        });
+        if (error) throw error;
+        msgEl.value = "";
+        contactEl.value = "";
+        okEl.classList.remove("hidden");
+        setTimeout(() => closeSuggestModal(), 1500);
+      } catch (err) {
+        errEl.textContent = err.message || "Could not send feedback right now. Make sure you ran the V2 SQL in Supabase.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Feedback";
+      }
+    });
+
+    // Escape key closes active overlay
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!bibleBackdrop.classList.contains("hidden")) closeBibleDrawer();
+      else if (!suggestModal.classList.contains("hidden")) closeSuggestModal();
+      else if (!boardModal.classList.contains("hidden")) closeBoardModal();
+      else if (!newBoardModal.classList.contains("hidden")) { newBoardModal.classList.add("hidden"); syncBodyScrollLock(); }
+      else if (!postModal.classList.contains("hidden")) closePostModal();
+      else if (!themePanel.classList.contains("hidden")) themePanel.classList.add("hidden");
+      else if (sidebarEl.classList.contains("open")) closeMobileSidebar();
+    });
+
+    // =========================================================================
+    // BOARD LIFECYCLE, GENERAL BOARD POLLING & PRIVATE REALTIME
+    // =========================================================================
+    function stopLiveSync() {
+      if (realtimeChannel) { db.removeChannel(realtimeChannel); realtimeChannel = null; }
+      if (generalPollTimer) { clearInterval(generalPollTimer); generalPollTimer = null; }
+    }
+
+    function startGeneralPolling() {
+      stopLiveSync();
+      generalPollTimer = setInterval(() => {
+        if (document.visibilityState === "visible" && isGeneralBoard() && currentBoardHash) {
+          refreshBoard();
+        }
+      }, 60000);
     }
 
     function subscribeRealtime() {
-      if (realtimeChannel) db.removeChannel(realtimeChannel);
+      stopLiveSync();
       realtimeChannel = db
         .channel("board:" + currentBoardHash)
         .on("broadcast", { event: "refresh" }, () => refreshBoard())
@@ -3289,31 +3109,117 @@
     }
 
     function notifyBoardChanged() {
-      if (realtimeChannel) {
+      if (realtimeChannel && !isGeneralBoard()) {
         realtimeChannel.send({ type: "broadcast", event: "refresh", payload: {} });
       }
       refreshBoard();
     }
 
-    function leaveBoard() {
+    async function refreshBoard() {
+      if (!currentBoardHash) return;
+      const { data, error } = await db.rpc("get_board_data", { p_code_hash: currentBoardHash });
+      if (!error && data?.exists) {
+        allPosts = data.posts || [];
+        renderCategoryFilters();
+        renderFeed();
+      }
+    }
+
+    async function enterGeneralBoard() {
+      return enterBoard(GENERAL_BOARD_CODE);
+    }
+
+    async function enterBoard(rawCode, { showNewBannerWithSteward = "", stewardHash = "" } = {}) {
+      const clean = normalizeCode(rawCode);
+      if (clean.length < 6) {
+        showGateError("Board code must have at least 6 letters or numbers.");
+        return false;
+      }
+
       if (currentlyPlayingAudio) currentlyPlayingAudio.pause();
-      closePostModal();
-      if (realtimeChannel) db.removeChannel(realtimeChannel);
-      realtimeChannel = null;
-      currentBoardName = "Shared Prayer Board";
-      currentBoardCode = "";
-      currentBoardNormalized = "";
-      currentBoardHash = "";
-      currentStewardHash = "";
-      allPosts = [];
-      document.title = "Prayer Board";
-      document.getElementById("steward-toggle-btn").textContent = "Steward Mode";
-      document.getElementById("board-view").classList.add("hidden");
-      document.getElementById("new-board-banner").classList.add("hidden");
-      document.getElementById("gate-view").classList.remove("hidden");
-      document.getElementById("code-input").value = "";
-      renderSavedBoards();
-      setGateTab("join");
+
+      const feed = document.getElementById("posts-feed");
+      feed.innerHTML = `<p class="timestamp" style="text-align:center; padding:36px 0;">Loading prayers...</p>`;
+
+      const hash = await sha256(clean);
+      const { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
+
+      if (error) {
+        if (clean === GENERAL_BOARD_CODE) {
+          feed.innerHTML = `<div class="empty-state"><h3>Connection Issue</h3><p>Could not connect to Supabase right now. Try refreshing in a moment.</p></div>`;
+        } else {
+          showGateError("Connection error. Check your Supabase setup.");
+        }
+        return false;
+      }
+
+      if (!data || !data.exists) {
+        if (clean === GENERAL_BOARD_CODE) {
+          currentBoardName = "General Board";
+          currentBoardCode = GENERAL_BOARD_CODE;
+          currentBoardNormalized = GENERAL_BOARD_CODE;
+          currentBoardHash = "";
+          allPosts = [];
+          updateBoardHudUI();
+          renderSidebarBoards();
+          renderCategoryFilters();
+          feed.innerHTML = `
+            <div class="empty-state">
+              <h3>General Board Setup Needed</h3>
+              <p>Run the V2 SQL snippet in your Supabase SQL Editor to activate the public General Board, then refresh this page.</p>
+            </div>`;
+          return false;
+        }
+        showGateError("No private board found with that code. Check the spelling or switch to Create a Board.");
+        return false;
+      }
+
+      currentBoardName = clean === GENERAL_BOARD_CODE ? "General Board" : (data.name || "Private Prayer Board");
+      currentBoardCode = formatDisplayCode(rawCode);
+      currentBoardNormalized = clean;
+      currentBoardHash = hash;
+      currentStewardHash = stewardHash || "";
+      allPosts = data.posts || [];
+      activeCategory = "All";
+
+      document.getElementById("steward-toggle-btn").textContent = currentStewardHash ? "Steward Mode (On)" : "Steward Mode";
+
+      if (!isGeneralBoard()) {
+        upsertSavedBoard(currentBoardCode, currentBoardName);
+        subscribeRealtime();
+      } else {
+        startGeneralPolling();
+      }
+
+      closeBoardModal();
+      updateBoardHudUI();
+      renderSidebarBoards();
+      renderCategoryFilters();
+      renderFeed();
+
+      if (showNewBannerWithSteward) {
+        document.getElementById("new-board-title-preview").textContent = currentBoardName;
+        document.getElementById("new-board-code").textContent = currentBoardCode;
+        document.getElementById("new-steward-code").textContent = showNewBannerWithSteward;
+        newBoardModal.classList.remove("hidden");
+        syncBodyScrollLock();
+      }
+      return true;
+    }
+
+    function updateBoardHudUI() {
+      const pub = isGeneralBoard();
+      document.title = pub ? "Prayer Board" : `${currentBoardName} — Prayer Board`;
+      document.getElementById("active-board-name").textContent = currentBoardName;
+      document.getElementById("active-board-code").textContent = currentBoardCode;
+
+      document.getElementById("public-board-badge").classList.toggle("hidden", !pub);
+      document.getElementById("private-live-badge").classList.toggle("hidden", pub);
+      document.getElementById("copy-active-code-btn").classList.toggle("hidden", pub);
+      document.getElementById("save-board-toggle-btn").classList.toggle("hidden", pub);
+      document.getElementById("refresh-board-btn").classList.toggle("hidden", !pub);
+
+      if (!pub) updateSaveBoardBtn();
     }
 
     function showGateError(msg) {
@@ -3323,22 +3229,48 @@
     }
 
     // =========================================================================
-    // RENDERING (Uses textContent everywhere for user data)
+    // CATEGORIES & FEED RENDERING
     // =========================================================================
-    function renderFilters() {
-      const container = document.getElementById("category-filters");
-      container.innerHTML = "";
+    function renderCategoryFilters() {
+      const sideContainer = document.getElementById("sidebar-categories");
+      const mobileContainer = document.getElementById("mobile-category-filters");
+      sideContainer.innerHTML = "";
+      mobileContainer.innerHTML = "";
+
       CATEGORIES.forEach((cat) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pill" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.addEventListener("click", () => {
+        const count = cat === "All"
+          ? allPosts.length
+          : allPosts.filter((p) => p.category === cat).length;
+
+        // Desktop sidebar vertical button
+        const sideBtn = document.createElement("button");
+        sideBtn.type = "button";
+        sideBtn.className = "nav-item" + (cat === activeCategory ? " active" : "");
+        const lbl = document.createElement("span");
+        lbl.className = "nav-item-label";
+        lbl.textContent = cat;
+        const cnt = document.createElement("span");
+        cnt.className = "nav-count";
+        cnt.textContent = String(count);
+        sideBtn.append(lbl, cnt);
+        sideBtn.addEventListener("click", () => {
           activeCategory = cat;
-          renderFilters();
+          renderCategoryFilters();
           renderFeed();
         });
-        container.appendChild(btn);
+        sideContainer.appendChild(sideBtn);
+
+        // Mobile horizontal pill
+        const mobBtn = document.createElement("button");
+        mobBtn.type = "button";
+        mobBtn.className = "pill" + (cat === activeCategory ? " active" : "");
+        mobBtn.textContent = count > 0 && cat !== "All" ? `${cat} (${count})` : cat;
+        mobBtn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategoryFilters();
+          renderFeed();
+        });
+        mobileContainer.appendChild(mobBtn);
       });
     }
 
@@ -3364,7 +3296,7 @@
         const h3 = document.createElement("h3");
         h3.textContent = activeCategory === "All" ? "This board is quiet right now" : `No ${activeCategory} posts yet`;
         const p = document.createElement("p");
-        p.textContent = "Be the first to share a prayer request or praise with the group.";
+        p.textContent = "Be the first to share a prayer request or praise with the community.";
         const cta = document.createElement("button");
         cta.type = "button";
         cta.className = "btn-primary post-cta-btn";
@@ -3377,6 +3309,7 @@
 
       const prayedSet = getLocalSet("prayed_posts");
       const flaggedSet = getLocalSet("flagged_items");
+      const allowVoice = !isGeneralBoard();
 
       filtered.forEach((post) => {
         const card = document.createElement("article");
@@ -3416,9 +3349,7 @@
         }
 
         const audioUrl = getAudioUrl(post.audio_path);
-        if (audioUrl) {
-          card.appendChild(createCustomAudioPlayer(audioUrl));
-        }
+        if (audioUrl) card.appendChild(createCustomAudioPlayer(audioUrl));
 
         const actions = document.createElement("div");
         actions.className = "post-actions";
@@ -3558,13 +3489,11 @@
           }
 
           const cAudioUrl = getAudioUrl(c.audio_path);
-          if (cAudioUrl) {
-            cDiv.appendChild(createCustomAudioPlayer(cAudioUrl));
-          }
+          if (cAudioUrl) cDiv.appendChild(createCustomAudioPlayer(cAudioUrl));
           commentsWrap.appendChild(cDiv);
         });
 
-        // Collapsible reply composer (optional name + text + verse + voice memo)
+        // Reply composer (Voice button included on private boards only)
         const replyForm = document.createElement("form");
         replyForm.className = "comment-form hidden";
 
@@ -3580,7 +3509,9 @@
         replyInput.rows = 2;
         replyInput.maxLength = 1000;
         replyInput.style.minHeight = "68px";
-        replyInput.placeholder = "Write a supportive prayer, add a Bible verse, or record a voice note...";
+        replyInput.placeholder = allowVoice
+          ? "Write a supportive prayer, add a Bible verse, or record a voice note..."
+          : "Write a supportive prayer or add a Bible verse...";
 
         const recRow = document.createElement("div");
         recRow.className = "row";
@@ -3590,34 +3521,37 @@
         replyVerseBtn.type = "button";
         replyVerseBtn.className = "btn-outline";
         replyVerseBtn.style.fontSize = "0.82rem";
-        replyVerseBtn.style.padding = "8px 12px";
+        replyVerseBtn.style.padding = "7px 12px";
         replyVerseBtn.textContent = "📖 Add Verse";
-        replyVerseBtn.addEventListener("click", () => {
-          openBibleDrawer({ targetInput: replyInput });
-        });
+        replyVerseBtn.addEventListener("click", () => openBibleDrawer({ targetInput: replyInput }));
+        recRow.appendChild(replyVerseBtn);
 
-        const recBtn = document.createElement("button");
-        recBtn.type = "button";
-        recBtn.className = "btn-secondary";
-        recBtn.style.fontSize = "0.82rem";
-        recBtn.style.padding = "8px 12px";
-        recBtn.textContent = "🎙️ Record Voice Memo (max 10 min)";
-        const recStatus = document.createElement("span");
-        recStatus.className = "timestamp";
-        const recClear = document.createElement("button");
-        recClear.type = "button";
-        recClear.className = "btn-ghost hidden";
-        recClear.textContent = "Remove";
-        recRow.append(replyVerseBtn, recBtn, recStatus, recClear);
-
+        let replyRecorder = null;
         const recPreviewSlot = document.createElement("div");
 
-        const replyRecorder = createVoiceRecorder({
-          buttonEl: recBtn,
-          statusEl: recStatus,
-          previewSlotEl: recPreviewSlot,
-          clearEl: recClear
-        });
+        if (allowVoice) {
+          const recBtn = document.createElement("button");
+          recBtn.type = "button";
+          recBtn.className = "btn-secondary";
+          recBtn.style.fontSize = "0.82rem";
+          recBtn.style.padding = "7px 12px";
+          recBtn.textContent = "🎙️ Voice (max 3 min)";
+          const recStatus = document.createElement("span");
+          recStatus.className = "timestamp";
+          const recClear = document.createElement("button");
+          recClear.type = "button";
+          recClear.className = "btn-ghost hidden";
+          recClear.textContent = "Remove";
+          recRow.append(recBtn, recStatus, recClear);
+
+          replyRecorder = createVoiceRecorder({
+            buttonEl: recBtn,
+            statusEl: recStatus,
+            previewSlotEl: recPreviewSlot,
+            clearEl: recClear,
+            idleLabel: "🎙️ Voice (max 3 min)"
+          });
+        }
 
         const submitRow = document.createElement("div");
         submitRow.className = "space-between";
@@ -3636,11 +3570,8 @@
           commentsWrap.classList.remove("hidden");
           const opening = replyForm.classList.contains("hidden");
           replyForm.classList.toggle("hidden");
-          if (!opening && commentCount === 0) {
-            commentsWrap.classList.add("hidden");
-          } else if (opening) {
-            replyInput.focus();
-          }
+          if (!opening && commentCount === 0) commentsWrap.classList.add("hidden");
+          else if (opening) replyInput.focus();
         });
 
         replyForm.addEventListener("submit", async (e) => {
@@ -3648,15 +3579,17 @@
           replyErr.textContent = "";
           const text = replyInput.value.trim();
           const authorName = replyAuthor.value.trim();
-          const audioBlob = replyRecorder.getBlob();
+          const audioBlob = replyRecorder ? replyRecorder.getBlob() : null;
           if (!text && !audioBlob) {
-            replyErr.textContent = "Add a message or record a voice memo first.";
+            replyErr.textContent = allowVoice
+              ? "Add a message or record a voice memo first."
+              : "Please write a supportive prayer first.";
             return;
           }
           sendBtn.disabled = true;
           sendBtn.textContent = "Sending...";
           try {
-            const audioPath = await uploadVoiceMemo(audioBlob, replyRecorder.getMimeType());
+            const audioPath = audioBlob ? await uploadVoiceMemo(audioBlob, replyRecorder.getMimeType()) : null;
             const { error } = await db.rpc("create_comment", {
               p_code_hash: currentBoardHash,
               p_post_id: post.id,
@@ -3667,7 +3600,7 @@
             if (error) throw error;
             replyAuthor.value = "";
             replyInput.value = "";
-            replyRecorder.reset();
+            if (replyRecorder) replyRecorder.reset();
             notifyBoardChanged();
           } catch (err) {
             replyErr.textContent = err.message || "Could not send reply.";
@@ -3684,26 +3617,30 @@
     }
 
     // =========================================================================
-    // EVENT LISTENERS
+    // FORM & HUD EVENT LISTENERS
     // =========================================================================
     document.getElementById("post-body").addEventListener("input", (e) => {
-      const showCrisis = CRISIS_REGEX.test(e.target.value);
-      document.getElementById("crisis-alert").classList.toggle("hidden", !showCrisis);
+      document.getElementById("crisis-alert").classList.toggle("hidden", !CRISIS_REGEX.test(e.target.value));
     });
 
     document.getElementById("save-board-toggle-btn").addEventListener("click", () => {
-      if (!currentBoardNormalized) return;
-      if (isBoardSaved(currentBoardNormalized)) {
-        removeSavedBoard(currentBoardNormalized);
-      } else {
-        upsertSavedBoard(currentBoardCode, currentBoardName);
-      }
+      if (isGeneralBoard() || !currentBoardNormalized) return;
+      if (isBoardSaved(currentBoardNormalized)) removeSavedBoard(currentBoardNormalized);
+      else upsertSavedBoard(currentBoardCode, currentBoardName);
+    });
+
+    document.getElementById("refresh-board-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("refresh-board-btn");
+      btn.textContent = "↻ Refreshing...";
+      await refreshBoard();
+      btn.textContent = "↻ Refresh";
     });
 
     joinForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       document.getElementById("gate-error").classList.add("hidden");
-      await enterBoard(document.getElementById("code-input").value);
+      const ok = await enterBoard(document.getElementById("code-input").value);
+      if (ok) document.getElementById("code-input").value = "";
     });
 
     createForm.addEventListener("submit", async (e) => {
@@ -3714,14 +3651,9 @@
       const rawCode = customCodeInput.value.trim();
       const normalized = normalizeCode(rawCode);
 
-      if (!boardName) {
-        showGateError("Please enter a name for your prayer board.");
-        return;
-      }
-      if (normalized.length < 6) {
-        showGateError("Please use at least 6 letters or numbers for your board code.");
-        return;
-      }
+      if (!boardName) { showGateError("Please enter a name for your prayer board."); return; }
+      if (normalized.length < 6) { showGateError("Please use at least 6 letters or numbers for your board code."); return; }
+      if (normalized === GENERAL_BOARD_CODE) { showGateError("That code is reserved for the General Board. Please pick another code."); return; }
 
       const btn = document.getElementById("create-board-btn");
       btn.disabled = true;
@@ -3739,9 +3671,9 @@
         });
         if (error) throw error;
 
-        currentStewardHash = stewardHash;
-        document.getElementById("steward-toggle-btn").textContent = "Steward Mode (On)";
-        await enterBoard(displayCode, stewardCode);
+        document.getElementById("new-board-name-input").value = "";
+        customCodeInput.value = "";
+        await enterBoard(displayCode, { showNewBannerWithSteward: stewardCode, stewardHash });
       } catch (err) {
         showGateError(err.message || "Could not create board. Check your Supabase setup.");
       } finally {
@@ -3756,20 +3688,27 @@
       const submitBtn = document.getElementById("post-submit-btn");
       errEl.textContent = "";
 
+      if (!currentBoardHash) {
+        errEl.textContent = "Board is not ready yet. Run the V2 SQL in Supabase first.";
+        return;
+      }
+
       const body = document.getElementById("post-body").value.trim();
       const authorName = document.getElementById("post-author").value.trim();
       const category = document.getElementById("post-category").value;
-      const audioBlob = postRecorder.getBlob();
+      const audioBlob = !isGeneralBoard() ? postRecorder.getBlob() : null;
 
       if (!body && !audioBlob) {
-        errEl.textContent = "Please write a prayer request or record a voice memo.";
+        errEl.textContent = isGeneralBoard()
+          ? "Please write a prayer request or add a Bible verse."
+          : "Please write a prayer request or record a voice memo.";
         return;
       }
 
       submitBtn.disabled = true;
       submitBtn.textContent = "Posting...";
       try {
-        const audioPath = await uploadVoiceMemo(audioBlob, postRecorder.getMimeType());
+        const audioPath = audioBlob ? await uploadVoiceMemo(audioBlob, postRecorder.getMimeType()) : null;
         const { error } = await db.rpc("create_post", {
           p_code_hash: currentBoardHash,
           p_category: category,
@@ -3806,12 +3745,6 @@
       renderFeed();
     });
 
-    document.getElementById("leave-board-btn").addEventListener("click", leaveBoard);
-    document.getElementById("dismiss-new-banner-btn").addEventListener("click", () => {
-      document.getElementById("new-board-banner").classList.add("hidden");
-      document.getElementById("board-view").classList.remove("hidden");
-    });
-
     function wireCopy(btnId, sourceId, labelId = null) {
       document.getElementById(btnId).addEventListener("click", async () => {
         const text = document.getElementById(sourceId).textContent;
@@ -3826,8 +3759,11 @@
     wireCopy("copy-steward-code-btn", "new-steward-code");
     wireCopy("copy-active-code-btn", "active-board-code", "copy-active-label");
 
-    // Initialize saved boards list on landing page
-    renderSavedBoards();
+    // =========================================================================
+    // BOOT STRAIGHT INTO GENERAL BOARD
+    // =========================================================================
+    renderSidebarBoards();
+    enterGeneralBoard();
   </script>
 </body>
 </html>
