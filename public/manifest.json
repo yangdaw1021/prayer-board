@@ -1,0 +1,19 @@
+{
+  "name": "Allelon",
+  "short_name": "Allelon",
+  "description": "A quiet place to share prayers, Scripture, and lift one another up.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#e7ece7",
+  "theme_color": "#e7ece7",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
