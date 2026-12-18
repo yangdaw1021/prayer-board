@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Prayer Board</title>
+  <title>Allelon</title>
 
-  <!-- Apple iOS Home Screen Web App (PWA) Tags -->
+  <!-- Apple iOS & Android Home Screen Web App (PWA) Tags -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Prayer Board" />
+  <meta name="apple-mobile-web-app-title" content="Allelon" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#e7ece7" id="meta-theme-color" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f5d50'/%3E%3Cstop offset='100%25' stop-color='%23b88b4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-size='86' fill='%23ffffff' font-family='Georgia,serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232f5d50'/%3E%3Cstop offset='100%25' stop-color='%23b88b4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-size='86' fill='%23ffffff' font-family='Georgia,serif'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +31,7 @@
       --orb-3: rgba(94, 154, 168, 0.28);
 
       --glass-bg: rgba(255, 255, 255, 0.58);
-      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.90);
       --glass-soft: rgba(255, 255, 255, 0.38);
       --glass-border: rgba(255, 255, 255, 0.72);
       --glass-border-subtle: rgba(31, 40, 35, 0.09);
@@ -201,7 +202,7 @@
       --accent-glow: rgba(235, 162, 92, 0.32);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -343,28 +344,25 @@
     .brand-btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       background: transparent;
       color: var(--text);
-      padding: 4px 6px 4px 2px;
+      padding: 3px 6px 3px 2px;
       border-radius: 999px;
     }
-    .brand-btn:hover { background: transparent; opacity: 0.85; }
-    .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.96rem;
+    .brand-btn:hover { background: transparent; opacity: 0.88; }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      object-fit: cover;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(18, 28, 24, 0.16);
+      background: linear-gradient(135deg, #2d6253, #b88b4a);
     }
     .brand-title {
       font-family: "Fraunces", Georgia, serif;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -496,6 +494,12 @@
       border-radius: 12px;
     }
 
+    .sidebar-divider {
+      height: 1px;
+      background: var(--glass-border-subtle);
+      margin: 12px 2px 8px;
+    }
+
     .sidebar-help-note {
       font-size: 0.77rem;
       color: var(--muted);
@@ -617,7 +621,7 @@
     .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .space-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
-    /* FLOATING FEEDBACK CORNER BUTTON */
+    /* FLOATING FEEDBACK CORNER BUTTON (Desktop) */
     .suggest-fab {
       position: fixed;
       right: 20px;
@@ -641,13 +645,20 @@
     }
 
     /* =====================================================================
+       MOBILE / PWA BOTTOM NAVIGATION DOCK (Hidden on Desktop)
+       ===================================================================== */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* =====================================================================
        SIMPLIFIED THEME STUDIO POPOVER
        ===================================================================== */
     .theme-panel {
       position: fixed;
-      top: 74px;
+      top: calc(74px + env(safe-area-inset-top));
       right: 20px;
-      width: min(296px, calc(100vw - 36px));
+      width: min(296px, calc(100vw - 32px));
       background: var(--glass-strong);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
@@ -762,7 +773,7 @@
     }
     .hud-board-name {
       margin: 0;
-      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.025em;
@@ -809,13 +820,13 @@
       color: var(--gold);
     }
     .refresh-icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       padding: 0;
       border-radius: 999px;
       background: transparent;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
     }
     .refresh-icon-btn:hover { background: var(--glass-soft); color: var(--text); }
     .refresh-icon-btn.spinning { animation: spinOnce 0.7s linear infinite; }
@@ -834,14 +845,14 @@
       gap: 8px;
       flex-wrap: nowrap;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 14px;
+      padding: 2px 2px 8px;
+      margin-bottom: 12px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
     .mobile-filters::-webkit-scrollbar { display: none; }
     .pill {
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 999px;
       background: var(--glass-bg);
       backdrop-filter: blur(12px);
@@ -858,6 +869,145 @@
       color: #fff;
       border-color: transparent;
       box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    /* =====================================================================
+       ABOUT / MISSION PAGE VIEW
+       ===================================================================== */
+    .mission-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .mission-hero {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .mission-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .mission-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      object-fit: cover;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #2d6253, #b88b4a);
+    }
+    .mission-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .mission-hero h1 {
+      margin: 2px 0 0;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.12;
+    }
+    .mission-lead {
+      font-size: 1.02rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin: 0 0 12px;
+    }
+    .mission-sublead {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0;
+    }
+    .mission-section-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mission-section-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+    .mission-section-card > p {
+      margin: 0 0 16px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .pillar-item {
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .pillar-icon {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .pillar-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+    }
+    .pillar-item p {
+      margin: 0;
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .mission-verses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .mission-verse-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mission-verse-theme {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .mission-verse-text {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text);
+      margin: 4px 0 0;
+    }
+    .mission-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     /* =====================================================================
@@ -974,7 +1124,7 @@
       letter-spacing: 0.02em;
     }
     .scripture-open-btn {
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 0.76rem;
       border-radius: 999px;
       background: var(--glass-bg);
@@ -1190,7 +1340,11 @@
       from { transform: translateX(36px); opacity: 0.7; }
       to { transform: translateX(0); opacity: 1; }
     }
-    .bible-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--glass-border-subtle); flex-shrink: 0; }
+    .bible-header {
+      padding: calc(18px + env(safe-area-inset-top)) 20px 14px;
+      border-bottom: 1px solid var(--glass-border-subtle);
+      flex-shrink: 0;
+    }
     .bible-controls-grid { display: grid; grid-template-columns: 1.25fr 0.7fr 1.05fr; gap: 8px; margin-top: 12px; }
     .bible-controls-grid select { padding: 9px 10px; font-size: 0.85rem; }
     .bible-jump-row { display: flex; gap: 8px; margin-top: 8px; }
@@ -1235,7 +1389,7 @@
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.12); flex-shrink: 0;
     }
     .hl-dots { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .hl-dot { width: 26px; height: 26px; border-radius: 999px; padding: 0; border: 2px solid var(--glass-border); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
+    .hl-dot { width: 28px; height: 28px; border-radius: 999px; padding: 0; border: 2px solid var(--glass-border); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
     .hl-dot:hover { transform: scale(1.14); }
     .highlight-list-card { background: var(--glass-soft); border: 1px solid var(--glass-border-subtle); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; border-left: 4px solid var(--accent); }
     .highlight-list-card.hl-gold { border-left-color: #eab308; }
@@ -1247,6 +1401,7 @@
     /* MISC FEEDBACK / ALERTS */
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes sheetUp { from { opacity: 0; transform: translateY(42px); } to { opacity: 1; transform: translateY(0); } }
 
     .pray-sparkle {
       position: fixed; pointer-events: none; z-index: 220; font-size: 1.15rem;
@@ -1258,7 +1413,7 @@
     }
 
     .crisis-box {
-      background: rgba(255, 240, 206, 0.9);
+      background: rgba(255, 240, 206, 0.92);
       border: 1px solid #e0b868;
       border-radius: 14px;
       padding: 13px 15px;
@@ -1282,7 +1437,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 48px 24px;
+      padding: 44px 22px;
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -1294,16 +1449,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 1.1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
       margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
     }
-    .empty-state h3 { margin: 0 0 6px; font-size: 1.28rem; }
-    .empty-state p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .empty-state-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .empty-state h3 { margin: 0 0 6px; font-size: 1.25rem; }
+    .empty-state p { margin: 0; color: var(--muted); font-size: 0.92rem; }
 
     .error-msg { color: var(--danger); font-size: 0.87rem; margin-top: 8px; }
     .success-msg {
@@ -1318,20 +1477,42 @@
     }
 
     /* =====================================================================
-       RESPONSIVE BREAKPOINT (Mobile / Tablet collapses sidebar to drawer)
+       MOBILE & STANDALONE WEB APP UI (<= 920px)
+       Desktop (> 920px) keeps the exact 2-column side-by-side layout.
        ===================================================================== */
     @media (max-width: 920px) {
       .mobile-only { display: inline-flex; }
+      .desktop-only { display: none !important; }
       .workspace-grid { grid-template-columns: 1fr; gap: 0; }
       .mobile-filters { display: flex; }
 
+      .app-shell {
+        padding: 0 14px calc(104px + env(safe-area-inset-bottom));
+      }
+
+      /* Sleek edge-to-edge sticky app header on mobile */
+      .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 70;
+        margin: 0 -14px 14px;
+        padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+        border-radius: 0 0 20px 20px;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        background: var(--glass-strong);
+        box-shadow: 0 4px 18px rgba(14, 22, 18, 0.08);
+      }
+
+      /* Mobile slide-over Boards drawer */
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
-        width: min(300px, 86vw);
-        padding: calc(16px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+        width: min(308px, 86vw);
+        padding: calc(18px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
         background: var(--glass-strong);
         backdrop-filter: blur(28px);
         -webkit-backdrop-filter: blur(28px);
@@ -1353,16 +1534,114 @@
         padding: 4px 2px;
       }
       .desktop-categories-card { display: none; }
+
+      /* Tighter mobile HUD so posts appear immediately */
+      .board-hud {
+        border-radius: 20px;
+        padding: 16px 16px 15px;
+        margin-bottom: 12px;
+      }
+      .hud-top-meta { margin-bottom: 6px; }
+      .hud-board-name { font-size: 1.55rem; }
+      .hud-subtitle { font-size: 0.85rem; margin-top: 4px; }
+      .hud-desktop-cta { display: none; }
+
+      /* Comfortable card spacing & tap targets on phones */
+      .post-card {
+        border-radius: 20px;
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .post-card:hover { transform: none; }
+      .post-body { font-size: 0.98rem; margin: 4px 0 12px; }
+      .post-actions { gap: 8px; padding-top: 10px; }
+      .post-actions button { min-height: 38px; padding: 7px 12px; font-size: 0.84rem; }
+
+      /* Mission page stacks cleanly on mobile */
+      .mission-hero { border-radius: 20px; padding: 20px 18px; }
+      .mission-section-card { border-radius: 20px; padding: 18px 16px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .mission-verses-grid { grid-template-columns: 1fr; }
+
+      /* Hide corner Suggest FAB on mobile (lives cleanly in bottom bar) */
+      .suggest-fab { display: none; }
+
+      /* Native-style mobile bottom dock */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 85;
+        background: var(--glass-strong);
+        backdrop-filter: blur(26px);
+        -webkit-backdrop-filter: blur(26px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 6px 6px;
+        box-shadow: var(--shadow-lg);
+      }
+      .mob-nav-btn {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 4px;
+        min-height: 48px;
+        border-radius: 16px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.67rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .mob-nav-btn .mob-nav-ico {
+        font-size: 1.15rem;
+        line-height: 1.1;
+      }
+      .mob-nav-btn.active {
+        color: var(--accent);
+        background: var(--accent-soft);
+      }
+      .mob-nav-btn.mob-pray-cta {
+        background: var(--accent);
+        color: #fff;
+        border-radius: 18px;
+        box-shadow: 0 6px 16px var(--accent-glow);
+      }
+      .mob-nav-btn.mob-pray-cta .mob-nav-ico {
+        font-size: 1.25rem;
+      }
+
+      /* Prevent iOS Safari auto-zoom on input focus */
+      input[type="text"], input[type="search"], textarea, select {
+        font-size: 16px;
+      }
+
+      /* Bottom-sheet modal presentation on mobile */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-dialog {
+        max-width: 100%;
+        max-height: 88vh;
+        border-radius: 26px 26px 0 0;
+        border-bottom: none;
+        padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+        animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .modal-header h2 { font-size: 1.28rem; }
+
+      /* Subtle floating verses on small screens */
+      .verse-float { max-width: 190px; font-size: 0.82rem; opacity: 0.7; }
     }
 
-    @media (max-width: 560px) {
-      .app-shell { padding: 14px 14px 92px; }
-      .top-bar { margin-bottom: 16px; padding: 7px 8px 7px 10px; }
-      .brand-title { font-size: 0.98rem; }
-      .board-hud, .post-card, .modal-dialog { padding: 18px; }
-      .hud-title-row { align-items: stretch; }
-      .post-cta-btn { width: 100%; }
-      .suggest-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 9px 14px; }
+    @media (display-mode: standalone) and (max-width: 920px) {
+      .top-bar {
+        padding-top: calc(12px + env(safe-area-inset-top));
+      }
     }
   </style>
 </head>
@@ -1413,28 +1692,27 @@
     <!-- UNIFIED TOP BAR -->
     <header class="top-bar">
       <div class="top-bar-left">
-        <button type="button" id="mobile-menu-btn" class="nav-pill-btn mobile-only" aria-label="Open Boards Menu">☰ Boards</button>
         <button type="button" id="brand-home-btn" class="brand-btn" title="Go to General Board">
-          <span class="brand-mark" aria-hidden="true">✦</span>
-          <span class="brand-title">Prayer Board</span>
+          <img src="/icon.png" alt="Allelon" class="brand-icon" />
+          <span class="brand-title">Allelon</span>
         </button>
       </div>
       <div class="top-bar-right">
-        <button type="button" id="open-bible-btn" class="nav-pill-btn bible-pill">📖 Bible</button>
+        <button type="button" id="open-bible-btn" class="nav-pill-btn bible-pill desktop-only">📖 Bible</button>
         <button type="button" id="quick-mode-btn" class="nav-icon-btn" title="Switch Light / Dark mode" aria-label="Switch Light or Dark mode">🌙</button>
         <button type="button" id="open-theme-btn" class="nav-icon-btn" title="Theme Studio" aria-label="Open Theme Studio">🎨</button>
       </div>
     </header>
 
-    <!-- 2-COLUMN SIDE-BY-SIDE WORKSPACE (Sticky Sidebar + Main Feed) -->
+    <!-- 2-COLUMN SIDE-BY-SIDE WORKSPACE (Sticky Sidebar + Main Feed / Mission) -->
     <div class="workspace-grid">
       <!-- LEFT SIDEBAR -->
       <aside id="sidebar" class="sidebar" aria-label="Boards and Filters">
         <div class="sidebar-card">
           <div class="sidebar-drawer-header">
             <div class="row" style="gap:9px;">
-              <span class="brand-mark" aria-hidden="true">✦</span>
-              <span class="brand-title">Boards</span>
+              <img src="/icon.png" alt="Allelon" class="brand-icon" />
+              <span class="brand-title">Allelon</span>
             </div>
             <button type="button" id="close-sidebar-btn" class="close-btn" aria-label="Close Menu">✕</button>
           </div>
@@ -1453,9 +1731,14 @@
           <button type="button" id="open-board-modal-btn" class="btn-outline sidebar-join-btn">
             + Join / Create Private Board
           </button>
+
+          <div class="sidebar-divider"></div>
+          <button type="button" id="nav-mission-btn" class="nav-item">
+            <span class="nav-item-label">🕊️ About &amp; Mission</span>
+          </button>
         </div>
 
-        <div class="sidebar-card desktop-categories-card">
+        <div id="desktop-categories-card" class="sidebar-card desktop-categories-card">
           <div class="side-section-label">Categories</div>
           <div id="sidebar-categories"></div>
         </div>
@@ -1466,46 +1749,190 @@
         </div>
       </aside>
 
-      <!-- MAIN FEED COLUMN -->
+      <!-- MAIN COLUMN -->
       <main class="main-column">
-        <section class="board-hud">
-          <div class="hud-top-meta">
-            <div class="hud-meta-left">
-              <span id="public-board-badge" class="status-chip">🌐 Public Board</span>
-              <span id="private-live-badge" class="status-chip hidden">🔒 Private • Live</span>
+        <!-- PRAYER BOARD VIEW -->
+        <div id="board-view">
+          <section class="board-hud">
+            <div class="hud-top-meta">
+              <div class="hud-meta-left">
+                <span id="public-board-badge" class="status-chip">🌐 Public Board</span>
+                <span id="private-live-badge" class="status-chip hidden">🔒 Private • Live</span>
 
-              <button type="button" id="copy-active-code-btn" class="code-chip hidden" title="Copy private board code">
-                <span id="active-board-code"></span>
-                <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.78;">Copy</span>
+                <button type="button" id="copy-active-code-btn" class="code-chip hidden" title="Copy private board code">
+                  <span id="active-board-code"></span>
+                  <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.78;">Copy</span>
+                </button>
+                <button type="button" id="save-board-toggle-btn" class="btn-ghost save-chip hidden" title="Save or remove board on this device">★ Saved</button>
+              </div>
+
+              <button type="button" id="refresh-board-btn" class="refresh-icon-btn" title="Check for new prayers" aria-label="Refresh prayers">↻</button>
+            </div>
+
+            <div class="hud-title-row">
+              <div style="flex:1; min-width:210px;">
+                <h1 id="active-board-name" class="hud-board-name">General Board</h1>
+                <p id="active-board-subtitle" class="hud-subtitle">A quiet place to share prayers and lift one another up.</p>
+              </div>
+
+              <button type="button" id="open-post-modal-btn" class="btn-primary post-cta-btn hud-desktop-cta">
+                + Post Prayer
               </button>
-              <button type="button" id="save-board-toggle-btn" class="btn-ghost save-chip hidden" title="Save or remove board on this device">★ Saved</button>
             </div>
+          </section>
 
-            <button type="button" id="refresh-board-btn" class="refresh-icon-btn" title="Check for new prayers" aria-label="Refresh prayers">↻</button>
-          </div>
+          <!-- Mobile Horizontal Category Filter Bar -->
+          <nav id="mobile-category-filters" class="mobile-filters" aria-label="Filter by category"></nav>
 
-          <div class="hud-title-row">
-            <div style="flex:1; min-width:210px;">
-              <h1 id="active-board-name" class="hud-board-name">General Board</h1>
-              <p id="active-board-subtitle" class="hud-subtitle">A quiet place to share prayers and lift one another up.</p>
+          <!-- Prayer Feed -->
+          <div id="posts-feed"></div>
+        </div>
+
+        <!-- ABOUT / MISSION PAGE VIEW -->
+        <article id="mission-view" class="mission-view hidden" aria-label="About and Mission">
+          <section class="mission-hero">
+            <div class="mission-hero-top">
+              <img src="/icon.png" alt="Allelon emblem" class="mission-logo" />
+              <div>
+                <div class="mission-eyebrow">About &amp; Mission</div>
+                <h1>Allelon — “One Another”</h1>
+              </div>
             </div>
+            <p class="mission-lead">
+              <strong>Allelon</strong> (Greek: <em>allēlōn</em>) means <em>“one another.”</em> Across the New Testament, it is the word used whenever Scripture calls people to pray for one another, carry each other’s burdens, encourage one another, and walk together in grace.
+            </p>
+            <p class="mission-sublead">
+              Our mission is simple: offer a calm, distraction-free sanctuary where anyone can share what is on their heart—anonymously or by name—and where churches, small groups, and families can gather privately to lift each other up in real time.
+            </p>
+            <div class="mission-cta-bar">
+              <button type="button" id="mission-back-btn" class="btn-primary">← Return to Prayers</button>
+              <button type="button" id="mission-create-board-btn" class="btn-secondary">+ Create a Private Board</button>
+            </div>
+          </section>
 
-            <button type="button" id="open-post-modal-btn" class="btn-primary post-cta-btn">
-              + Post Prayer
-            </button>
-          </div>
-        </section>
+          <section class="mission-section-card">
+            <h2>Why Community Matters</h2>
+            <p>Prayer was never meant to be carried in isolation. Allelon is designed around three simple commitments:</p>
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">🤝</span>
+                <h3>Shared Burdens</h3>
+                <p>No feeds fighting for clicks or clout—just honest requests, quiet gratitude, and people pausing to pray for each other.</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">🔒</span>
+                <h3>Trusted Circles</h3>
+                <p>Create private boards with a shared code so your family, church, or small group can check in live and share voice prayers.</p>
+              </div>
+              <div class="pillar-item">
+                <span class="pillar-icon" aria-hidden="true">📖</span>
+                <h3>Rooted in Scripture</h3>
+                <p>Read together, save personal highlights, and weave encouraging passages right into your prayers and replies.</p>
+              </div>
+            </div>
+          </section>
 
-        <!-- Mobile Horizontal Category Filter Bar -->
-        <nav id="mobile-category-filters" class="mobile-filters" aria-label="Filter by category"></nav>
+          <section class="mission-section-card">
+            <h2>Scriptures Behind Allelon</h2>
+            <p>Tap any passage below to read the full chapter right inside Allelon’s Interactive Bible.</p>
+            <div class="mission-verses-grid">
+              <div class="mission-verse-card">
+                <div>
+                  <span class="mission-verse-theme">Carrying Burdens</span>
+                  <p class="mission-verse-text">Share the weight of one another’s struggles and walk beside each other in practical love.</p>
+                </div>
+                <div class="scripture-card-footer">
+                  <span class="scripture-card-ref">Galatians 6:2</span>
+                  <button type="button" class="scripture-open-btn" data-mission-jump="Galatians 6:2">Read Chapter ↗</button>
+                </div>
+              </div>
 
-        <!-- Prayer Feed -->
-        <div id="posts-feed"></div>
+              <div class="mission-verse-card">
+                <div>
+                  <span class="mission-verse-theme">Praying for One Another</span>
+                  <p class="mission-verse-text">Be honest with one another about what you are carrying, and pray faithfully for each other’s healing.</p>
+                </div>
+                <div class="scripture-card-footer">
+                  <span class="scripture-card-ref">James 5:16</span>
+                  <button type="button" class="scripture-open-btn" data-mission-jump="James 5:16">Read Chapter ↗</button>
+                </div>
+              </div>
+
+              <div class="mission-verse-card">
+                <div>
+                  <span class="mission-verse-theme">Gathered Together</span>
+                  <p class="mission-verse-text">Even when only two or three come together in unity, we are met with presence and grace.</p>
+                </div>
+                <div class="scripture-card-footer">
+                  <span class="scripture-card-ref">Matthew 18:20</span>
+                  <button type="button" class="scripture-open-btn" data-mission-jump="Matthew 18:20">Read Chapter ↗</button>
+                </div>
+              </div>
+
+              <div class="mission-verse-card">
+                <div>
+                  <span class="mission-verse-theme">Encouraging One Another</span>
+                  <p class="mission-verse-text">Keep showing up for community—spurring one another on toward love, kindness, and steady hope.</p>
+                </div>
+                <div class="scripture-card-footer">
+                  <span class="scripture-card-ref">Hebrews 10:24–25</span>
+                  <button type="button" class="scripture-open-btn" data-mission-jump="Hebrews 10:24">Read Chapter ↗</button>
+                </div>
+              </div>
+
+              <div class="mission-verse-card">
+                <div>
+                  <span class="mission-verse-theme">Shared Joy &amp; Sorrow</span>
+                  <p class="mission-verse-text">Celebrate together in seasons of gratitude, and sit gently with one another through seasons of grief.</p>
+                </div>
+                <div class="scripture-card-footer">
+                  <span class="scripture-card-ref">Romans 12:15</span>
+                  <button type="button" class="scripture-open-btn" data-mission-jump="Romans 12:15">Read Chapter ↗</button>
+                </div>
+              </div>
+
+              <div class="mission-verse-card">
+                <div>
+                  <span class="mission-verse-theme">Strength in Fellowship</span>
+                  <p class="mission-verse-text">Life is steadier when walked together; when one person stumbles, a friend is there to help lift them up.</p>
+                </div>
+                <div class="scripture-card-footer">
+                  <span class="scripture-card-ref">Ecclesiastes 4:9–10</span>
+                  <button type="button" class="scripture-open-btn" data-mission-jump="Ecclesiastes 4:9">Read Chapter ↗</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </article>
       </main>
     </div>
   </div>
 
-  <!-- FLOATING DEVELOPER SUGGESTION BUTTON -->
+  <!-- MOBILE / PWA BOTTOM NAVIGATION DOCK -->
+  <nav class="mobile-bottom-nav" aria-label="App Navigation">
+    <button type="button" id="mob-nav-boards" class="mob-nav-btn active">
+      <span class="mob-nav-ico" aria-hidden="true">☰</span>
+      <span>Boards</span>
+    </button>
+    <button type="button" id="mob-nav-bible" class="mob-nav-btn">
+      <span class="mob-nav-ico" aria-hidden="true">📖</span>
+      <span>Bible</span>
+    </button>
+    <button type="button" id="mob-nav-pray" class="mob-nav-btn mob-pray-cta" aria-label="Post a Prayer">
+      <span class="mob-nav-ico" aria-hidden="true">＋</span>
+      <span>Pray</span>
+    </button>
+    <button type="button" id="mob-nav-mission" class="mob-nav-btn">
+      <span class="mob-nav-ico" aria-hidden="true">🕊️</span>
+      <span>Mission</span>
+    </button>
+    <button type="button" id="mob-nav-suggest" class="mob-nav-btn">
+      <span class="mob-nav-ico" aria-hidden="true">💡</span>
+      <span>Suggest</span>
+    </button>
+  </nav>
+
+  <!-- FLOATING DEVELOPER SUGGESTION BUTTON (Desktop) -->
   <button type="button" id="open-suggest-btn" class="suggest-fab" title="Send feedback to the developer">
     💡 Suggest
   </button>
@@ -1522,7 +1949,7 @@
 
       <form id="post-form">
         <div class="row" style="margin-bottom:14px;">
-          <div class="field" style="flex:1; min-width:170px; margin-bottom:0;">
+          <div class="field" style="flex:1; min-width:160px; margin-bottom:0;">
             <label for="post-category">Category</label>
             <select id="post-category">
               <option>Prayer Request</option>
@@ -1533,7 +1960,7 @@
               <option>Praise &amp; Gratitude</option>
             </select>
           </div>
-          <div class="field" style="flex:1; min-width:170px; margin-bottom:0;">
+          <div class="field" style="flex:1; min-width:160px; margin-bottom:0;">
             <label for="post-author">Your Name (optional)</label>
             <input id="post-author" type="text" maxlength="60" placeholder="Leave blank for Anonymous" />
           </div>
@@ -1686,7 +2113,7 @@
         <button type="button" id="close-suggest-modal-btn" class="close-btn" aria-label="Close">✕</button>
       </div>
       <p class="timestamp" style="margin:-6px 0 16px;">
-        Have an idea to make Prayer Board simpler or better, or spotted a bug? Your note goes privately to the developer.
+        Have an idea to make Allelon simpler or better, or spotted a bug? Your note goes privately to the developer.
       </p>
 
       <form id="suggest-form">
@@ -1805,6 +2232,7 @@
 
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    let activeView = "board"; // "board" | "mission"
     let currentBoardName = "General Board";
     let currentBoardCode = GENERAL_BOARD_CODE;
     let currentBoardNormalized = GENERAL_BOARD_CODE;
@@ -1833,7 +2261,75 @@
     }
 
     // =========================================================================
-    // MOBILE SIDEBAR DRAWER CONTROLS
+    // VIEW SWITCHING (Prayer Board vs. About & Mission)
+    // =========================================================================
+    const boardViewEl = document.getElementById("board-view");
+    const missionViewEl = document.getElementById("mission-view");
+    const desktopCatCard = document.getElementById("desktop-categories-card");
+    const navMissionBtn = document.getElementById("nav-mission-btn");
+    const mobNavBoards = document.getElementById("mob-nav-boards");
+    const mobNavMission = document.getElementById("mob-nav-mission");
+
+    function updateDocumentTitle() {
+      if (activeView === "mission") {
+        document.title = "About & Mission — Allelon";
+      } else {
+        document.title = isGeneralBoard() ? "Allelon" : `${currentBoardName} — Allelon`;
+      }
+    }
+
+    function setActiveView(view, { updateHash = true } = {}) {
+      activeView = view === "mission" ? "mission" : "board";
+      const isMission = activeView === "mission";
+
+      boardViewEl.classList.toggle("hidden", isMission);
+      missionViewEl.classList.toggle("hidden", !isMission);
+      desktopCatCard.classList.toggle("hidden", isMission);
+
+      navMissionBtn.classList.toggle("active", isMission);
+      mobNavBoards.classList.toggle("active", !isMission);
+      mobNavMission.classList.toggle("active", isMission);
+
+      renderSidebarBoards();
+      updateDocumentTitle();
+
+      if (updateHash) {
+        if (isMission && window.location.hash !== "#mission") {
+          history.replaceState(null, "", "#mission");
+        } else if (!isMission && (window.location.hash === "#mission" || window.location.hash === "#about")) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navMissionBtn.addEventListener("click", () => {
+      closeMobileSidebar();
+      setActiveView("mission");
+    });
+
+    document.getElementById("mission-back-btn").addEventListener("click", () => {
+      setActiveView("board");
+    });
+
+    document.getElementById("mission-create-board-btn").addEventListener("click", () => {
+      openBoardModal("create");
+    });
+
+    document.querySelectorAll("[data-mission-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openBibleDrawer({ jumpRef: btn.dataset.missionJump });
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.toLowerCase();
+      if (h === "#mission" || h === "#about") setActiveView("mission", { updateHash: false });
+      else if (activeView === "mission") setActiveView("board", { updateHash: false });
+    });
+
+    // =========================================================================
+    // MOBILE SIDEBAR DRAWER & BOTTOM DOCK CONTROLS
     // =========================================================================
     const sidebarEl = document.getElementById("sidebar");
     const sidebarBackdrop = document.getElementById("sidebar-backdrop");
@@ -1847,17 +2343,40 @@
       sidebarBackdrop.classList.add("hidden");
     }
 
-    document.getElementById("mobile-menu-btn").addEventListener("click", openMobileSidebar);
     document.getElementById("close-sidebar-btn").addEventListener("click", closeMobileSidebar);
     sidebarBackdrop.addEventListener("click", closeMobileSidebar);
 
     document.getElementById("brand-home-btn").addEventListener("click", () => {
-      if (!isGeneralBoard()) enterGeneralBoard();
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      if (activeView !== "board") {
+        setActiveView("board");
+      } else if (!isGeneralBoard()) {
+        enterGeneralBoard();
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     });
 
+    // Mobile Bottom Navigation Dock listeners
+    mobNavBoards.addEventListener("click", () => {
+      if (activeView === "mission") {
+        setActiveView("board");
+      } else {
+        openMobileSidebar();
+      }
+    });
+    document.getElementById("mob-nav-bible").addEventListener("click", () => openBibleDrawer());
+    document.getElementById("mob-nav-pray").addEventListener("click", () => {
+      if (activeView !== "board") setActiveView("board");
+      openPostModal();
+    });
+    mobNavMission.addEventListener("click", () => {
+      closeMobileSidebar();
+      setActiveView("mission");
+    });
+    document.getElementById("mob-nav-suggest").addEventListener("click", openSuggestModal);
+
     // =========================================================================
-    // SAVED PRIVATE BOARDS (Local Storage)
+    // SAVED PRIVATE BOARDS (Local Storage — Existing Keys Preserved)
     // =========================================================================
     const SAVED_BOARDS_KEY = "prayer_board_saved_boards";
 
@@ -1887,7 +2406,7 @@
       list.unshift({
         code: formatDisplayCode(code),
         normalized,
-        name: name || "Private Prayer Board",
+        name: name || "Private Board",
         lastVisited: Date.now()
       });
       persistSavedBoards(list.slice(0, 20));
@@ -1912,7 +2431,7 @@
 
     function renderSidebarBoards() {
       const navGen = document.getElementById("nav-general-btn");
-      navGen.classList.toggle("active", isGeneralBoard());
+      navGen.classList.toggle("active", activeView === "board" && isGeneralBoard());
 
       const section = document.getElementById("saved-boards-section");
       const listEl = document.getElementById("saved-boards-list");
@@ -1933,7 +2452,7 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "nav-item" + (currentBoardNormalized === b.normalized ? " active" : "");
+        btn.className = "nav-item" + (activeView === "board" && currentBoardNormalized === b.normalized ? " active" : "");
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "nav-item-label";
@@ -1947,6 +2466,7 @@
         btn.append(nameSpan, codeSpan);
         btn.addEventListener("click", () => {
           closeMobileSidebar();
+          setActiveView("board");
           enterBoard(b.code);
         });
 
@@ -1968,6 +2488,7 @@
 
     document.getElementById("nav-general-btn").addEventListener("click", () => {
       closeMobileSidebar();
+      setActiveView("board");
       enterGeneralBoard();
     });
 
@@ -2035,6 +2556,11 @@
     // =========================================================================
     // SIMPLIFIED THEME STUDIO (Light/Dark + 5 Moods + Verses On/Off)
     // =========================================================================
+    const THEME_META_COLORS = {
+      light: { sage: "#e7ece7", twilight: "#e7e6f2", dawn: "#f3e8e4", waters: "#e2edf2", ember: "#f2eadf" },
+      dark: { sage: "#0e1513", twilight: "#100f1e", dawn: "#1b1113", waters: "#0c151c", ember: "#19130d" }
+    };
+
     function loadThemeState() {
       try { return JSON.parse(localStorage.getItem("prayer_board_theme") || "{}"); }
       catch { return {}; }
@@ -2069,7 +2595,8 @@
 
       const metaTheme = document.getElementById("meta-theme-color");
       if (metaTheme) {
-        metaTheme.setAttribute("content", themeState.mode === "dark" ? "#0e1513" : "#e7ece7");
+        const modeMap = THEME_META_COLORS[themeState.mode] || THEME_META_COLORS.light;
+        metaTheme.setAttribute("content", modeMap[themeState.palette] || "#e7ece7");
       }
 
       try { localStorage.setItem("prayer_board_theme", JSON.stringify(themeState)); } catch {}
@@ -2610,6 +3137,7 @@
         return;
       }
       closeBibleDrawer();
+      if (activeView !== "board") setActiveView("board");
       openPostModal();
       insertTextIntoTextarea(document.getElementById("post-body"), verseLine);
     }
@@ -3106,7 +3634,9 @@
         const { error } = await db.rpc("submit_suggestion", {
           p_message: message,
           p_contact: contactEl.value.trim() || null,
-          p_board_context: isGeneralBoard() ? "General Board" : "Private Board"
+          p_board_context: activeView === "mission"
+            ? "About & Mission"
+            : (isGeneralBoard() ? "General Board" : "Private Board")
         });
         if (error) throw error;
         msgEl.value = "";
@@ -3216,7 +3746,7 @@
           renderCategoryFilters();
           feed.innerHTML = `
             <div class="empty-state">
-              <span class="empty-state-mark" aria-hidden="true">✦</span>
+              <span class="empty-state-mark" aria-hidden="true"><img src="/icon.png" alt="" /></span>
               <h3>General Board Setup Needed</h3>
               <p>Run the V2 SQL snippet in your Supabase SQL Editor, then refresh this page.</p>
             </div>`;
@@ -3226,7 +3756,7 @@
         return false;
       }
 
-      currentBoardName = clean === GENERAL_BOARD_CODE ? "General Board" : (data.name || "Private Prayer Board");
+      currentBoardName = clean === GENERAL_BOARD_CODE ? "General Board" : (data.name || "Private Board");
       currentBoardCode = formatDisplayCode(rawCode);
       currentBoardNormalized = clean;
       currentBoardHash = hash;
@@ -3241,6 +3771,9 @@
       }
 
       closeBoardModal();
+      if (activeView !== "board" && clean !== GENERAL_BOARD_CODE) {
+        setActiveView("board");
+      }
       updateBoardHudUI();
       renderSidebarBoards();
       renderCategoryFilters();
@@ -3257,7 +3790,7 @@
 
     function updateBoardHudUI() {
       const pub = isGeneralBoard();
-      document.title = pub ? "Prayer Board" : `${currentBoardName} — Prayer Board`;
+      updateDocumentTitle();
       document.getElementById("active-board-name").textContent = currentBoardName;
       document.getElementById("active-board-subtitle").textContent = pub
         ? "A quiet place to share prayers and lift one another up."
@@ -3293,7 +3826,6 @@
           ? allPosts.length
           : allPosts.filter((p) => p.category === cat).length;
 
-        // Desktop sidebar vertical button (hide count badge when 0)
         const sideBtn = document.createElement("button");
         sideBtn.type = "button";
         sideBtn.className = "nav-item" + (cat === activeCategory ? " active" : "");
@@ -3316,7 +3848,6 @@
         });
         sideContainer.appendChild(sideBtn);
 
-        // Mobile horizontal pill
         const mobBtn = document.createElement("button");
         mobBtn.type = "button";
         mobBtn.className = "pill" + (cat === activeCategory ? " active" : "");
@@ -3352,11 +3883,14 @@
         const mark = document.createElement("span");
         mark.className = "empty-state-mark";
         mark.setAttribute("aria-hidden", "true");
-        mark.textContent = "✦";
+        const markImg = document.createElement("img");
+        markImg.src = "/icon.png";
+        markImg.alt = "";
+        mark.appendChild(markImg);
         const h3 = document.createElement("h3");
         h3.textContent = activeCategory === "All" ? "This board is quiet right now" : `No ${activeCategory} posts yet`;
         const p = document.createElement("p");
-        p.textContent = "Tap “+ Post Prayer” above to share a request or praise with the community.";
+        p.textContent = "Tap “+ Post Prayer” to share a request or praise with the community.";
         empty.append(mark, h3, p);
         feed.appendChild(empty);
         return;
@@ -3513,7 +4047,6 @@
         replyAuthor.placeholder = "Your name (optional — leave blank for Anonymous)";
         replyAuthor.style.marginBottom = "8px";
         replyAuthor.style.padding = "9px 12px";
-        replyAuthor.style.fontSize = "0.88rem";
 
         const replyInput = document.createElement("textarea");
         replyInput.rows = 2;
@@ -3755,10 +4288,13 @@
     wireCopy("copy-active-code-btn", "active-board-code", "copy-active-label");
 
     // =========================================================================
-    // BOOT STRAIGHT INTO GENERAL BOARD
+    // BOOT STRAIGHT INTO GENERAL BOARD (OR #mission IF LINKED DIRECTLY)
     // =========================================================================
     renderSidebarBoards();
     enterGeneralBoard();
+    if (window.location.hash === "#mission" || window.location.hash === "#about") {
+      setActiveView("mission", { updateHash: false });
+    }
   </script>
 </body>
 </html>
