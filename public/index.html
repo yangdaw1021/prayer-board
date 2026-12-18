@@ -1086,6 +1086,9 @@
       color: var(--text);
       word-break: break-word;
     }
+    /* Never let long unbroken text (URLs, long names) widen the page */
+    .main-column, .post-card, .comments-section, .comment-item, .board-hud { min-width: 0; max-width: 100%; }
+    .post-card, .comment-item, .board-hud, .scripture-card { overflow-wrap: anywhere; }
     .post-text-block {
       white-space: pre-wrap;
       margin: 0 0 10px;
@@ -1193,6 +1196,73 @@
       padding: 5px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
       background: var(--glass-bg); color: var(--text); border: 1px solid var(--glass-border-subtle); flex-shrink: 0;
     }
+
+    /* TOAST, OFFLINE BANNER, NEW-PRAYERS PILL, PULL-TO-REFRESH, UNREAD DOTS */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px); opacity: 0; pointer-events: none;
+      max-width: min(92vw, 420px); padding: 10px 16px; border-radius: 14px;
+      background: var(--glass-strong); color: var(--text); border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg); font-size: 0.86rem; font-weight: 600; z-index: 400;
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .offline-banner {
+      margin: 0 0 12px; padding: 9px 14px; border-radius: 14px; font-size: 0.84rem; font-weight: 600;
+      background: var(--accent-soft); color: var(--text); border: 1px solid var(--glass-border-subtle);
+    }
+    .new-pill {
+      position: fixed; left: 50%; top: calc(76px + env(safe-area-inset-top)); transform: translateX(-50%);
+      z-index: 120; padding: 9px 18px; border-radius: 999px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff; font: inherit; font-size: 0.86rem; font-weight: 700;
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+    .ptr-indicator {
+      position: fixed; left: 50%; top: calc(64px + env(safe-area-inset-top)); z-index: 110;
+      transform: translate(-50%, -60px); opacity: 0; pointer-events: none;
+      padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: var(--glass-strong); color: var(--muted); border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-lg);
+    }
+    .ptr-indicator.ready { color: var(--accent); }
+    .ptr-indicator.animating { transition: transform 0.2s ease, opacity 0.2s ease; }
+    .nav-item.has-unread .nav-item-label::after,
+    .mob-nav-btn.has-unread .mob-nav-ico::after {
+      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); margin-left: 6px; vertical-align: middle;
+    }
+    .mob-nav-btn .mob-nav-ico { position: relative; }
+    .mob-nav-btn.has-unread .mob-nav-ico::after {
+      position: absolute; top: 0; right: -8px; margin: 0;
+    }
+    .btn-ghost.has-new { color: var(--accent); font-weight: 700; }
+    .comment-item.is-new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .new-tag {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #fff; background: var(--accent); padding: 1px 7px; border-radius: 999px;
+    }
+    @media (max-width: 920px) { html, body { overscroll-behavior-y: contain; } }
+
+    /* REPLY-TO-REPLY */
+    .reply-quote {
+      display: flex; flex-direction: column; gap: 2px;
+      margin: 0 0 8px; padding: 6px 10px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    .reply-quote strong { color: var(--text); font-weight: 700; }
+    .reply-quote span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .reply-target-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; padding: 6px 10px;
+      border-left: 3px solid var(--accent); background: var(--accent-soft);
+      border-radius: 0 10px 10px 0; font-size: 0.8rem; min-width: 0;
+    }
+    .reply-target-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .comment-actions { display: flex; align-items: center; gap: 2px; }
 
     /* COMMENTS */
     .comments-section {
@@ -1483,7 +1553,7 @@
     @media (max-width: 920px) {
       .mobile-only { display: inline-flex; }
       .desktop-only { display: none !important; }
-      .workspace-grid { grid-template-columns: 1fr; gap: 0; }
+      .workspace-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .mobile-filters { display: flex; }
 
       .app-shell {
@@ -1688,6 +1758,10 @@
   <!-- MOBILE SIDEBAR BACKDROP -->
   <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
 
+  <div id="ptr-indicator" class="ptr-indicator" aria-hidden="true">↓ Pull to refresh</div>
+  <button type="button" id="new-prayers-pill" class="new-pill hidden"></button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <div class="app-shell">
     <!-- UNIFIED TOP BAR -->
     <header class="top-bar">
@@ -1703,6 +1777,7 @@
         <button type="button" id="open-theme-btn" class="nav-icon-btn" title="Theme Studio" aria-label="Open Theme Studio">🎨</button>
       </div>
     </header>
+    <div id="offline-banner" class="offline-banner hidden" role="status"></div>
 
     <!-- 2-COLUMN SIDE-BY-SIDE WORKSPACE (Sticky Sidebar + Main Feed / Mission) -->
     <div class="workspace-grid">
@@ -2243,6 +2318,12 @@
     let allPosts = [];
     let currentlyPlayingAudio = null;
 
+    // Reply notifications + pull-to-refresh state (all device-local)
+    const MY_POSTS_KEY = "allelon_my_posts";   // { [postId]: { hash, seen: [commentIds] } }
+    const boardHashByCode = {};                // normalized board code -> hash
+    const unreadByHash = {};                   // board hash -> unseen replies on my posts
+    let pendingPosts = null;                   // fresh data held back while you're scrolled or typing
+
     const CATEGORIES = ["All", "Prayer Request", "Healing", "Family", "Guidance", "Grief", "Praise & Gratitude"];
     const WORDS = [
       "CEDAR","OLIVE","GRACE","PEACE","LIGHT","HAVEN","RIVER","STONE","MERCY","HOPE",
@@ -2271,11 +2352,11 @@
     const mobNavMission = document.getElementById("mob-nav-mission");
 
     function updateDocumentTitle() {
-      if (activeView === "mission") {
-        document.title = "About & Mission — Allelon";
-      } else {
-        document.title = isGeneralBoard() ? "Allelon" : `${currentBoardName} — Allelon`;
-      }
+      const base = activeView === "mission"
+        ? "About & Mission — Allelon"
+        : (isGeneralBoard() ? "Allelon" : `${currentBoardName} — Allelon`);
+      const unread = totalUnread();
+      document.title = unread > 0 ? `(${unread}) ${base}` : base;
     }
 
     function setActiveView(view, { updateHash = true } = {}) {
@@ -2432,6 +2513,7 @@
     function renderSidebarBoards() {
       const navGen = document.getElementById("nav-general-btn");
       navGen.classList.toggle("active", activeView === "board" && isGeneralBoard());
+      navGen.classList.toggle("has-unread", (unreadByHash[boardHashByCode[GENERAL_BOARD_CODE]] || 0) > 0);
 
       const section = document.getElementById("saved-boards-section");
       const listEl = document.getElementById("saved-boards-list");
@@ -2452,7 +2534,8 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "nav-item" + (activeView === "board" && currentBoardNormalized === b.normalized ? " active" : "");
+        btn.className = "nav-item" + (activeView === "board" && currentBoardNormalized === b.normalized ? " active" : "")
+          + ((unreadByHash[boardHashByCode[b.normalized]] || 0) > 0 ? " has-unread" : "");
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "nav-item-label";
@@ -3303,8 +3386,21 @@
         p.textContent = joined;
         container.appendChild(p);
       }
+      const replyRegex = /^↪\s*@(.+?)\s*“(.*)”$/;
       const verseRegex = /^📖\s*“(.+)”\s*—\s*(.+?)(?:\s*\(([A-Za-z]+)\))?$/;
-      lines.forEach((line) => {
+      lines.forEach((line, idx) => {
+        const rm = idx === 0 ? line.trim().match(replyRegex) : null;
+        if (rm) {
+          const chip = document.createElement("div");
+          chip.className = "reply-quote";
+          const who = document.createElement("strong");
+          who.textContent = `↪ ${rm[1]}`;
+          const snip = document.createElement("span");
+          snip.textContent = rm[2] ? `“${rm[2]}”` : "";
+          chip.append(who, snip);
+          container.appendChild(chip);
+          return;
+        }
         const m = line.trim().match(verseRegex);
         if (m) {
           flushBuffer();
@@ -3667,6 +3763,188 @@
     // =========================================================================
     // BOARD LIFECYCLE, GENERAL BOARD POLLING & PRIVATE REALTIME
     // =========================================================================
+    // =========================================================================
+    // TOAST, OFFLINE STATE & LOCAL BOARD CACHE
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function isOffline() { return navigator.onLine === false; }
+
+    const BOARD_CACHE_PREFIX = "allelon_board_cache_";
+    let showingCachedSavedAt = null;
+
+    function cacheBoard(hash, data) {
+      try { localStorage.setItem(BOARD_CACHE_PREFIX + hash, JSON.stringify({ savedAt: Date.now(), data })); } catch {}
+    }
+    function readCachedBoard(hash) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(BOARD_CACHE_PREFIX + hash) || "null");
+        return parsed && parsed.data && parsed.data.exists ? parsed : null;
+      } catch { return null; }
+    }
+    function updateOfflineBanner() {
+      const el = document.getElementById("offline-banner");
+      if (isOffline()) {
+        el.textContent = "📴 You're offline. Showing your last saved prayers — posting and praying are paused.";
+        el.classList.remove("hidden");
+      } else if (showingCachedSavedAt) {
+        el.textContent = `Can't reach the server right now. Showing prayers saved ${timeAgo(new Date(showingCachedSavedAt).toISOString())}.`;
+        el.classList.remove("hidden");
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // REPLY NOTIFICATIONS (device-local: remembers posts you wrote)
+    // =========================================================================
+    function getMyPosts() {
+      try { return JSON.parse(localStorage.getItem(MY_POSTS_KEY) || "{}") || {}; } catch { return {}; }
+    }
+    function saveMyPosts(obj) {
+      try { localStorage.setItem(MY_POSTS_KEY, JSON.stringify(obj)); } catch {}
+    }
+    function rememberMyPost(postId, hash) {
+      if (!postId || !hash) return;
+      const mine = getMyPosts();
+      mine[postId] = { hash, seen: [] };
+      const ids = Object.keys(mine);
+      if (ids.length > 200) ids.slice(0, ids.length - 200).forEach((k) => delete mine[k]);
+      saveMyPosts(mine);
+    }
+    function rememberMyComment(postId, commentId) {
+      const mine = getMyPosts();
+      if (!commentId || !mine[postId]) return;
+      if (!mine[postId].seen.includes(commentId)) mine[postId].seen.push(commentId);
+      saveMyPosts(mine);
+    }
+    function unreadCommentsFor(post, mine = getMyPosts()) {
+      const entry = mine[post.id];
+      if (!entry) return [];
+      const seen = new Set(entry.seen || []);
+      return (post.comments || []).filter((c) => !seen.has(c.id));
+    }
+    function totalUnread() {
+      return Object.values(unreadByHash).reduce((a, b) => a + b, 0);
+    }
+    function updateUnreadUI() {
+      const total = totalUnread();
+      const boardsBtn = document.getElementById("mob-nav-boards");
+      if (boardsBtn) boardsBtn.classList.toggle("has-unread", total > 0);
+      updateDocumentTitle();
+      renderSidebarBoards();
+      try {
+        if (total > 0 && navigator.setAppBadge) navigator.setAppBadge(total);
+        else if (navigator.clearAppBadge) navigator.clearAppBadge();
+      } catch {}
+    }
+    function scanForReplies(hash, posts) {
+      if (!hash) return;
+      const mine = getMyPosts();
+      const present = new Set(posts.map((p) => p.id));
+      let changed = false;
+      Object.keys(mine).forEach((id) => {
+        if (mine[id].hash === hash && !present.has(id)) { delete mine[id]; changed = true; }
+      });
+      if (changed) saveMyPosts(mine);
+      unreadByHash[hash] = posts.reduce((n, p) => n + unreadCommentsFor(p, mine).length, 0);
+      updateUnreadUI();
+    }
+    function markPostSeen(postId) {
+      const mine = getMyPosts();
+      const post = allPosts.find((p) => p.id === postId);
+      if (!mine[postId] || !post) return;
+      mine[postId].seen = Array.from(new Set([...(mine[postId].seen || []), ...(post.comments || []).map((c) => c.id)]));
+      saveMyPosts(mine);
+      scanForReplies(currentBoardHash, allPosts);
+    }
+
+    // A post counts as "seen" once it has been on screen for a couple of seconds.
+    let seenObserver = null;
+    const seenTimers = new Map();
+    function unwatchAllSeen() {
+      if (seenObserver) seenObserver.disconnect();
+      seenTimers.forEach((t) => clearTimeout(t));
+      seenTimers.clear();
+      seenObserver = null;
+    }
+    function watchForSeen(card, postId) {
+      if (!("IntersectionObserver" in window)) return;
+      if (!seenObserver) {
+        seenObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const id = entry.target.dataset.postId;
+            const visibleEnough = entry.isIntersecting &&
+              (entry.intersectionRatio >= 0.5 || entry.intersectionRect.height >= window.innerHeight * 0.45);
+            if (visibleEnough && document.visibilityState === "visible") {
+              if (!seenTimers.has(id)) {
+                seenTimers.set(id, setTimeout(() => { seenTimers.delete(id); markPostSeen(id); }, 2000));
+              }
+            } else if (seenTimers.has(id)) {
+              clearTimeout(seenTimers.get(id));
+              seenTimers.delete(id);
+            }
+          });
+        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+      }
+      card.dataset.postId = postId;
+      seenObserver.observe(card);
+    }
+
+    // Look for replies on boards you're not currently viewing (at most every 90s).
+    let lastOtherBoardsCheck = 0;
+    async function checkOtherBoards() {
+      if (isOffline() || document.visibilityState !== "visible") return;
+      if (Date.now() - lastOtherBoardsCheck < 90000) return;
+      lastOtherBoardsCheck = Date.now();
+      const hashes = new Set(Object.values(getMyPosts()).map((e) => e.hash));
+      hashes.delete(currentBoardHash);
+      if (hashes.size === 0) return;
+      boardHashByCode[GENERAL_BOARD_CODE] = await sha256(GENERAL_BOARD_CODE);
+      for (const b of loadSavedBoards()) boardHashByCode[b.normalized] = await sha256(b.normalized);
+      const known = new Set(Object.values(boardHashByCode));
+      for (const hash of Array.from(hashes).filter((h) => known.has(h)).slice(0, 8)) {
+        const { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
+        if (!error && data?.exists) scanForReplies(hash, data.posts || []);
+      }
+    }
+
+    // =========================================================================
+    // BACKGROUND REFRESH: never reshuffle the feed while you're reading or typing
+    // =========================================================================
+    function boardSignature(posts) {
+      return posts.map((p) => `${p.id}:${(p.comments || []).length}:${p.prayed_count}`).join("|");
+    }
+    function userIsComposing() {
+      const feed = document.getElementById("posts-feed");
+      const a = document.activeElement;
+      if (a && feed.contains(a) && /^(TEXTAREA|INPUT)$/.test(a.tagName)) return true;
+      return Array.from(feed.querySelectorAll(".comment-form:not(.hidden) textarea")).some((t) => t.value.trim());
+    }
+    function showNewPill(text) {
+      const pill = document.getElementById("new-prayers-pill");
+      pill.textContent = text;
+      pill.classList.remove("hidden");
+    }
+    function hideNewPill() {
+      document.getElementById("new-prayers-pill").classList.add("hidden");
+    }
+    function applyPosts(posts) {
+      allPosts = posts;
+      pendingPosts = null;
+      hideNewPill();
+      scanForReplies(currentBoardHash, allPosts);
+      renderCategoryFilters();
+      renderFeed();
+    }
+
     function stopLiveSync() {
       if (realtimeChannel) { db.removeChannel(realtimeChannel); realtimeChannel = null; }
       if (generalPollTimer) { clearInterval(generalPollTimer); generalPollTimer = null; }
@@ -3676,7 +3954,7 @@
       stopLiveSync();
       generalPollTimer = setInterval(() => {
         if (document.visibilityState === "visible" && isGeneralBoard() && currentBoardHash) {
-          refreshBoard();
+          refreshBoard({ background: true });
         }
       }, 60000);
     }
@@ -3685,7 +3963,7 @@
       stopLiveSync();
       realtimeChannel = db
         .channel("board:" + currentBoardHash)
-        .on("broadcast", { event: "refresh" }, () => refreshBoard())
+        .on("broadcast", { event: "refresh" }, () => refreshBoard({ background: true }))
         .subscribe();
     }
 
@@ -3696,14 +3974,35 @@
       refreshBoard();
     }
 
-    async function refreshBoard() {
+    async function refreshBoard({ background = false } = {}) {
       if (!currentBoardHash) return;
-      const { data, error } = await db.rpc("get_board_data", { p_code_hash: currentBoardHash });
-      if (!error && data?.exists) {
-        allPosts = data.posts || [];
-        renderCategoryFilters();
-        renderFeed();
+      if (isOffline()) {
+        if (!background) showToast("You're offline — can't refresh right now.");
+        return;
       }
+      const hashAtStart = currentBoardHash;
+      const { data, error } = await db.rpc("get_board_data", { p_code_hash: hashAtStart });
+      if (hashAtStart !== currentBoardHash || error || !data?.exists) return;
+
+      const posts = data.posts || [];
+      cacheBoard(hashAtStart, data);
+      if (showingCachedSavedAt) { showingCachedSavedAt = null; updateOfflineBanner(); }
+
+      if (!background) { applyPosts(posts); return; }
+
+      if (boardSignature(posts) === boardSignature(allPosts)) { pendingPosts = null; hideNewPill(); return; }
+      scanForReplies(hashAtStart, posts); // keep dots/title current even if the feed is held
+      const holdFeed = activeView === "board" && (window.scrollY > 120 || userIsComposing());
+      if (!holdFeed) { applyPosts(posts); return; }
+
+      pendingPosts = posts;
+      const oldIds = new Set(allPosts.map((p) => p.id));
+      const oldCounts = new Map(allPosts.map((p) => [p.id, (p.comments || []).length]));
+      const newPosts = posts.filter((p) => !oldIds.has(p.id)).length;
+      const newReplies = posts.reduce((n, p) =>
+        n + (oldCounts.has(p.id) ? Math.max(0, (p.comments || []).length - oldCounts.get(p.id)) : 0), 0);
+      if (newPosts) showNewPill(`${newPosts} new ${newPosts === 1 ? "prayer" : "prayers"} ↑`);
+      else if (newReplies) showNewPill(`${newReplies} new ${newReplies === 1 ? "reply" : "replies"} ↑`);
     }
 
     async function enterGeneralBoard() {
@@ -3723,7 +4022,18 @@
       feed.innerHTML = `<p class="timestamp" style="text-align:center; padding:36px 0;">Loading prayers...</p>`;
 
       const hash = await sha256(clean);
-      const { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
+      boardHashByCode[clean] = hash;
+      let { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
+
+      // Offline or server unreachable: fall back to the last copy saved on this device.
+      showingCachedSavedAt = null;
+      if (error || !data) {
+        const cached = readCachedBoard(hash);
+        if (cached) { data = cached.data; error = null; showingCachedSavedAt = cached.savedAt; }
+      } else if (data.exists) {
+        cacheBoard(hash, data);
+      }
+      updateOfflineBanner();
 
       if (error) {
         if (clean === GENERAL_BOARD_CODE) {
@@ -3762,6 +4072,9 @@
       currentBoardHash = hash;
       allPosts = data.posts || [];
       activeCategory = "All";
+      pendingPosts = null;
+      hideNewPill();
+      scanForReplies(hash, allPosts);
 
       if (!isGeneralBoard()) {
         upsertSavedBoard(currentBoardCode, currentBoardName);
@@ -3871,6 +4184,7 @@
 
     function renderFeed() {
       const feed = document.getElementById("posts-feed");
+      unwatchAllSeen();
       feed.innerHTML = "";
 
       const filtered = activeCategory === "All"
@@ -3953,6 +4267,7 @@
         prayBtn.textContent = `🙏 ${alreadyPrayed ? "Prayed" : "I Prayed"} (${post.prayed_count})`;
         prayBtn.disabled = alreadyPrayed;
         prayBtn.addEventListener("click", async () => {
+          if (isOffline()) { showToast("You're offline — try again when you're back online."); return; }
           spawnPraySparkles(prayBtn);
           prayBtn.disabled = true;
           prayedSet.add(post.id);
@@ -3965,7 +4280,11 @@
         replyToggle.type = "button";
         replyToggle.className = "btn-ghost";
         const commentCount = (post.comments || []).length;
-        replyToggle.textContent = `💬 ${commentCount} ${commentCount === 1 ? "Reply" : "Replies"}`;
+        const newComments = unreadCommentsFor(post);
+        const newIds = new Set(newComments.map((c) => c.id));
+        replyToggle.textContent = `💬 ${commentCount} ${commentCount === 1 ? "Reply" : "Replies"}`
+          + (newComments.length ? ` · ${newComments.length} new` : "");
+        if (newComments.length) replyToggle.classList.add("has-new");
 
         leftBtns.append(prayBtn, replyToggle);
 
@@ -3975,6 +4294,7 @@
         flagBtn.textContent = flaggedSet.has(post.id) ? "Flagged" : "Flag";
         flagBtn.disabled = flaggedSet.has(post.id);
         flagBtn.addEventListener("click", async () => {
+          if (isOffline()) { showToast("You're offline — try again when you're back online."); return; }
           if (!confirm("Flag this post as inappropriate? (3 flags auto-hide it.)")) return;
           flaggedSet.add(post.id);
           saveLocalSet("flagged_items", flaggedSet);
@@ -3989,9 +4309,11 @@
         const commentsWrap = document.createElement("div");
         commentsWrap.className = "comments-section" + (commentCount === 0 ? " hidden" : "");
 
+        let setReplyTarget = () => {};
+
         (post.comments || []).forEach((c) => {
           const cDiv = document.createElement("div");
-          cDiv.className = "comment-item";
+          cDiv.className = "comment-item" + (newIds.has(c.id) ? " is-new" : "");
 
           const cTop = document.createElement("div");
           cTop.className = "space-between";
@@ -4007,6 +4329,12 @@
           cTime.className = "timestamp";
           cTime.textContent = timeAgo(c.created_at);
           cLeft.append(cAuthor, cTime);
+          if (newIds.has(c.id)) {
+            const tag = document.createElement("span");
+            tag.className = "new-tag";
+            tag.textContent = "New";
+            cLeft.appendChild(tag);
+          }
 
           const cFlag = document.createElement("button");
           cFlag.type = "button";
@@ -4015,6 +4343,7 @@
           cFlag.textContent = flaggedSet.has(c.id) ? "Flagged" : "Flag";
           cFlag.disabled = flaggedSet.has(c.id);
           cFlag.addEventListener("click", async () => {
+            if (isOffline()) { showToast("You're offline — try again when you're back online."); return; }
             if (!confirm("Flag this reply?")) return;
             flaggedSet.add(c.id);
             saveLocalSet("flagged_items", flaggedSet);
@@ -4022,7 +4351,23 @@
             notifyBoardChanged();
           });
 
-          cTop.append(cLeft, cFlag);
+          const cReply = document.createElement("button");
+          cReply.type = "button";
+          cReply.className = "btn-ghost";
+          cReply.style.fontSize = "0.75rem";
+          cReply.textContent = "↩ Reply";
+          cReply.addEventListener("click", () => {
+            const lines = (c.body || "").split("\n").map((l) => l.trim()).filter((l) => l && !/^↪\s*@/.test(l));
+            const nonVerse = lines.find((l) => !l.startsWith("📖"));
+            const vm = lines.find((l) => l.startsWith("📖"));
+            const plain = nonVerse || (vm ? "📖 " + ((vm.match(/—\s*(.+?)(?:\s*\([A-Za-z]+\))?$/) || [])[1] || "a verse") : (c.audio_path ? "voice memo" : ""));
+            setReplyTarget(c.author_name || "Anonymous", plain);
+          });
+          const cActions = document.createElement("div");
+          cActions.className = "comment-actions";
+          cActions.append(cReply, cFlag);
+
+          cTop.append(cLeft, cActions);
           cDiv.appendChild(cTop);
 
           if (c.body) {
@@ -4044,7 +4389,7 @@
         const replyAuthor = document.createElement("input");
         replyAuthor.type = "text";
         replyAuthor.maxLength = 60;
-        replyAuthor.placeholder = "Your name (optional — leave blank for Anonymous)";
+        replyAuthor.placeholder = "Your name (optional)";
         replyAuthor.style.marginBottom = "8px";
         replyAuthor.style.padding = "9px 12px";
 
@@ -4107,7 +4452,35 @@
         sendBtn.textContent = "Send Prayer";
         submitRow.append(replyErr, sendBtn);
 
-        replyForm.append(replyAuthor, replyInput, recRow, recPreviewSlot, submitRow);
+        const targetChip = document.createElement("div");
+        targetChip.className = "reply-target-chip hidden";
+        const targetLabel = document.createElement("span");
+        const targetClear = document.createElement("button");
+        targetClear.type = "button";
+        targetClear.className = "btn-ghost";
+        targetClear.textContent = "✕";
+        targetClear.setAttribute("aria-label", "Cancel replying to this person");
+        targetChip.append(targetLabel, targetClear);
+        let replyTarget = null;
+        const clearTarget = () => {
+          replyTarget = null;
+          targetChip.classList.add("hidden");
+          replyInput.maxLength = 1000;
+        };
+        targetClear.addEventListener("click", clearTarget);
+        setReplyTarget = (name, snippet) => {
+          const clean = (t, n) => t.replace(/[“”\n]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+          replyTarget = { name: clean(name, 40) || "Anonymous", snippet: clean(snippet, 60) };
+          targetLabel.textContent = `Replying to ${replyTarget.name}`;
+          targetChip.classList.remove("hidden");
+          replyInput.maxLength = 880; // leave room for the quote line
+          commentsWrap.classList.remove("hidden");
+          replyForm.classList.remove("hidden");
+          replyForm.scrollIntoView({ behavior: "smooth", block: "center" });
+          replyInput.focus({ preventScroll: true });
+        };
+
+        replyForm.append(targetChip, replyAuthor, replyInput, recRow, recPreviewSlot, submitRow);
 
         replyToggle.addEventListener("click", () => {
           commentsWrap.classList.remove("hidden");
@@ -4120,6 +4493,7 @@
         replyForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           replyErr.textContent = "";
+          if (isOffline()) { replyErr.textContent = "You're offline. Try again when you're back online."; return; }
           const text = replyInput.value.trim();
           const authorName = replyAuthor.value.trim();
           const audioBlob = replyRecorder ? replyRecorder.getBlob() : null;
@@ -4133,14 +4507,18 @@
           sendBtn.textContent = "Sending...";
           try {
             const audioPath = audioBlob ? await uploadVoiceMemo(audioBlob, replyRecorder.getMimeType()) : null;
-            const { error } = await db.rpc("create_comment", {
+            const { data: newCommentId, error } = await db.rpc("create_comment", {
               p_code_hash: currentBoardHash,
               p_post_id: post.id,
-              p_body: text || null,
+              p_body: replyTarget
+                ? `↪ @${replyTarget.name} “${replyTarget.snippet}”` + (text ? `\n${text}` : "")
+                : (text || null),
               p_audio_path: audioPath,
               p_author_name: authorName || null
             });
             if (error) throw error;
+            rememberMyComment(post.id, newCommentId);
+            clearTarget();
             replyAuthor.value = "";
             replyInput.value = "";
             if (replyRecorder) replyRecorder.reset();
@@ -4156,6 +4534,7 @@
         commentsWrap.appendChild(replyForm);
         card.appendChild(commentsWrap);
         feed.appendChild(card);
+        if (newComments.length) watchForSeen(card, post.id);
       });
     }
 
@@ -4230,6 +4609,7 @@
       const errEl = document.getElementById("post-error");
       const submitBtn = document.getElementById("post-submit-btn");
       errEl.textContent = "";
+      if (isOffline()) { errEl.textContent = "You're offline. Try again when you're back online."; return; }
 
       if (!currentBoardHash) {
         errEl.textContent = "Board is not ready yet. Refresh and try again.";
@@ -4252,7 +4632,7 @@
       submitBtn.textContent = "Posting...";
       try {
         const audioPath = audioBlob ? await uploadVoiceMemo(audioBlob, postRecorder.getMimeType()) : null;
-        const { error } = await db.rpc("create_post", {
+        const { data: newPostId, error } = await db.rpc("create_post", {
           p_code_hash: currentBoardHash,
           p_category: category,
           p_body: body || null,
@@ -4260,6 +4640,7 @@
           p_author_name: authorName || null
         });
         if (error) throw error;
+        rememberMyPost(newPostId, currentBoardHash);
 
         document.getElementById("post-body").value = "";
         document.getElementById("post-author").value = "";
@@ -4291,7 +4672,92 @@
     // BOOT STRAIGHT INTO GENERAL BOARD (OR #mission IF LINKED DIRECTLY)
     // =========================================================================
     renderSidebarBoards();
-    enterGeneralBoard();
+    // =========================================================================
+    // PULL-TO-REFRESH, NEW-PRAYERS PILL, CONNECTIVITY & SERVICE WORKER
+    // =========================================================================
+    (function setupPullToRefresh() {
+      const ind = document.getElementById("ptr-indicator");
+      const THRESHOLD = 70;
+      let startY = 0, dist = 0, pulling = false, busy = false;
+
+      const overlayOpen = () => !!document.querySelector(
+        ".modal-backdrop:not(.hidden), #bible-backdrop:not(.hidden), #sidebar.open, #theme-panel:not(.hidden)");
+      const eligible = () => activeView === "board" && window.scrollY <= 0 && !overlayOpen()
+        && window.matchMedia("(max-width: 920px)").matches;
+      const reset = () => {
+        pulling = false; dist = 0;
+        ind.classList.add("animating");
+        ind.style.opacity = "0";
+        ind.style.transform = "translate(-50%, -60px)";
+      };
+
+      window.addEventListener("touchstart", (e) => {
+        if (busy || e.touches.length !== 1 || !eligible()) return;
+        startY = e.touches[0].clientY;
+        pulling = true;
+        dist = 0;
+        ind.classList.remove("animating");
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (!pulling) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0 || window.scrollY > 0) { reset(); return; }
+        dist = Math.min(dy * 0.5, 110);
+        if (dy > 8 && e.cancelable) e.preventDefault();
+        ind.style.opacity = String(Math.min(1, dist / 50));
+        ind.style.transform = `translate(-50%, ${dist - 60}px)`;
+        const ready = dist >= THRESHOLD;
+        ind.classList.toggle("ready", ready);
+        ind.textContent = ready ? "↑ Release to refresh" : "↓ Pull to refresh";
+      }, { passive: false });
+
+      window.addEventListener("touchend", async () => {
+        if (!pulling) return;
+        if (dist < THRESHOLD) { reset(); return; }
+        busy = true;
+        pulling = false;
+        ind.classList.add("animating");
+        ind.textContent = "Refreshing…";
+        ind.style.opacity = "1";
+        ind.style.transform = "translate(-50%, 0)";
+        await Promise.all([refreshBoard(), new Promise((r) => setTimeout(r, 600))]);
+        busy = false;
+        reset();
+      }, { passive: true });
+      window.addEventListener("touchcancel", () => { if (pulling) reset(); }, { passive: true });
+    })();
+
+    document.getElementById("new-prayers-pill").addEventListener("click", () => {
+      if (pendingPosts) applyPosts(pendingPosts); else hideNewPill();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    // Held-back updates apply automatically once you're back at the top and not typing.
+    window.addEventListener("scroll", () => {
+      if (pendingPosts && window.scrollY <= 40 && !userIsComposing()) applyPosts(pendingPosts);
+    }, { passive: true });
+
+    window.addEventListener("offline", updateOfflineBanner);
+    window.addEventListener("online", () => {
+      updateOfflineBanner();
+      lastOtherBoardsCheck = 0;
+      if (!currentBoardHash) enterGeneralBoard();
+      else refreshBoard({ background: true });
+      checkOtherBoards();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") return;
+      refreshBoard({ background: true });
+      checkOtherBoards();
+    });
+    setInterval(checkOtherBoards, 120000);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
+    }
+
+    updateOfflineBanner();
+    enterGeneralBoard().then(() => checkOtherBoards());
     if (window.location.hash === "#mission" || window.location.hash === "#about") {
       setActiveView("mission", { updateHash: false });
     }
