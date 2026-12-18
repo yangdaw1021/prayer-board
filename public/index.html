@@ -368,6 +368,7 @@
     }
 
     .mobile-only { display: none; }
+    .hud-join-btn { padding: 10px 16px; font-size: 0.88rem; }
 
     .workspace-grid {
       display: grid;
@@ -411,6 +412,8 @@
       margin: 12px 4px 7px;
     }
     .side-section-label:first-child { margin-top: 2px; }
+    #saved-boards-section { margin-top: 22px; }
+    #saved-boards-section .side-section-label { margin-top: 0; }
 
     .nav-item {
       width: 100%;
@@ -1615,6 +1618,7 @@
       .hud-board-name { font-size: 1.55rem; }
       .hud-subtitle { font-size: 0.85rem; margin-top: 4px; }
       .hud-desktop-cta { display: none; }
+      .hud-join-btn { width: 100%; justify-content: center; margin-top: 14px; }
 
       /* Comfortable card spacing & tap targets on phones */
       .post-card {
@@ -1766,7 +1770,7 @@
     <!-- UNIFIED TOP BAR -->
     <header class="top-bar">
       <div class="top-bar-left">
-        <button type="button" id="brand-home-btn" class="brand-btn" title="Go to General Board">
+        <button type="button" id="brand-home-btn" class="brand-btn" title="Go to Home">
           <img src="/icon.png" alt="Allelon" class="brand-icon" />
           <span class="brand-title">Allelon</span>
         </button>
@@ -1794,7 +1798,7 @@
 
           <div class="side-section-label">Boards</div>
           <button type="button" id="nav-general-btn" class="nav-item active">
-            <span class="nav-item-label">✦ General Board</span>
+            <span class="nav-item-label">✦ Home</span>
             <span class="nav-count" style="font-weight:600;">Open</span>
           </button>
 
@@ -1846,7 +1850,7 @@
 
             <div class="hud-title-row">
               <div style="flex:1; min-width:210px;">
-                <h1 id="active-board-name" class="hud-board-name">General Board</h1>
+                <h1 id="active-board-name" class="hud-board-name">Home</h1>
                 <p id="active-board-subtitle" class="hud-subtitle">A quiet place to share prayers and lift one another up.</p>
               </div>
 
@@ -1854,6 +1858,10 @@
                 + Post Prayer
               </button>
             </div>
+
+            <button type="button" id="hud-join-btn" class="btn-outline hud-join-btn mobile-only">
+              🔑 Join or create a private board
+            </button>
           </section>
 
           <!-- Mobile Horizontal Category Filter Bar -->
@@ -1909,15 +1917,15 @@
 
           <section class="mission-section-card">
             <h2>Scriptures Behind Allelon</h2>
-            <p>Tap any passage below to read the full chapter right inside Allelon’s Interactive Bible.</p>
+            <p>Passages are shown word for word from the English Standard Version (ESV). Tap any passage to read the full chapter right inside Allelon’s Interactive Bible.</p>
             <div class="mission-verses-grid">
               <div class="mission-verse-card">
                 <div>
                   <span class="mission-verse-theme">Carrying Burdens</span>
-                  <p class="mission-verse-text">Share the weight of one another’s struggles and walk beside each other in practical love.</p>
+                  <p class="mission-verse-text" data-esv-ref="Galatians 6:2">Loading…</p>
                 </div>
                 <div class="scripture-card-footer">
-                  <span class="scripture-card-ref">Galatians 6:2</span>
+                  <span class="scripture-card-ref">Galatians 6:2 (ESV)</span>
                   <button type="button" class="scripture-open-btn" data-mission-jump="Galatians 6:2">Read Chapter ↗</button>
                 </div>
               </div>
@@ -1925,10 +1933,10 @@
               <div class="mission-verse-card">
                 <div>
                   <span class="mission-verse-theme">Praying for One Another</span>
-                  <p class="mission-verse-text">Be honest with one another about what you are carrying, and pray faithfully for each other’s healing.</p>
+                  <p class="mission-verse-text" data-esv-ref="James 5:16">Loading…</p>
                 </div>
                 <div class="scripture-card-footer">
-                  <span class="scripture-card-ref">James 5:16</span>
+                  <span class="scripture-card-ref">James 5:16 (ESV)</span>
                   <button type="button" class="scripture-open-btn" data-mission-jump="James 5:16">Read Chapter ↗</button>
                 </div>
               </div>
@@ -1936,10 +1944,10 @@
               <div class="mission-verse-card">
                 <div>
                   <span class="mission-verse-theme">Gathered Together</span>
-                  <p class="mission-verse-text">Even when only two or three come together in unity, we are met with presence and grace.</p>
+                  <p class="mission-verse-text" data-esv-ref="Matthew 18:20">Loading…</p>
                 </div>
                 <div class="scripture-card-footer">
-                  <span class="scripture-card-ref">Matthew 18:20</span>
+                  <span class="scripture-card-ref">Matthew 18:20 (ESV)</span>
                   <button type="button" class="scripture-open-btn" data-mission-jump="Matthew 18:20">Read Chapter ↗</button>
                 </div>
               </div>
@@ -1947,10 +1955,10 @@
               <div class="mission-verse-card">
                 <div>
                   <span class="mission-verse-theme">Encouraging One Another</span>
-                  <p class="mission-verse-text">Keep showing up for community—spurring one another on toward love, kindness, and steady hope.</p>
+                  <p class="mission-verse-text" data-esv-ref="Hebrews 10:24-25">Loading…</p>
                 </div>
                 <div class="scripture-card-footer">
-                  <span class="scripture-card-ref">Hebrews 10:24–25</span>
+                  <span class="scripture-card-ref">Hebrews 10:24–25 (ESV)</span>
                   <button type="button" class="scripture-open-btn" data-mission-jump="Hebrews 10:24">Read Chapter ↗</button>
                 </div>
               </div>
@@ -1958,10 +1966,10 @@
               <div class="mission-verse-card">
                 <div>
                   <span class="mission-verse-theme">Shared Joy &amp; Sorrow</span>
-                  <p class="mission-verse-text">Celebrate together in seasons of gratitude, and sit gently with one another through seasons of grief.</p>
+                  <p class="mission-verse-text" data-esv-ref="Romans 12:15">Loading…</p>
                 </div>
                 <div class="scripture-card-footer">
-                  <span class="scripture-card-ref">Romans 12:15</span>
+                  <span class="scripture-card-ref">Romans 12:15 (ESV)</span>
                   <button type="button" class="scripture-open-btn" data-mission-jump="Romans 12:15">Read Chapter ↗</button>
                 </div>
               </div>
@@ -1969,14 +1977,18 @@
               <div class="mission-verse-card">
                 <div>
                   <span class="mission-verse-theme">Strength in Fellowship</span>
-                  <p class="mission-verse-text">Life is steadier when walked together; when one person stumbles, a friend is there to help lift them up.</p>
+                  <p class="mission-verse-text" data-esv-ref="Ecclesiastes 4:9-10">Loading…</p>
                 </div>
                 <div class="scripture-card-footer">
-                  <span class="scripture-card-ref">Ecclesiastes 4:9–10</span>
+                  <span class="scripture-card-ref">Ecclesiastes 4:9–10 (ESV)</span>
                   <button type="button" class="scripture-open-btn" data-mission-jump="Ecclesiastes 4:9">Read Chapter ↗</button>
                 </div>
               </div>
             </div>
+            <p class="field-hint" style="margin-top:14px;">
+              Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. Read the full copyright and permissions at
+              <a href="https://www.esv.org" target="_blank" rel="noopener noreferrer">esv.org</a>.
+            </p>
           </section>
         </article>
       </main>
@@ -2308,7 +2320,7 @@
     const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let activeView = "board"; // "board" | "mission"
-    let currentBoardName = "General Board";
+    let currentBoardName = "Home";
     let currentBoardCode = GENERAL_BOARD_CODE;
     let currentBoardNormalized = GENERAL_BOARD_CODE;
     let currentBoardHash = "";
@@ -2322,6 +2334,7 @@
     const MY_POSTS_KEY = "allelon_my_posts";   // { [postId]: { hash, seen: [commentIds] } }
     const boardHashByCode = {};                // normalized board code -> hash
     const unreadByHash = {};                   // board hash -> unseen replies on my posts
+    let missionVersesLoaded = false;
     let pendingPosts = null;                   // fresh data held back while you're scrolled or typing
 
     const CATEGORIES = ["All", "Prayer Request", "Healing", "Family", "Guidance", "Grief", "Praise & Gratitude"];
@@ -2359,6 +2372,29 @@
       document.title = unread > 0 ? `(${unread}) ${base}` : base;
     }
 
+    // About page passages are fetched live from the ESV API so the text is always word for word.
+    async function loadMissionVerses() {
+      if (missionVersesLoaded) return;
+      missionVersesLoaded = true;
+      let failed = false;
+      await Promise.all(Array.from(document.querySelectorAll("[data-esv-ref]")).map(async (el) => {
+        if (el.dataset.loaded) return;
+        try {
+          const res = await fetch(`/api/esv?q=${encodeURIComponent(el.dataset.esvRef)}`);
+          if (!res.ok) throw new Error("ESV unavailable");
+          const data = await res.json();
+          const text = (data.items || []).filter((i) => i.type === "verse").map((i) => i.text).join(" ").replace(/\s+/g, " ").trim();
+          if (!text) throw new Error("Empty passage");
+          el.textContent = `“${text}”`;
+          el.dataset.loaded = "1";
+        } catch {
+          failed = true;
+          el.textContent = "Tap “Read Chapter” to read this passage in the ESV.";
+        }
+      }));
+      if (failed) missionVersesLoaded = false; // try again on the next visit
+    }
+
     function setActiveView(view, { updateHash = true } = {}) {
       activeView = view === "mission" ? "mission" : "board";
       const isMission = activeView === "mission";
@@ -2373,6 +2409,7 @@
 
       renderSidebarBoards();
       updateDocumentTitle();
+      if (isMission) loadMissionVerses();
 
       if (updateHash) {
         if (isMission && window.location.hash !== "#mission") {
@@ -3675,6 +3712,7 @@
     }
 
     document.getElementById("open-board-modal-btn").addEventListener("click", () => openBoardModal("join"));
+    document.getElementById("hud-join-btn").addEventListener("click", () => openBoardModal("join"));
     document.getElementById("close-board-modal-btn").addEventListener("click", closeBoardModal);
     boardModal.addEventListener("click", (e) => { if (e.target === boardModal) closeBoardModal(); });
     tabJoin.addEventListener("click", () => setGateTab("join"));
@@ -3732,7 +3770,7 @@
           p_contact: contactEl.value.trim() || null,
           p_board_context: activeView === "mission"
             ? "About & Mission"
-            : (isGeneralBoard() ? "General Board" : "Private Board")
+            : (isGeneralBoard() ? "Home" : "Private Board")
         });
         if (error) throw error;
         msgEl.value = "";
@@ -3761,7 +3799,7 @@
     });
 
     // =========================================================================
-    // BOARD LIFECYCLE, GENERAL BOARD POLLING & PRIVATE REALTIME
+    // BOARD LIFECYCLE, HOME BOARD POLLING & PRIVATE REALTIME
     // =========================================================================
     // =========================================================================
     // TOAST, OFFLINE STATE & LOCAL BOARD CACHE
@@ -4046,7 +4084,7 @@
 
       if (!data || !data.exists) {
         if (clean === GENERAL_BOARD_CODE) {
-          currentBoardName = "General Board";
+          currentBoardName = "Home";
           currentBoardCode = GENERAL_BOARD_CODE;
           currentBoardNormalized = GENERAL_BOARD_CODE;
           currentBoardHash = "";
@@ -4057,7 +4095,7 @@
           feed.innerHTML = `
             <div class="empty-state">
               <span class="empty-state-mark" aria-hidden="true"><img src="/icon.png" alt="" /></span>
-              <h3>General Board Setup Needed</h3>
+              <h3>Home Setup Needed</h3>
               <p>Run the V2 SQL snippet in your Supabase SQL Editor, then refresh this page.</p>
             </div>`;
           return false;
@@ -4066,7 +4104,7 @@
         return false;
       }
 
-      currentBoardName = clean === GENERAL_BOARD_CODE ? "General Board" : (data.name || "Private Board");
+      currentBoardName = clean === GENERAL_BOARD_CODE ? "Home" : (data.name || "Private Board");
       currentBoardCode = formatDisplayCode(rawCode);
       currentBoardNormalized = clean;
       currentBoardHash = hash;
@@ -4115,6 +4153,7 @@
       document.getElementById("copy-active-code-btn").classList.toggle("hidden", pub);
       document.getElementById("save-board-toggle-btn").classList.toggle("hidden", pub);
       document.getElementById("refresh-board-btn").classList.toggle("hidden", !pub);
+      document.getElementById("hud-join-btn").classList.toggle("hidden", !pub);
 
       if (!pub) updateSaveBoardBtn();
     }
@@ -4575,7 +4614,7 @@
 
       if (!boardName) { showGateError("Please enter a name for your prayer board."); return; }
       if (normalized.length < 6) { showGateError("Please use at least 6 letters or numbers for your board code."); return; }
-      if (normalized === GENERAL_BOARD_CODE) { showGateError("That code is reserved for the General Board. Please pick another code."); return; }
+      if (normalized === GENERAL_BOARD_CODE) { showGateError("That code is reserved for Home. Please pick another code."); return; }
 
       const btn = document.getElementById("create-board-btn");
       btn.disabled = true;
