@@ -1200,7 +1200,7 @@
       background: var(--glass-bg); color: var(--text); border: 1px solid var(--glass-border-subtle); flex-shrink: 0;
     }
 
-    /* TOAST, OFFLINE BANNER, NEW-PRAYERS PILL, PULL-TO-REFRESH, UNREAD DOTS */
+    /* TOAST, OFFLINE BANNER, NEW-PRAYERS PILL, PULL-TO-REFRESH */
     .toast {
       position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
       transform: translateX(-50%) translateY(12px); opacity: 0; pointer-events: none;
@@ -1230,21 +1230,6 @@
     }
     .ptr-indicator.ready { color: var(--accent); }
     .ptr-indicator.animating { transition: transform 0.2s ease, opacity 0.2s ease; }
-    .nav-item.has-unread .nav-item-label::after,
-    .mob-nav-btn.has-unread .mob-nav-ico::after {
-      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent); margin-left: 6px; vertical-align: middle;
-    }
-    .mob-nav-btn .mob-nav-ico { position: relative; }
-    .mob-nav-btn.has-unread .mob-nav-ico::after {
-      position: absolute; top: 0; right: -8px; margin: 0;
-    }
-    .btn-ghost.has-new { color: var(--accent); font-weight: 700; }
-    .comment-item.is-new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-    .new-tag {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
-      color: #fff; background: var(--accent); padding: 1px 7px; border-radius: 999px;
-    }
     @media (max-width: 920px) { html, body { overscroll-behavior-y: contain; } }
 
     /* REPLY-TO-REPLY */
@@ -1878,14 +1863,14 @@
               <img src="/icon.png" alt="Allelon emblem" class="mission-logo" />
               <div>
                 <div class="mission-eyebrow">About &amp; Mission</div>
-                <h1>Allelon — “One Another”</h1>
+                <h1>Allelon</h1>
               </div>
             </div>
             <p class="mission-lead">
-              <strong>Allelon</strong> (Greek: <em>allēlōn</em>) means <em>“one another.”</em> Across the New Testament, it is the word used whenever Scripture calls people to pray for one another, carry each other’s burdens, encourage one another, and walk together in grace.
+              <strong>Allelon</strong> (Greek: <em>allēlōn</em>) means <em>“one another.”</em> It appears all through the New Testament, wherever believers are told to pray for one another, carry one another’s burdens, and encourage one another. This place is named after those commands.
             </p>
             <p class="mission-sublead">
-              Our mission is simple: offer a calm, distraction-free sanctuary where anyone can share what is on their heart—anonymously or by name—and where churches, small groups, and families can gather privately to lift each other up in real time.
+              Most of us pray better when we are not doing it alone. Allelon is a place to say what is really going on, by name or without one, and to know that other people are praying. Churches, small groups, and families can also set up a private board of their own.
             </p>
             <div class="mission-cta-bar">
               <button type="button" id="mission-back-btn" class="btn-primary">← Return to Prayers</button>
@@ -1894,30 +1879,27 @@
           </section>
 
           <section class="mission-section-card">
-            <h2>Why Community Matters</h2>
-            <p>Prayer was never meant to be carried in isolation. Allelon is designed around three simple commitments:</p>
+            <h2>What we care about</h2>
+            <p>Scripture never describes faith as something you carry by yourself. That shapes how Allelon works.</p>
             <div class="pillars-grid">
               <div class="pillar-item">
-                <span class="pillar-icon" aria-hidden="true">🤝</span>
-                <h3>Shared Burdens</h3>
-                <p>No feeds fighting for clicks or clout—just honest requests, quiet gratitude, and people pausing to pray for each other.</p>
+                <h3>Honest requests</h3>
+                <p>There is no feed to scroll and nothing to win. People share what they are carrying, and others stop and pray for them.</p>
               </div>
               <div class="pillar-item">
-                <span class="pillar-icon" aria-hidden="true">🔒</span>
-                <h3>Trusted Circles</h3>
-                <p>Create private boards with a shared code so your family, church, or small group can check in live and share voice prayers.</p>
+                <h3>Private circles</h3>
+                <p>Make a board with a shared code and your family, church, or small group can look in on each other. On a private board you can also leave a voice prayer of up to three minutes.</p>
               </div>
               <div class="pillar-item">
-                <span class="pillar-icon" aria-hidden="true">📖</span>
                 <h3>Rooted in Scripture</h3>
-                <p>Read together, save personal highlights, and weave encouraging passages right into your prayers and replies.</p>
+                <p>Open the Bible without leaving the page, highlight what stays with you, and add a verse to a prayer or a reply.</p>
               </div>
             </div>
           </section>
 
           <section class="mission-section-card">
             <h2>Scriptures Behind Allelon</h2>
-            <p>Passages are shown word for word from the English Standard Version (ESV). Tap any passage to read the full chapter right inside Allelon’s Interactive Bible.</p>
+            <p>These passages are quoted word for word from the English Standard Version (ESV). Tap one to read the whole chapter in the Bible here.</p>
             <div class="mission-verses-grid">
               <div class="mission-verse-card">
                 <div>
@@ -2330,10 +2312,7 @@
     let allPosts = [];
     let currentlyPlayingAudio = null;
 
-    // Reply notifications + pull-to-refresh state (all device-local)
-    const MY_POSTS_KEY = "allelon_my_posts";   // { [postId]: { hash, seen: [commentIds] } }
-    const boardHashByCode = {};                // normalized board code -> hash
-    const unreadByHash = {};                   // board hash -> unseen replies on my posts
+    // Pull-to-refresh / background-refresh state
     let missionVersesLoaded = false;
     let pendingPosts = null;                   // fresh data held back while you're scrolled or typing
 
@@ -2368,8 +2347,7 @@
       const base = activeView === "mission"
         ? "About & Mission — Allelon"
         : (isGeneralBoard() ? "Allelon" : `${currentBoardName} — Allelon`);
-      const unread = totalUnread();
-      document.title = unread > 0 ? `(${unread}) ${base}` : base;
+      document.title = base;
     }
 
     // About page passages are fetched live from the ESV API so the text is always word for word.
@@ -2550,7 +2528,6 @@
     function renderSidebarBoards() {
       const navGen = document.getElementById("nav-general-btn");
       navGen.classList.toggle("active", activeView === "board" && isGeneralBoard());
-      navGen.classList.toggle("has-unread", (unreadByHash[boardHashByCode[GENERAL_BOARD_CODE]] || 0) > 0);
 
       const section = document.getElementById("saved-boards-section");
       const listEl = document.getElementById("saved-boards-list");
@@ -2571,8 +2548,7 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "nav-item" + (activeView === "board" && currentBoardNormalized === b.normalized ? " active" : "")
-          + ((unreadByHash[boardHashByCode[b.normalized]] || 0) > 0 ? " has-unread" : "");
+        btn.className = "nav-item" + (activeView === "board" && currentBoardNormalized === b.normalized ? " active" : "");
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "nav-item-label";
@@ -3839,120 +3815,6 @@
     }
 
     // =========================================================================
-    // REPLY NOTIFICATIONS (device-local: remembers posts you wrote)
-    // =========================================================================
-    function getMyPosts() {
-      try { return JSON.parse(localStorage.getItem(MY_POSTS_KEY) || "{}") || {}; } catch { return {}; }
-    }
-    function saveMyPosts(obj) {
-      try { localStorage.setItem(MY_POSTS_KEY, JSON.stringify(obj)); } catch {}
-    }
-    function rememberMyPost(postId, hash) {
-      if (!postId || !hash) return;
-      const mine = getMyPosts();
-      mine[postId] = { hash, seen: [] };
-      const ids = Object.keys(mine);
-      if (ids.length > 200) ids.slice(0, ids.length - 200).forEach((k) => delete mine[k]);
-      saveMyPosts(mine);
-    }
-    function rememberMyComment(postId, commentId) {
-      const mine = getMyPosts();
-      if (!commentId || !mine[postId]) return;
-      if (!mine[postId].seen.includes(commentId)) mine[postId].seen.push(commentId);
-      saveMyPosts(mine);
-    }
-    function unreadCommentsFor(post, mine = getMyPosts()) {
-      const entry = mine[post.id];
-      if (!entry) return [];
-      const seen = new Set(entry.seen || []);
-      return (post.comments || []).filter((c) => !seen.has(c.id));
-    }
-    function totalUnread() {
-      return Object.values(unreadByHash).reduce((a, b) => a + b, 0);
-    }
-    function updateUnreadUI() {
-      const total = totalUnread();
-      const boardsBtn = document.getElementById("mob-nav-boards");
-      if (boardsBtn) boardsBtn.classList.toggle("has-unread", total > 0);
-      updateDocumentTitle();
-      renderSidebarBoards();
-      try {
-        if (total > 0 && navigator.setAppBadge) navigator.setAppBadge(total);
-        else if (navigator.clearAppBadge) navigator.clearAppBadge();
-      } catch {}
-    }
-    function scanForReplies(hash, posts) {
-      if (!hash) return;
-      const mine = getMyPosts();
-      const present = new Set(posts.map((p) => p.id));
-      let changed = false;
-      Object.keys(mine).forEach((id) => {
-        if (mine[id].hash === hash && !present.has(id)) { delete mine[id]; changed = true; }
-      });
-      if (changed) saveMyPosts(mine);
-      unreadByHash[hash] = posts.reduce((n, p) => n + unreadCommentsFor(p, mine).length, 0);
-      updateUnreadUI();
-    }
-    function markPostSeen(postId) {
-      const mine = getMyPosts();
-      const post = allPosts.find((p) => p.id === postId);
-      if (!mine[postId] || !post) return;
-      mine[postId].seen = Array.from(new Set([...(mine[postId].seen || []), ...(post.comments || []).map((c) => c.id)]));
-      saveMyPosts(mine);
-      scanForReplies(currentBoardHash, allPosts);
-    }
-
-    // A post counts as "seen" once it has been on screen for a couple of seconds.
-    let seenObserver = null;
-    const seenTimers = new Map();
-    function unwatchAllSeen() {
-      if (seenObserver) seenObserver.disconnect();
-      seenTimers.forEach((t) => clearTimeout(t));
-      seenTimers.clear();
-      seenObserver = null;
-    }
-    function watchForSeen(card, postId) {
-      if (!("IntersectionObserver" in window)) return;
-      if (!seenObserver) {
-        seenObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const id = entry.target.dataset.postId;
-            const visibleEnough = entry.isIntersecting &&
-              (entry.intersectionRatio >= 0.5 || entry.intersectionRect.height >= window.innerHeight * 0.45);
-            if (visibleEnough && document.visibilityState === "visible") {
-              if (!seenTimers.has(id)) {
-                seenTimers.set(id, setTimeout(() => { seenTimers.delete(id); markPostSeen(id); }, 2000));
-              }
-            } else if (seenTimers.has(id)) {
-              clearTimeout(seenTimers.get(id));
-              seenTimers.delete(id);
-            }
-          });
-        }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
-      }
-      card.dataset.postId = postId;
-      seenObserver.observe(card);
-    }
-
-    // Look for replies on boards you're not currently viewing (at most every 90s).
-    let lastOtherBoardsCheck = 0;
-    async function checkOtherBoards() {
-      if (isOffline() || document.visibilityState !== "visible") return;
-      if (Date.now() - lastOtherBoardsCheck < 90000) return;
-      lastOtherBoardsCheck = Date.now();
-      const hashes = new Set(Object.values(getMyPosts()).map((e) => e.hash));
-      hashes.delete(currentBoardHash);
-      if (hashes.size === 0) return;
-      boardHashByCode[GENERAL_BOARD_CODE] = await sha256(GENERAL_BOARD_CODE);
-      for (const b of loadSavedBoards()) boardHashByCode[b.normalized] = await sha256(b.normalized);
-      const known = new Set(Object.values(boardHashByCode));
-      for (const hash of Array.from(hashes).filter((h) => known.has(h)).slice(0, 8)) {
-        const { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
-        if (!error && data?.exists) scanForReplies(hash, data.posts || []);
-      }
-    }
-
-    // =========================================================================
     // BACKGROUND REFRESH: never reshuffle the feed while you're reading or typing
     // =========================================================================
     function boardSignature(posts) {
@@ -3976,7 +3838,6 @@
       allPosts = posts;
       pendingPosts = null;
       hideNewPill();
-      scanForReplies(currentBoardHash, allPosts);
       renderCategoryFilters();
       renderFeed();
     }
@@ -4027,7 +3888,6 @@
       if (!background) { applyPosts(posts); return; }
 
       if (boardSignature(posts) === boardSignature(allPosts)) { pendingPosts = null; hideNewPill(); return; }
-      scanForReplies(hashAtStart, posts); // keep dots/title current even if the feed is held
       const holdFeed = activeView === "board" && (window.scrollY > 120 || userIsComposing());
       if (!holdFeed) { applyPosts(posts); return; }
 
@@ -4058,7 +3918,6 @@
       feed.innerHTML = `<p class="timestamp" style="text-align:center; padding:36px 0;">Loading prayers...</p>`;
 
       const hash = await sha256(clean);
-      boardHashByCode[clean] = hash;
       let { data, error } = await db.rpc("get_board_data", { p_code_hash: hash });
 
       // Offline or server unreachable: fall back to the last copy saved on this device.
@@ -4110,7 +3969,6 @@
       activeCategory = "All";
       pendingPosts = null;
       hideNewPill();
-      scanForReplies(hash, allPosts);
 
       if (!isGeneralBoard()) {
         upsertSavedBoard(currentBoardCode, currentBoardName);
@@ -4221,7 +4079,6 @@
 
     function renderFeed() {
       const feed = document.getElementById("posts-feed");
-      unwatchAllSeen();
       feed.innerHTML = "";
 
       const filtered = activeCategory === "All"
@@ -4317,11 +4174,7 @@
         replyToggle.type = "button";
         replyToggle.className = "btn-ghost";
         const commentCount = (post.comments || []).length;
-        const newComments = unreadCommentsFor(post);
-        const newIds = new Set(newComments.map((c) => c.id));
-        replyToggle.textContent = `💬 ${commentCount} ${commentCount === 1 ? "Reply" : "Replies"}`
-          + (newComments.length ? ` · ${newComments.length} new` : "");
-        if (newComments.length) replyToggle.classList.add("has-new");
+        replyToggle.textContent = `💬 ${commentCount} ${commentCount === 1 ? "Reply" : "Replies"}`;
 
         leftBtns.append(prayBtn, replyToggle);
 
@@ -4350,7 +4203,7 @@
 
         (post.comments || []).forEach((c) => {
           const cDiv = document.createElement("div");
-          cDiv.className = "comment-item" + (newIds.has(c.id) ? " is-new" : "");
+          cDiv.className = "comment-item";
 
           const cTop = document.createElement("div");
           cTop.className = "space-between";
@@ -4366,12 +4219,6 @@
           cTime.className = "timestamp";
           cTime.textContent = timeAgo(c.created_at);
           cLeft.append(cAuthor, cTime);
-          if (newIds.has(c.id)) {
-            const tag = document.createElement("span");
-            tag.className = "new-tag";
-            tag.textContent = "New";
-            cLeft.appendChild(tag);
-          }
 
           const cFlag = document.createElement("button");
           cFlag.type = "button";
@@ -4544,7 +4391,7 @@
           sendBtn.textContent = "Sending...";
           try {
             const audioPath = audioBlob ? await uploadVoiceMemo(audioBlob, replyRecorder.getMimeType()) : null;
-            const { data: newCommentId, error } = await db.rpc("create_comment", {
+            const { error } = await db.rpc("create_comment", {
               p_code_hash: currentBoardHash,
               p_post_id: post.id,
               p_body: replyTarget
@@ -4554,7 +4401,6 @@
               p_author_name: authorName || null
             });
             if (error) throw error;
-            rememberMyComment(post.id, newCommentId);
             clearTarget();
             replyAuthor.value = "";
             replyInput.value = "";
@@ -4571,7 +4417,6 @@
         commentsWrap.appendChild(replyForm);
         card.appendChild(commentsWrap);
         feed.appendChild(card);
-        if (newComments.length) watchForSeen(card, post.id);
       });
     }
 
@@ -4669,7 +4514,7 @@
       submitBtn.textContent = "Posting...";
       try {
         const audioPath = audioBlob ? await uploadVoiceMemo(audioBlob, postRecorder.getMimeType()) : null;
-        const { data: newPostId, error } = await db.rpc("create_post", {
+        const { error } = await db.rpc("create_post", {
           p_code_hash: currentBoardHash,
           p_category: category,
           p_body: body || null,
@@ -4677,7 +4522,6 @@
           p_author_name: authorName || null
         });
         if (error) throw error;
-        rememberMyPost(newPostId, currentBoardHash);
 
         document.getElementById("post-body").value = "";
         document.getElementById("post-author").value = "";
@@ -4777,24 +4621,20 @@
     window.addEventListener("offline", updateOfflineBanner);
     window.addEventListener("online", () => {
       updateOfflineBanner();
-      lastOtherBoardsCheck = 0;
       if (!currentBoardHash) enterGeneralBoard();
       else refreshBoard({ background: true });
-      checkOtherBoards();
     });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState !== "visible") return;
       refreshBoard({ background: true });
-      checkOtherBoards();
     });
-    setInterval(checkOtherBoards, 120000);
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
     }
 
     updateOfflineBanner();
-    enterGeneralBoard().then(() => checkOtherBoards());
+    enterGeneralBoard();
     if (window.location.hash === "#mission" || window.location.hash === "#about") {
       setActiveView("mission", { updateHash: false });
     }
