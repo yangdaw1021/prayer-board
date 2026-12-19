@@ -1200,6 +1200,18 @@
       background: var(--glass-bg); color: var(--text); border: 1px solid var(--glass-border-subtle); flex-shrink: 0;
     }
 
+    /* INSTALL HINT */
+    .install-hint {
+      position: fixed; left: 12px; right: 12px; bottom: calc(96px + env(safe-area-inset-bottom));
+      margin: 0 auto; max-width: 420px; z-index: 300; padding: 14px 16px; border-radius: 18px;
+      background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .install-hint p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text); }
+    .install-hint-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .mission-section-card > p strong { color: var(--text); }
+
     /* TOAST, OFFLINE BANNER, NEW-PRAYERS PILL, PULL-TO-REFRESH */
     .toast {
       position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
@@ -1750,6 +1762,13 @@
   <div id="ptr-indicator" class="ptr-indicator" aria-hidden="true">↓ Pull to refresh</div>
   <button type="button" id="new-prayers-pill" class="new-pill hidden"></button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="install-hint" class="install-hint hidden" role="dialog" aria-label="Install Allelon">
+    <p id="install-hint-text"></p>
+    <div class="install-hint-actions">
+      <button type="button" id="install-hint-dismiss" class="btn-ghost">Not now</button>
+      <button type="button" id="install-hint-install" class="btn-primary hidden">Install</button>
+    </div>
+  </div>
 
   <div class="app-shell">
     <!-- UNIFIED TOP BAR -->
@@ -1827,6 +1846,7 @@
                   <span id="active-board-code"></span>
                   <span id="copy-active-label" style="font-family:inherit; font-weight:600; opacity:0.78;">Copy</span>
                 </button>
+                <button type="button" id="share-invite-btn" class="btn-ghost save-chip hidden" title="Share an invite link to this board">Share link</button>
                 <button type="button" id="save-board-toggle-btn" class="btn-ghost save-chip hidden" title="Save or remove board on this device">★ Saved</button>
               </div>
 
@@ -1895,6 +1915,16 @@
                 <p>Open the Bible without leaving the page, highlight what stays with you, and add a verse to a prayer or a reply.</p>
               </div>
             </div>
+          </section>
+
+          <section class="mission-section-card">
+            <h2>Your privacy</h2>
+            <p><strong>No account needed.</strong> Allelon never asks for an email address or phone number. Add a name to a post if you like, or leave it blank and it shows as Anonymous.</p>
+            <p><strong>Home is public.</strong> Anyone who visits can read what is posted there, so keep out anything you would not want a stranger to see.</p>
+            <p><strong>Private boards are for people with the code.</strong> Anyone who has a board’s code can read and post, so share it only with people you trust. Only a scrambled version of each code is stored, which means a lost code cannot be recovered.</p>
+            <p><strong>The person who runs Allelon can see what is stored,</strong> including private boards, because that is where posts are moderated. A post or reply that is flagged three times is hidden automatically.</p>
+            <p><strong>Your saved boards, highlights, and theme stay on your device.</strong> They are kept in your browser and do not follow you to another phone or computer.</p>
+            <p style="margin-bottom:0;"><strong>Want something removed?</strong> Tap Suggest, tell us which post it is, and quote a few of its words so we can find it. Add a way to reach you if you would like a reply.</p>
           </section>
 
           <section class="mission-section-card">
@@ -2165,6 +2195,10 @@
           <button type="button" class="btn-secondary" id="copy-board-code-btn">Copy</button>
         </div>
       </div>
+
+      <button type="button" class="btn-secondary btn-full" id="share-invite-modal-btn" style="margin-top:4px;">
+        Share an invite link
+      </button>
 
       <button type="button" class="btn-primary btn-full" id="dismiss-new-banner-btn" style="margin-top:8px;">
         Open Board
@@ -4008,6 +4042,7 @@
       document.getElementById("private-live-badge").classList.toggle("hidden", pub);
       document.getElementById("copy-active-code-btn").classList.toggle("hidden", pub);
       document.getElementById("save-board-toggle-btn").classList.toggle("hidden", pub);
+      document.getElementById("share-invite-btn").classList.toggle("hidden", pub);
       document.getElementById("refresh-board-btn").classList.toggle("hidden", !pub);
       document.getElementById("hud-join-btn").classList.toggle("hidden", !pub);
 
@@ -4633,8 +4668,110 @@
       window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); });
     }
 
+    // =========================================================================
+    // INVITE LINKS (#join=CODE opens the join window with the code filled in)
+    // =========================================================================
+    function inviteLinkFor(code) {
+      return `${window.location.origin}/#join=${encodeURIComponent(code)}`;
+    }
+    async function shareInvite(code, boardName) {
+      const url = inviteLinkFor(code);
+      const title = boardName ? `Join ${boardName} on Allelon` : "Join my board on Allelon";
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: "You're invited to a private prayer board on Allelon.", url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Invite link copied.");
+      } catch {
+        showToast("Couldn't copy the link. Share the code instead.");
+      }
+    }
+    document.getElementById("share-invite-btn").addEventListener("click", () => {
+      shareInvite(currentBoardCode, currentBoardName);
+    });
+    document.getElementById("share-invite-modal-btn").addEventListener("click", () => {
+      shareInvite(currentBoardCode, document.getElementById("new-board-title-preview").textContent);
+    });
+    function handleInviteHash() {
+      const m = window.location.hash.match(/^#join=(.+)$/);
+      if (!m) return;
+      let code = "";
+      try { code = decodeURIComponent(m[1]); } catch { code = m[1]; }
+      history.replaceState(null, "", window.location.pathname + window.location.search); // keep the code out of the address bar
+      if (!normalizeCode(code)) return;
+      document.getElementById("code-input").value = formatDisplayCode(code);
+      openBoardModal("join");
+    }
+
+    // =========================================================================
+    // "ADD TO HOME SCREEN" HINT (phones only, shown once, on the second visit or later)
+    // =========================================================================
+    (function setupInstallHint() {
+      const DISMISS_KEY = "allelon_install_hint_dismissed";
+      const VISITS_KEY = "allelon_visits";
+      const hint = document.getElementById("install-hint");
+      const text = document.getElementById("install-hint-text");
+      const installBtn = document.getElementById("install-hint-install");
+      let deferredPrompt = null;
+
+      const store = {
+        get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+        set: (k, v) => { try { localStorage.setItem(k, v); } catch {} }
+      };
+      const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      const phone = window.matchMedia("(max-width: 920px)").matches && navigator.maxTouchPoints > 0;
+      const ua = navigator.userAgent;
+      const isIOS = /iphone|ipad|ipod/i.test(ua);
+      const iosOtherBrowser = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+
+      function dismiss() { hint.classList.add("hidden"); store.set(DISMISS_KEY, "1"); }
+      document.getElementById("install-hint-dismiss").addEventListener("click", dismiss);
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return dismiss();
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch {}
+        deferredPrompt = null;
+        dismiss();
+      });
+      window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+      window.addEventListener("appinstalled", dismiss);
+
+      if (standalone || !phone || store.get(DISMISS_KEY)) return;
+      let visits = Number(store.get(VISITS_KEY)) || 0;
+      if (!sessionStorage.getItem("allelon_visit_counted")) {
+        visits += 1;
+        store.set(VISITS_KEY, String(visits));
+        try { sessionStorage.setItem("allelon_visit_counted", "1"); } catch {}
+      }
+      if (visits < 2) return;
+
+      setTimeout(() => {
+        if (document.querySelector(".modal-backdrop:not(.hidden), #bible-backdrop:not(.hidden)")) return;
+        const benefits = "It opens like an app, with no browser bar, and works without a signal.";
+        if (deferredPrompt) {
+          text.textContent = `Install Allelon on your phone. ${benefits}`;
+          installBtn.classList.remove("hidden");
+        } else if (iosOtherBrowser) {
+          text.textContent = "To install Allelon, open this page in Safari, then tap the Share button and choose Add to Home Screen.";
+        } else if (isIOS) {
+          text.textContent = "Install Allelon: tap the Share button, then choose Add to Home Screen. " + benefits;
+        } else {
+          return; // no install route available in this browser
+        }
+        hint.classList.remove("hidden");
+      }, 5000);
+    })();
+
     updateOfflineBanner();
-    enterGeneralBoard();
+    // Open an invite link only after Home has loaded, because loading a board closes any open window.
+    Promise.resolve(enterGeneralBoard()).finally(handleInviteHash);
+    window.addEventListener("hashchange", handleInviteHash);
     if (window.location.hash === "#mission" || window.location.hash === "#about") {
       setActiveView("mission", { updateHash: false });
     }
