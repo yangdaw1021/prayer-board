@@ -1571,6 +1571,9 @@
 
       .app-shell {
         padding: 0 14px calc(104px + env(safe-area-inset-bottom));
+        /* No stacking context here: the slide-over Boards drawer lives inside
+           the shell and must be able to sit above the sidebar backdrop. */
+        z-index: auto;
       }
 
       /* Sleek edge-to-edge sticky app header on mobile */
