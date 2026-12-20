@@ -944,6 +944,19 @@
       margin: 0 0 8px;
       font-size: 1.35rem;
     }
+    .mission-stats { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
+    .mission-stats li {
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .mission-stat-source { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+    .mission-stat-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .mission-section-card > p {
       margin: 0 0 16px;
       font-size: 0.93rem;
@@ -1896,6 +1909,18 @@
               <button type="button" id="mission-back-btn" class="btn-primary">← Return to Prayers</button>
               <button type="button" id="mission-create-board-btn" class="btn-secondary">+ Create a Private Board</button>
             </div>
+          </section>
+          <section class="mission-section-card">
+            <h2>Why this matters</h2>
+            <p>Many people carry something they have never said out loud. Whether it is anxiety, a private sin, or doubts about God, the pattern is usually the same: we stay quiet, and the quiet grows heavier. These numbers are only a glimpse of it. Allelon is a place to say it first in writing, by name or without one, and to know that someone is praying.</p>
+            <ul class="mission-stats">
+              <li>52% of adults ages 18 to 34 say they have withheld information about their mental health from friends or a health care provider. That falls to 42% for ages 35 to 54 and 25% for 55 and older.
+                <span class="mission-stat-source"><a href="https://www.apa.org/pubs/reports/mental-health-attitudes" target="_blank" rel="noopener noreferrer">American Psychological Association, Harris Poll</a> (2025)</span></li>
+              <li>In a survey of pastors about pornography, 87% said they felt shame about their habits, and 55% lived in constant fear of being discovered.
+                <span class="mission-stat-source"><a href="https://www.christianitytoday.com/news/2016/january/how-pastors-struggle-porn-phenomenon-josh-mcdowell-barna.html" target="_blank" rel="noopener noreferrer">Barna Group, via Christianity Today</a> (2016)</span></li>
+              <li>Only 18% of people who experienced spiritual doubt turned to a pastor or spiritual leader. For 45%, the most common response was to leave their church or worship gatherings.
+                <span class="mission-stat-source"><a href="https://www.barna.com/research/two-thirds-christians-face-doubt/" target="_blank" rel="noopener noreferrer">Barna Group</a> (2017)</span></li>
+            </ul>
           </section>
           <section class="mission-section-card">
             <h2>Your privacy</h2>
